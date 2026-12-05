@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عبدالرحمن خالد | Content Creator & Video Editor</title>
+    <title>عبدالرحمن خالد | Copywriter, Video Editor & Trainer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
@@ -184,15 +184,15 @@
             backdrop-filter: blur(18px);
             border: 1px solid var(--glass-border);
             border-radius: 38px;
-            padding: 50px 32px;
+            padding: 52px 32px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
         }
 
         .hero-title {
-            font-size: 2.6rem;
+            font-size: 2.65rem;
             font-weight: 900;
             line-height: 1.3;
-            max-width: 800px;
+            max-width: 840px;
             margin: 0 auto 18px;
         }
 
@@ -203,9 +203,9 @@
         }
 
         .hero-desc {
-            font-size: 1.1rem;
+            font-size: 1.12rem;
             color: var(--text-muted);
-            max-width: 640px;
+            max-width: 680px;
             margin: 0 auto 32px;
         }
 
@@ -355,9 +355,7 @@
         .stat-value { font-size: 2rem; font-weight: 900; margin: 6px 0; }
 
         /* Instant Hook Generator Section */
-        .generator-section {
-            padding: 30px 0 50px;
-        }
+        .generator-section { padding: 20px 0 40px; }
 
         .generator-card {
             background: linear-gradient(145deg, rgba(15, 29, 61, 0.8), rgba(8, 17, 38, 0.9));
@@ -392,10 +390,6 @@
             cursor: pointer;
         }
 
-        .niche-select:focus {
-            border-color: var(--blue-cyan);
-        }
-
         .generate-btn {
             background: linear-gradient(135deg, var(--blue-royal), var(--blue-cyan));
             color: #050B1A;
@@ -413,9 +407,7 @@
             box-shadow: 0 8px 25px rgba(34, 211, 238, 0.3);
         }
 
-        .generate-btn:hover {
-            transform: scale(1.04);
-        }
+        .generate-btn:hover { transform: scale(1.04); }
 
         .hook-output-box {
             max-width: 740px;
@@ -435,17 +427,99 @@
             line-height: 1.5;
         }
 
+        /* Client Reviews / Screenshots Section */
+        .reviews-section { padding: 30px 0 40px; }
+        .section-title-area { text-align: center; margin-bottom: 34px; }
+        .section-title-area h2 { font-size: 2.05rem; font-weight: 900; margin-bottom: 6px; }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .review-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 18px;
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .review-card:hover {
+            border-color: var(--blue-cyan);
+            transform: translateY(-5px);
+        }
+
+        .screenshot-frame {
+            width: 100%;
+            height: 240px;
+            border-radius: 18px;
+            background: rgba(5, 11, 26, 0.8);
+            border: 1px dashed rgba(56, 189, 248, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .screenshot-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .placeholder-overlay {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+        }
+
+        .review-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+            padding: 0 4px;
+        }
+
+        .stars { color: var(--amber-warm); font-size: 0.85rem; }
+
+        /* Lightbox for Zooming Screenshots */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 11, 26, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .lightbox.open { display: flex; }
+        .lightbox img { max-width: 90%; max-height: 85vh; border-radius: 20px; border: 2px solid var(--blue-cyan); }
+
         /* Portfolio Slots */
-        .portfolio-section { padding: 20px 0 80px; }
-        .section-title-area { text-align: center; margin-bottom: 32px; }
-        .section-title-area h2 { font-size: 2rem; font-weight: 900; }
+        .portfolio-section { padding: 30px 0 80px; }
         .clips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 
         .smooth-clip {
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
             border-radius: 28px;
-            padding: 20px;
+            padding: 22px;
         }
 
         .clip-visual {
@@ -500,7 +574,7 @@
 
         @media (max-width: 900px) {
             .card-story, .card-photo, .card-stat { grid-column: span 12; }
-            .clips-grid { grid-template-columns: 1fr; }
+            .clips-grid, .reviews-grid { grid-template-columns: 1fr; }
             .hero-title { font-size: 1.95rem; }
             .generated-hook-text { font-size: 1.12rem; }
         }
@@ -533,28 +607,28 @@
     <!-- Hero -->
     <section class="container hero">
         <div class="hook-capsule destructible">
-            <span class="switch-text" data-ar="إعلان عادي" data-en="Boring Ad">إعلان عادي</span>
+            <span class="switch-text" data-ar="محتوى تقليدي" data-en="Ordinary Content">محتوى تقليدي</span>
             <div class="fluid-toggle active" id="hookToggle" onclick="toggleHookMode()">
                 <div class="fluid-knob"></div>
             </div>
-            <span class="switch-text" style="color: var(--blue-cyan);" data-ar="هُوك يخطف العين 🚀" data-en="Scroll-Stopping Hook 🚀">هُوك يخطف العين 🚀</span>
+            <span class="switch-text" style="color: var(--blue-cyan);" data-ar="صناعة محتوى يبيع 🚀" data-en="Content That Sells 🚀">صناعة محتوى يبيع 🚀</span>
         </div>
 
         <div class="hero-card destructible">
             <h1 class="hero-title" id="heroHeadline">
-                أول <span class="gradient-text">3 ثواني</span> في الفيديو هما اللي بيقرروا العميل هيكمل ولا هيعمل Scroll!
+                الجمهور مش بيدور على إعلان.. الجمهور بيدور على <span class="gradient-text">قصة توقفه</span> في أول 3 ثواني!
             </h1>
             <p class="hero-desc" id="heroSubtext">
-                أنا عبدالرحمن خالد عبدالحكيم — بجمع بين سيكولوجية الماركتينج، انسيابية المونتاج، ومهارات الإلقاء والتدريب علشان أحوّل فكرتك لمحتوى الناس تفتكره وتشتري بسببه.
+                أنا عبدالرحمن خالد عبدالحكيم — بدمج بين سيكولوجية البيع، صياغة السكريبتات الخاطفة، وإيقاع المونتاج السينمائي علشان أحوّل المشاهدات العابرة لعملاء حقيقيين.
             </p>
             <div class="hero-buttons">
                 <a href="https://wa.me/201118184864" target="_blank" class="btn-smooth-primary">
                     <i class="fa-brands fa-whatsapp"></i>
-                    <span data-ar="تواصل واتساب مباشر" data-en="Chat on WhatsApp">تواصل واتساب مباشر</span>
+                    <span data-ar="ابدأ مشروعك معايا الآن" data-en="Start Your Project Now">ابدأ مشروعك معايا الآن</span>
                 </a>
                 <a href="https://www.tiktok.com/@abdalrahman.mkt?_r=1&_t=ZS-9BxOUyq5vbY" target="_blank" class="btn-smooth-glass">
                     <i class="fa-brands fa-tiktok"></i>
-                    <span data-ar="شوف فيديوهاتي على تيك توك" data-en="Watch My TikTok">شوف فيديوهاتي على تيك توك</span>
+                    <span data-ar="شاهد أعمالي على تيك توك" data-en="Watch My TikTok">شاهد أعمالي على تيك توك</span>
                 </a>
             </div>
         </div>
@@ -567,12 +641,12 @@
             <!-- Story Player -->
             <div class="glass-card card-story destructible">
                 <div>
-                    <span class="soft-pill-tag" data-ar="قصتي في 15 ثانية" data-en="My Story in 15s">قصتي في 15 ثانية</span>
-                    <h3 data-ar="مين عبدالرحمن؟ دوس Play وشوف" data-en="Who is Abdelrahman? Hit Play">مين عبدالرحمن؟ دوس Play وشوف</h3>
+                    <span class="soft-pill-tag" data-ar="الخلاصة في 15 ثانية" data-en="The Pitch in 15s">الخلاصة في 15 ثانية</span>
+                    <h3 data-ar="ليه تشتغل مع عبدالرحمن؟ اسمع القصة" data-en="Why Work With Abdelrahman? Hit Play">ليه تشتغل مع عبدالرحمن؟ اسمع القصة</h3>
                 </div>
 
                 <div class="caption-bubble" id="reelsCaption">
-                    "اضغط على زرار التشغيل علشان تشوف القصة بتتحرك..."
+                    "اضغط Play علشان تعرف إزاي بنحوّل الفكرة لمحتوى يكسب..."
                 </div>
 
                 <div class="fluid-player">
@@ -595,26 +669,26 @@
                     <img src="profile.jpg" alt="عبدالرحمن خالد" class="portrait-img" id="profileImg">
                 </div>
                 <h3 data-ar="عبدالرحمن خالد" data-en="Abdelrahman Khaled">عبدالرحمن خالد</h3>
-                <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 4px;">Content Creator • Video Editor • Trainer</p>
+                <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 4px;" data-ar="صانع محتوى • مونتير • مدرب مهارات" data-en="Content Creator • Video Editor • Trainer">صانع محتوى • مونتير • مدرب مهارات</p>
             </div>
 
             <!-- Stats -->
             <div class="glass-card card-stat destructible">
-                <span class="soft-pill-tag" data-ar="التسويق الرقمي" data-en="Marketing">التسويق الرقمي</span>
-                <div class="stat-value" style="color: var(--blue-electric);" data-ar="نوفمبر 2023" data-en="Nov 2023">نوفمبر 2023</div>
-                <p style="color: var(--text-muted); font-size: 0.92rem;" data-ar="خبرة في كتابة المحتوى وصناعة أفكار بتبيع." data-en="Crafting copy & strategies that convert.">خبرة في كتابة المحتوى وصناعة أفكار بتبيع.</p>
+                <span class="soft-pill-tag" data-ar="التسويق وصناعة المحتوى" data-en="Marketing & Copy">التسويق وصناعة المحتوى</span>
+                <div class="stat-value" style="color: var(--blue-electric);" data-ar="من نوفمبر 2023" data-en="Since Nov 2023">من نوفمبر 2023</div>
+                <p style="color: var(--text-muted); font-size: 0.92rem;" data-ar="بناء رسائل تسويقية تخاطب عقل العميل وتدفعه لاتخاذ قرار الشراء." data-en="Crafting persuasive messaging that turns attention into revenue.">بناء رسائل تسويقية تخاطب عقل العميل وتدفعه لاتخاذ قرار الشراء.</p>
             </div>
 
             <div class="glass-card card-stat destructible">
-                <span class="soft-pill-tag" style="color: var(--amber-warm); background: rgba(245,158,11,0.15);" data-ar="المونتاج" data-en="Video Editing">المونتاج</span>
-                <div class="stat-value" style="color: var(--amber-warm);" data-ar="+8 شهور" data-en="8+ Months">+8 شهور</div>
-                <p style="color: var(--text-muted); font-size: 0.92rem;" data-ar="إيقاع ريلز سريع، مؤثرات صوتية، وتلوين احترافي." data-en="Fast Reels pacing, SFX & clean color grading.">إيقاع ريلز سريع، مؤثرات صوتية، وتلوين احترافي.</p>
+                <span class="soft-pill-tag" style="color: var(--amber-warm); background: rgba(245,158,11,0.15);" data-ar="المونتاج والإخراج" data-en="Video Editing">المونتاج والإخراج</span>
+                <div class="stat-value" style="color: var(--amber-warm);" data-ar="+8 شهور خبرة" data-en="8+ Months">8+ شهور خبرة</div>
+                <p style="color: var(--text-muted); font-size: 0.92rem;" data-ar="هندسة صوتية، إيقاع بصري سريع، وتلوين يرفع قيمة البراند." data-en="High-retention Reels editing, sound design & clean color grading.">هندسة صوتية، إيقاع بصري سريع، وتلوين يرفع قيمة البراند.</p>
             </div>
 
             <div class="glass-card card-stat destructible">
-                <span class="soft-pill-tag" style="color: #C084FC; background: rgba(192,132,252,0.15);" data-ar="التدريب" data-en="Training">التدريب</span>
-                <div class="stat-value" style="color: #C084FC;" data-ar="+30 ساعة" data-en="30+ Hours">+30 ساعة</div>
-                <p style="color: var(--text-muted); font-size: 0.92rem;" data-ar="تدريب مهارات حياتية وتواصل قدام جمهور حقيقي." data-en="Interactive life skills & communication sessions.">تدريب مهارات حياتية وتواصل قدام جمهور حقيقي.</p>
+                <span class="soft-pill-tag" style="color: #C084FC; background: rgba(192,132,252,0.15);" data-ar="التدريب والإلقاء" data-en="Public Speaking & Training">التدريب والإلقاء</span>
+                <div class="stat-value" style="color: #C084FC;" data-ar="+30 ساعة تدريبية" data-en="30+ Hours">+30 ساعة تدريبية</div>
+                <p style="color: var(--text-muted); font-size: 0.92rem;" data-ar="خبرة في تبسيط الأفكار المعقدة والتأثير المباشر في الجمهور." data-en="Proven stage presence and ability to simplify complex ideas.">خبرة في تبسيط الأفكار المعقدة والتأثير المباشر في الجمهور.</p>
             </div>
 
         </div>
@@ -623,10 +697,10 @@
     <!-- Instant Hook Generator Section -->
     <section class="container generator-section">
         <div class="generator-card destructible">
-            <span class="soft-pill-tag">⚡ <span data-ar="جرب دماغي دلوقتي" data-en="Test My Brain Live">جرب دماغي دلوقتي</span></span>
+            <span class="soft-pill-tag">⚡ <span data-ar="اختبر أسلوب كتابتي بنفسك" data-en="Test My Copywriting Live">اختبر أسلوب كتابتي بنفسك</span></span>
             <h2 style="font-size: 2rem; font-weight: 900; margin-bottom: 8px;" data-ar="مولّد الهُوكات الفوري" data-en="Instant Hook Generator">مولّد الهُوكات الفوري</h2>
-            <p style="color: var(--text-muted); max-width: 560px; margin: 0 auto;" data-ar="اختار مجال شغلك ودوس على الزرار، وهطلعلك حالاً جملة افتتاحية (Hook) تخلي العميل يوقف تقليب!" data-en="Pick your business niche and hit generate to get a scroll-stopping opening hook!">
-                اختار مجال شغلك ودوس على الزرار، وهطلعلك حالاً جملة افتتاحية (Hook) تخلي العميل يوقف تقليب!
+            <p style="color: var(--text-muted); max-width: 580px; margin: 0 auto;" data-ar="اختر مجال مشروعك وشاهد كيف نحول الفكرة العادية إلى جملة افتتاحية تجبر المشاهد على المتابعة." data-en="Select your industry and see how we turn an ordinary idea into a scroll-stopping opening line.">
+                اختر مجال مشروعك وشاهد كيف نحول الفكرة العادية إلى جملة افتتاحية تجبر المشاهد على المتابعة.
             </p>
 
             <div class="generator-controls">
@@ -641,13 +715,13 @@
 
                 <button class="generate-btn" onclick="generateHook()">
                     <span>⚡</span>
-                    <span data-ar="ولّد هُوك جديد" data-en="Generate Hook">ولّد هُوك جديد</span>
+                    <span data-ar="اقترح هُوك جديد" data-en="Generate Fresh Hook">اقترح هُوك جديد</span>
                 </button>
             </div>
 
             <div class="hook-output-box">
                 <div class="generated-hook-text" id="hookOutput">
-                    "لو فاكر إن كل البرجرز شبه بعض.. استنى لما تشوف الجبنة وهي بتسيح في أول قطمة!"
+                    "لو فاكر إن كل الأكل الشرقي واحد.. استنى لما تشوف الطاجن ده وهو لسه طالع من الفرن بيغلي!"
                 </div>
                 <a href="#" id="sendHookWa" target="_blank" class="btn-smooth-primary">
                     <i class="fa-brands fa-whatsapp"></i>
@@ -657,48 +731,113 @@
         </div>
     </section>
 
+    <!-- Client Reviews / Screenshots Wall -->
+    <section class="container reviews-section">
+        <div class="section-title-area destructible">
+            <span class="soft-pill-tag">💬 <span data-ar="آراء العملاء" data-en="Client Feedback">آراء العملاء</span></span>
+            <h2 data-ar="كلام العملاء بعد الشغل" data-en="What Clients Say">كلام العملاء بعد الشغل</h2>
+            <p style="color: var(--text-muted);" data-ar="نتائج حقيقية وردود أفعال من براندات اشتغلت معاها (اضغط على أي سكرين للتكبير)" data-en="Real results and screenshots from brands I worked with (Click any screenshot to zoom)">نتائج حقيقية وردود أفعال من براندات اشتغلت معاها (اضغط على أي سكرين للتكبير)</p>
+        </div>
+
+        <div class="reviews-grid">
+            <!-- Review Screenshot 1 -->
+            <div class="review-card destructible" onclick="openLightbox('review1.jpg')">
+                <div class="screenshot-frame">
+                    <img src="review1.jpg" alt="تقييم عميل 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="placeholder-overlay" style="display: none;">
+                        <i class="fa-solid fa-image fa-2x" style="color: var(--blue-electric); margin-bottom: 10px;"></i>
+                        <strong style="color: var(--text-main);" data-ar="مكان سكرين شوت #01" data-en="Screenshot Slot #01">مكان سكرين شوت #01</strong>
+                        <span style="font-size: 0.8rem; margin-top: 4px;">ارفع الصورة باسم review1.jpg</span>
+                    </div>
+                </div>
+                <div class="review-meta">
+                    <span style="font-weight: 700; font-size: 0.9rem;" data-ar="إشادة بالنتائج والسكريبتات" data-en="Copywriting & Results">إشادة بالنتائج والسكريبتات</span>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+
+            <!-- Review Screenshot 2 -->
+            <div class="review-card destructible" onclick="openLightbox('review2.jpg')">
+                <div class="screenshot-frame">
+                    <img src="review2.jpg" alt="تقييم عميل 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="placeholder-overlay" style="display: none;">
+                        <i class="fa-solid fa-image fa-2x" style="color: var(--amber-warm); margin-bottom: 10px;"></i>
+                        <strong style="color: var(--text-main);" data-ar="مكان سكرين شوت #02" data-en="Screenshot Slot #02">مكان سكرين شوت #02</strong>
+                        <span style="font-size: 0.8rem; margin-top: 4px;">ارفع الصورة باسم review2.jpg</span>
+                    </div>
+                </div>
+                <div class="review-meta">
+                    <span style="font-weight: 700; font-size: 0.9rem;" data-ar="تقييم جودة المونتاج" data-en="Video Editing Quality">تقييم جودة المونتاج</span>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+
+            <!-- Review Screenshot 3 -->
+            <div class="review-card destructible" onclick="openLightbox('review3.jpg')">
+                <div class="screenshot-frame">
+                    <img src="review3.jpg" alt="تقييم عميل 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="placeholder-overlay" style="display: none;">
+                        <i class="fa-solid fa-image fa-2x" style="color: #C084FC; margin-bottom: 10px;"></i>
+                        <strong style="color: var(--text-main);" data-ar="مكان سكرين شوت #03" data-en="Screenshot Slot #03">مكان سكرين شوت #03</strong>
+                        <span style="font-size: 0.8rem; margin-top: 4px;">ارفع الصورة باسم review3.jpg</span>
+                    </div>
+                </div>
+                <div class="review-meta">
+                    <span style="font-weight: 700; font-size: 0.9rem;" data-ar="تفاعل الحملات الإعلانية" data-en="Campaign Engagement">تفاعل الحملات الإعلانية</span>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Portfolio Slots -->
     <section class="container portfolio-section">
         <div class="section-title-area destructible">
-            <span class="soft-pill-tag" data-ar="معرض الأعمال" data-en="Portfolio">معرض الأعمال</span>
-            <h2 data-ar="مساحات جاهزة لمشاريعك" data-en="Ready Spaces for Your Work">مساحات جاهزة لمشاريعك</h2>
+            <span class="soft-pill-tag" data-ar="معرض الأعمال" data-en="Selected Works">معرض الأعمال</span>
+            <h2 data-ar="نماذج من شغلي" data-en="Featured Projects">نماذج من شغلي</h2>
+            <p style="color: var(--text-muted);" data-ar="مشاريع مختارة تجمع بين قوة الكلمة وجاذبية الصورة" data-en="Selected campaigns combining persuasive copy and visual storytelling">مشاريع مختارة تجمع بين قوة الكلمة وجاذبية الصورة</p>
         </div>
 
         <div class="clips-grid">
             <div class="smooth-clip destructible">
                 <div class="clip-visual" style="color: var(--blue-electric);"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                <h3 data-ar="مشروع تسويق ومحتوى #01" data-en="Marketing & Copy #01">مشروع تسويق ومحتوى #01</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="مكان مخصص لعرض البراند وفكرة الحملة والنتيجة." data-en="Showcase your brand campaign angle and results.">مكان مخصص لعرض البراند وفكرة الحملة والنتيجة.</p>
+                <h3 data-ar="حملات التسويق والكتابة الإبداعية" data-en="Marketing & Copywriting">حملات التسويق والكتابة الإبداعية</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="قريباً: عرض تفصيلي لأقوى الحملات والسكريبتات للبراندات." data-en="Coming soon: Detailed breakdown of top brand campaigns.">قريباً: عرض تفصيلي لأقوى الحملات والسكريبتات للبراندات.</p>
             </div>
 
             <div class="smooth-clip destructible">
                 <div class="clip-visual" style="color: var(--amber-warm);"><i class="fa-solid fa-circle-play"></i></div>
-                <h3 data-ar="ريل مونتاج احترافي #02" data-en="Pro Reel Edit #02">ريل مونتاج احترافي #02</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="مكان لتضمين فيديو تيك توك يشتغل جوه الموقع مباشرة." data-en="Embed a playable TikTok Reel directly here.">مكان لتضمين فيديو تيك توك يشتغل جوه الموقع مباشرة.</p>
+                <h3 data-ar="إنتاج ومونتاج الريلز" data-en="High-Retention Reels">إنتاج ومونتاج الريلز</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="قريباً: فيديوهات مختارة بأعلى نسب مشاهدة وتفاعل." data-en="Coming soon: Featured high-retention video edits.">قريباً: فيديوهات مختارة بأعلى نسب مشاهدة وتفاعل.</p>
             </div>
 
             <div class="smooth-clip destructible">
                 <div class="clip-visual" style="color: #C084FC;"><i class="fa-solid fa-microphone-lines"></i></div>
-                <h3 data-ar="ورش المهارات الحياتية #03" data-en="Life Skills Workshops #03">ورش المهارات الحياتية #03</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="ملخص وتوثيق للـ 30 ساعة تدريبية." data-en="Highlights from your 30+ hours of training.">ملخص وتوثيق للـ 30 ساعة تدريبية.</p>
+                <h3 data-ar="ورش التدريب وتطوير المهارات" data-en="Training & Workshops">ورش التدريب وتطوير المهارات</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="قريباً: توثيق لأهم الجلسات التدريبية وورش العمل." data-en="Coming soon: Highlights from live training sessions.">قريباً: توثيق لأهم الجلسات التدريبية وورش العمل.</p>
             </div>
         </div>
     </section>
 
     <footer class="destructible">
-        <p data-ar="عبدالرحمن خالد عبدالحكيم © 2026" data-en="Abdelrahman Khaled Abdelhakim © 2026">عبدالرحمن خالد عبدالحكيم © 2026</p>
+        <p data-ar="عبدالرحمن خالد عبدالحكيم — صناعة محتوى يصنع الفارق © 2026" data-en="Abdelrahman Khaled Abdelhakim — Content That Makes a Difference © 2026">عبدالرحمن خالد عبدالحكيم — صناعة محتوى يصنع الفارق © 2026</p>
     </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+        <img id="lightboxImg" src="" alt="Screenshot Zoom">
+    </div>
 
     <!-- Panic Overlay -->
     <div class="panic-overlay" id="panicOverlay">
         <div class="panic-modal">
             <div style="font-size: 3rem; margin-bottom: 10px;">🤯</div>
-            <h2 style="font-size: 1.7rem; font-weight: 900; margin-bottom: 12px; color: var(--blue-cyan);" data-ar="شوفت؟ الفضول خلاك تدوس!" data-en="See? Curiosity Made You Click!">شوفت؟ الفضول خلاك تدوس!</h2>
-            <p style="color: var(--text-muted); font-size: 1.05rem;" data-ar="رغم التحذير، فضولك خلاك تدوس علشان تشوف إيه اللي هيحصل.. وده بالظبط اللي بعمله في الـ Hooks بتاعتي علشان أخلي جمهورك يوقف Scroll!" data-en="Despite the warning, curiosity made you click.. and that's the exact psychology I put into every Hook!">
-                رغم التحذير، فضولك خلاك تدوس علشان تشوف إيه اللي هيحصل.. وده بالظبط اللي بعمله في الـ Hooks بتاعتي علشان أخلي جمهورك يوقف Scroll!
+            <h2 style="font-size: 1.7rem; font-weight: 900; margin-bottom: 12px; color: var(--blue-cyan);" data-ar="شوفت؟ الفضول هو المحرك الأول!" data-en="See? Curiosity Drives Action!">شوفت؟ الفضول هو المحرك الأول!</h2>
+            <p style="color: var(--text-muted); font-size: 1.05rem;" data-ar="رغم التحذير، فضولك خلاك تضغط علشان تكتشف اللي ورا الزرار.. ودي بالظبط سيكولوجية الهُوك اللي ببني عليها كل فيديو وإعلان لعملائي!" data-en="Despite the warning, curiosity made you click to discover what happens.. that exact psychology is how I engineer every Hook for my clients!">
+                رغم التحذير، فضولك خلاك تضغط علشان تكتشف اللي ورا الزرار.. ودي بالظبط سيكولوجية الهُوك اللي ببني عليها كل فيديو وإعلان لعملائي!
             </p>
             <button class="rewind-btn" onclick="rewindPage()">
-                ⏪ <span data-ar="REWIND — رجّع الموقع" data-en="REWIND — Restore">REWIND — رجّع الموقع</span>
+                ⏪ <span data-ar="REWIND — استعادة الصفحة" data-en="REWIND — Restore Page">REWIND — استعادة الصفحة</span>
             </button>
         </div>
     </div>
@@ -707,7 +846,13 @@
         let isHookMode = true;
         let currentLang = 'ar';
 
-        // Hooks Database
+        function openLightbox(src) {
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lightboxImg');
+            img.src = src;
+            lb.classList.add('open');
+        }
+
         const hooksDB = {
             food: {
                 ar: [
@@ -807,8 +952,7 @@
             document.getElementById('sendHookWa').href = `https://wa.me/201118184864?text=${encodeURIComponent(msg)}`;
         }
 
-        // Initialize WhatsApp link on load
-        updateWhatsappLink("لو فاكر إن كل البرجرز شبه بعض.. استنى لما تشوف الجبنة وهي بتسيح في أول قطمة!");
+        updateWhatsappLink("لو فاكر إن كل الأكل الشرقي واحد.. استنى لما تشوف الطاجن ده وهو لسه طالع من الفرن بيغلي!");
 
         function triggerPanic() {
             document.querySelectorAll('.destructible').forEach(function(el) {
@@ -839,18 +983,18 @@
 
             if (isHookMode) {
                 headline.innerHTML = currentLang === 'ar' 
-                    ? 'أول <span class="gradient-text">3 ثواني</span> في الفيديو هما اللي بيقرروا العميل هيكمل ولا هيعمل Scroll!'
-                    : 'The first <span class="gradient-text">3 seconds</span> decide whether your viewer stays or scrolls away!';
+                    ? 'الجمهور مش بيدور على إعلان.. الجمهور بيدور على <span class="gradient-text">قصة توقفه</span> في أول 3 ثواني!'
+                    : 'Audiences don’t want ads.. they want a <span class="gradient-text">story that stops them</span> in 3 seconds!';
                 subtext.textContent = currentLang === 'ar'
-                    ? 'أنا عبدالرحمن خالد عبدالحكيم — بجمع بين سيكولوجية الماركتينج، انسيابية المونتاج، ومهارات الإلقاء والتدريب علشان أحوّل فكرتك لمحتوى الناس تفتكره وتشتري بسببه.'
-                    : 'I am Abdelrahman Khaled — blending marketing psychology, fluid video editing, and stage presence to turn ideas into unforgettable content.';
+                    ? 'أنا عبدالرحمن خالد عبدالحكيم — بدمج بين سيكولوجية البيع، صياغة السكريبتات الخاطفة، وإيقاع المونتاج السينمائي علشان أحوّل المشاهدات العابرة لعملاء حقيقيين.'
+                    : 'I am Abdelrahman Khaled — combining buyer psychology, high-converting scripts, and sharp video editing to turn passive views into real customers.';
             } else {
                 headline.innerHTML = currentLang === 'ar'
-                    ? 'مرحباً، أنا عبدالرحمن خالد. أعمل في مجال التسويق والمونتاج.'
-                    : 'Hello, I am Abdelrahman Khaled. I work in marketing and video editing.';
+                    ? 'عبدالرحمن خالد — خدمات التسويق الرقمي والمونتاج والتدريب.'
+                    : 'Abdelrahman Khaled — Digital Marketing, Video Editing & Training.';
                 subtext.textContent = currentLang === 'ar'
-                    ? 'أقدم خدمات كتابة المحتوى وتحرير الفيديو والتدريب للعملاء والشركات باحترافية عالية.'
-                    : 'I provide content writing, video editing, and training services for clients and companies.';
+                    ? 'نقدم حلول كتابة المحتوى الإعلاني وتحرير الفيديوهات وتدريب المهارات للشركات والأفراد.'
+                    : 'Providing copywriting, video editing, and skills training solutions for businesses and individuals.';
             }
         }
 
@@ -868,19 +1012,19 @@
             }
 
             const linesAr = [
-                '🎬 بدأت في الماركتينج من نوفمبر 2023...',
-                '✍️ اتعلمت إزاي الكلمة الصح بتحرك مشاعر العميل...',
-                '✂️ ومن 8 شهور دخلت عالم المونتاج وصناعة الريلز...',
-                '🎤 وقدمت أكتر من 30 ساعة تدريب مهارات حياتية...',
-                '🚀 والنهاردة جاهز أعمل معاك محتوى يكسر الدنيا!'
+                '🎯 من نوفمبر 2023 وأنا بحوّل الأفكار العادية لرسائل تسويقية بتبيع...',
+                '✍️ سر المحتوى الناجح مش في الكلام الكتير.. السر في أول جملة تخطف الانتباه.',
+                '🎬 ومع خبرة +8 شهور في المونتاج، بنربط الكلمة بالصورة والصوت بأسرع إيقاع.',
+                '🎤 وبخبرة +30 ساعة تدريب، بعرف أوصل أي رسالة ببساطة وإقناع لأي جمهور.',
+                '🚀 جاهز نخلي براندك هو الاختيار الأول في مجاله؟'
             ];
 
             const linesEn = [
-                '🎬 Started my marketing journey in Nov 2023...',
-                '✍️ Learned how the right hook moves audiences...',
-                '✂️ Added 8+ months of fluid Reels editing...',
-                '🎤 Delivered 30+ hours of life skills training...',
-                '🚀 Ready to turn your brand into a scroll-stopper!'
+                '🎯 Since Nov 2023, turning ordinary ideas into high-converting marketing...',
+                '✍️ Great content isn’t about saying more — it’s about hooking attention first.',
+                '🎬 With 8+ months in editing, every cut and sound effect keeps viewers locked in.',
+                '🎤 Backed by 30+ training hours, I know how to communicate with clarity and impact.',
+                '🚀 Ready to make your brand the obvious choice in your market?'
             ];
 
             const lines = currentLang === 'ar' ? linesAr : linesEn;
@@ -899,7 +1043,7 @@
                     wave.classList.remove('playing');
                     btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i>';
                 }
-            }, 2200);
+            }, 2400);
         }
 
         function toggleLanguage() {
