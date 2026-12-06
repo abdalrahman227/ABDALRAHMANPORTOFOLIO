@@ -12,7 +12,7 @@
     <style>
         :root {
             --bg-dark: #050B1A;
-            --glass-bg: rgba(15, 29, 61, 0.65);
+            --glass-bg: rgba(15, 29, 61, 0.62);
             --blue-electric: #38BDF8;
             --blue-royal: #2563EB;
             --blue-cyan: #22D3EE;
@@ -48,29 +48,25 @@
             letter-spacing: -0.5px;
         }
 
-        /* Liquid Background */
-        .liquid-bg {
+        /* Interactive Cyber Constellation Canvas + Ambient Glow */
+        #constellationCanvas {
             position: fixed;
             inset: 0;
+            width: 100%;
+            height: 100%;
             z-index: -1;
-            overflow: hidden;
             pointer-events: none;
         }
 
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(90px);
-            opacity: 0.45;
-            animation: fluidMove 15s infinite alternate ease-in-out;
-        }
-
-        .blob-1 { width: 500px; height: 500px; background: var(--blue-royal); top: -100px; right: -80px; }
-        .blob-2 { width: 450px; height: 450px; background: var(--blue-cyan); bottom: -100px; left: -100px; animation-delay: -5s; }
-
-        @keyframes fluidMove {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(35px, -35px) scale(1.1); }
+        .ambient-glow {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.28), transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(34, 211, 238, 0.22), transparent 45%),
+                #050B1A;
+            pointer-events: none;
         }
 
         /* Cinematic Camera Shake & Glitch */
@@ -136,7 +132,7 @@
         .floating-nav {
             max-width: 960px;
             margin: 0 auto;
-            background: rgba(10, 20, 44, 0.85);
+            background: rgba(10, 20, 44, 0.82);
             backdrop-filter: blur(16px);
             border: 1px solid var(--glass-border);
             border-radius: 100px;
@@ -233,6 +229,7 @@
             align-items: center;
             gap: 14px;
             background: var(--glass-bg);
+            backdrop-filter: blur(12px);
             border: 1px solid var(--glass-border);
             padding: 8px 20px;
             border-radius: 100px;
@@ -274,7 +271,7 @@
 
         .hero-card {
             background: var(--glass-bg);
-            backdrop-filter: blur(18px);
+            backdrop-filter: blur(16px);
             border: 1px solid var(--glass-border);
             border-radius: 38px;
             padding: 52px 32px;
@@ -376,7 +373,8 @@
         .marquee-wrapper {
             margin: 25px 0 35px;
             padding: 14px 0;
-            background: linear-gradient(90deg, rgba(37, 99, 235, 0.2), rgba(34, 211, 238, 0.18));
+            background: linear-gradient(90deg, rgba(37, 99, 235, 0.22), rgba(34, 211, 238, 0.18));
+            backdrop-filter: blur(8px);
             border-top: 1px solid rgba(56, 189, 248, 0.25);
             border-bottom: 1px solid rgba(56, 189, 248, 0.25);
             transform: rotate(-1.2deg) scale(1.02);
@@ -540,7 +538,7 @@
         .generator-section { padding: 20px 0 40px; }
 
         .generator-card {
-            background: linear-gradient(145deg, rgba(15, 29, 61, 0.8), rgba(8, 17, 38, 0.9));
+            background: linear-gradient(145deg, rgba(15, 29, 61, 0.78), rgba(8, 17, 38, 0.88));
             backdrop-filter: blur(20px);
             border: 1px solid rgba(56, 189, 248, 0.35);
             border-radius: 36px;
@@ -620,6 +618,7 @@
 
         .smooth-clip {
             background: var(--glass-bg);
+            backdrop-filter: blur(16px);
             border: 1px solid var(--glass-border);
             border-radius: 28px;
             padding: 22px;
@@ -866,8 +865,8 @@
         .panic-overlay {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at center, rgba(15, 29, 61, 0.88), rgba(5, 11, 26, 0.97));
-            backdrop-filter: blur(18px);
+            background: radial-gradient(circle at center, rgba(15, 29, 61, 0.85), rgba(5, 11, 26, 0.96));
+            backdrop-filter: blur(16px);
             z-index: 9999;
             display: flex;
             align-items: center;
@@ -983,10 +982,8 @@
 </head>
 <body>
 
-    <div class="liquid-bg">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-    </div>
+    <div class="ambient-glow"></div>
+    <canvas id="constellationCanvas"></canvas>
 
     <!-- Header -->
     <div class="nav-wrapper destructible">
@@ -1349,42 +1346,231 @@
     </div>
 
     <script>
+        /* =========================================================
+           1. INTERACTIVE CYBER PARTICLE CONSTELLATION BACKGROUND
+           ========================================================= */
+        const canvas = document.getElementById('constellationCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let shockwaves = [];
+        let isPanicChaos = false;
+
+        const pointer = { x: null, y: null, radius: 165 };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        window.addEventListener('mousemove', (e) => {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+        });
+
+        window.addEventListener('mouseleave', () => {
+            pointer.x = null;
+            pointer.y = null;
+        });
+
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                pointer.x = e.touches[0].clientX;
+                pointer.y = e.touches[0].clientY;
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchend', () => {
+            pointer.x = null;
+            pointer.y = null;
+        });
+
+        // Click Shockwave Ripple & Particle Blast
+        window.addEventListener('click', (e) => {
+            shockwaves.push({
+                x: e.clientX,
+                y: e.clientY,
+                radius: 5,
+                maxRadius: 240,
+                alpha: 0.75
+            });
+
+            particles.forEach(p => {
+                const dx = p.x - e.clientX;
+                const dy = p.y - e.clientY;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 180 && dist > 0) {
+                    const force = (180 - dist) / 180;
+                    p.vx += (dx / dist) * force * 5.5;
+                    p.vy += (dy / dist) * force * 5.5;
+                }
+            });
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.baseVx = (Math.random() - 0.5) * 0.85;
+                this.baseVy = (Math.random() - 0.5) * 0.85;
+                this.vx = this.baseVx;
+                this.vy = this.baseVy;
+                this.size = Math.random() * 2.4 + 1.1;
+                const palette = ['#38BDF8', '#22D3EE', '#60A5FA', '#F59E0B'];
+                this.color = palette[Math.floor(Math.random() * palette.length)];
+            }
+
+            update() {
+                const speedMult = isPanicChaos ? 4.5 : 1;
+                this.x += this.vx * speedMult;
+                this.y += this.vy * speedMult;
+
+                // Smoothly return velocity to base drift after shockwave
+                this.vx += (this.baseVx - this.vx) * 0.04;
+                this.vy += (this.baseVy - this.vy) * 0.04;
+
+                // Wrap around screen edges
+                if (this.x < 0) this.x = canvas.width;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.y < 0) this.y = canvas.height;
+                if (this.y > canvas.height) this.y = 0;
+
+                // Magnetic attraction toward cursor
+                if (pointer.x !== null && pointer.y !== null) {
+                    const dx = pointer.x - this.x;
+                    const dy = pointer.y - this.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < pointer.radius && dist > 18) {
+                        this.x += (dx / dist) * 1.15;
+                        this.y += (dy / dist) * 1.15;
+                    }
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = isPanicChaos ? '#EF4444' : this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = isPanicChaos ? '#EF4444' : this.color;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const area = canvas.width * canvas.height;
+            const count = Math.min(95, Math.max(38, Math.floor(area / 15000)));
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateConstellation() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Click Shockwaves
+            for (let s = shockwaves.length - 1; s >= 0; s--) {
+                const sw = shockwaves[s];
+                sw.radius += 7;
+                sw.alpha -= 0.022;
+                if (sw.alpha <= 0) {
+                    shockwaves.splice(s, 1);
+                    continue;
+                }
+                ctx.beginPath();
+                ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(34, 211, 238, ${sw.alpha})`;
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+            }
+
+            // Update & Connect Particles
+            for (let i = 0; i < particles.length; i++) {
+                const p1 = particles[i];
+                p1.update();
+                p1.draw();
+
+                // Connect to nearby particles
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+                    const maxLink = 135;
+                    if (dist < maxLink) {
+                        const opacity = (1 - dist / maxLink) * 0.42;
+                        ctx.beginPath();
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = isPanicChaos
+                            ? `rgba(239, 68, 68, ${opacity})`
+                            : `rgba(56, 189, 248, ${opacity})`;
+                        ctx.lineWidth = 0.9;
+                        ctx.stroke();
+                    }
+                }
+
+                // Connect particle directly to mouse pointer
+                if (pointer.x !== null && pointer.y !== null) {
+                    const mDist = Math.hypot(p1.x - pointer.x, p1.y - pointer.y);
+                    if (mDist < pointer.radius) {
+                        const mOpacity = (1 - mDist / pointer.radius) * 0.75;
+                        ctx.beginPath();
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(pointer.x, pointer.y);
+                        ctx.strokeStyle = `rgba(34, 211, 238, ${mOpacity})`;
+                        ctx.lineWidth = 1.2;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animateConstellation);
+        }
+
+        resizeCanvas();
+        animateConstellation();
+
+        /* =========================================================
+           2. SITE INTERACTIVITY, PANIC REWIND & GOOGLE SHEETS REVIEWS
+           ========================================================= */
         const GOOGLE_SHEET_API = "https://script.google.com/macros/s/AKfycbwy2ya2a2Ey7dqGpV-RVUQzeDjrNTLUuzNn4cfo3N91_5qem-Ihz9inkR-pHaDnaoo/exec";
         let isHookMode = true;
         let currentLang = 'ar';
         let selectedRating = 5;
 
-        // Sound Effects Generator (Web Audio API - Zero external files)
         function playEditorSound(type) {
             try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
                 osc.connect(gain);
-                gain.connect(ctx.destination);
+                gain.connect(audioCtx.destination);
 
                 if (type === 'crash') {
                     osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(220, ctx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(32, ctx.currentTime + 0.55);
-                    gain.gain.setValueAtTime(0.14, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+                    osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(32, audioCtx.currentTime + 0.55);
+                    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55);
                     osc.start();
-                    osc.stop(ctx.currentTime + 0.55);
+                    osc.stop(audioCtx.currentTime + 0.55);
                 } else if (type === 'rewind') {
                     osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(140, ctx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(680, ctx.currentTime + 0.45);
-                    gain.gain.setValueAtTime(0.12, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+                    osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(680, audioCtx.currentTime + 0.45);
+                    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
                     osc.start();
-                    osc.stop(ctx.currentTime + 0.45);
+                    osc.stop(audioCtx.currentTime + 0.45);
                 }
             } catch (e) {}
         }
 
-        // Upgraded Staggered Collapse & Rewind Animation
         function triggerPanic() {
+            isPanicChaos = true;
             document.body.classList.add('camera-shaking', 'destroyed');
             playEditorSound('crash');
 
@@ -1414,6 +1600,7 @@
         }
 
         function rewindPage() {
+            isPanicChaos = false;
             document.getElementById('panicOverlay').classList.remove('visible');
             playEditorSound('rewind');
 
@@ -1436,7 +1623,6 @@
             }, 1200);
         }
 
-        // Star Rating Picker Logic
         document.querySelectorAll('#starPicker span').forEach(star => {
             star.addEventListener('click', () => {
                 selectedRating = parseInt(star.getAttribute('data-val'));
@@ -1446,7 +1632,6 @@
             });
         });
 
-        // Fetch Approved Reviews from Google Sheets & Append to Carousel
         async function loadApprovedReviews() {
             const track = document.getElementById('reviewsTrack');
             try {
@@ -1488,7 +1673,6 @@
 
         loadApprovedReviews();
 
-        // Submit New Client Review to Google Sheets
         async function submitClientReview(e) {
             e.preventDefault();
             const btn = document.getElementById('revSubmitBtn');
@@ -1530,7 +1714,6 @@
             }
         }
 
-        // Staggered Scroll Reveal Observer
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry, i) => {
                 if (entry.isIntersecting) {
@@ -1544,7 +1727,6 @@
 
         document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
 
-        // 3D Card Tilt & Magnetic Buttons
         if (window.matchMedia('(pointer: fine)').matches) {
             document.querySelectorAll('.tilt-card').forEach(card => {
                 card.addEventListener('mousemove', (e) => {
