@@ -85,7 +85,6 @@
             transform: translateY(0) scale(1);
         }
 
-        /* 3D Tilt & Glare Effect */
         .tilt-card {
             transform-style: preserve-3d;
             transition: transform 0.18s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
@@ -269,7 +268,6 @@
 
         .hero-buttons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 
-        /* Magnetic & Shine Buttons */
         .magnetic-btn {
             position: relative;
             overflow: hidden;
@@ -347,9 +345,7 @@
             animation: marqueeScroll 22s linear infinite;
         }
 
-        .marquee-wrapper:hover .marquee-track {
-            animation-play-state: paused;
-        }
+        .marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
 
         .marquee-item {
             font-size: 1.45rem;
@@ -359,19 +355,14 @@
             gap: 14px;
         }
 
-        .marquee-dot {
-            color: var(--amber-warm);
-            font-size: 1.1rem;
-        }
+        .marquee-dot { color: var(--amber-warm); font-size: 1.1rem; }
 
         @keyframes marqueeScroll {
             0% { transform: translateX(0); }
             100% { transform: translateX(50%); }
         }
 
-        html[dir="ltr"] .marquee-track {
-            animation: marqueeScrollLtr 22s linear infinite;
-        }
+        html[dir="ltr"] .marquee-track { animation: marqueeScrollLtr 22s linear infinite; }
 
         @keyframes marqueeScrollLtr {
             0% { transform: translateX(0); }
@@ -577,36 +568,68 @@
             transition: opacity 0.2s ease, transform 0.2s ease;
         }
 
-        /* Client Reviews / Screenshots Section */
-        .reviews-section { padding: 30px 0 40px; }
-        .section-title-area { text-align: center; margin-bottom: 34px; }
+        /* Infinite Rotating Client Reviews Carousel */
+        .reviews-section { padding: 35px 0 45px; overflow: hidden; }
+        .section-title-area { text-align: center; margin-bottom: 34px; padding: 0 24px; }
 
-        .reviews-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
+        .reviews-carousel-outer {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 14px 0;
+            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+        }
+
+        .reviews-track {
+            display: flex;
             gap: 22px;
+            width: max-content;
+            animation: scrollReviewsRtl 32s linear infinite;
+        }
+
+        html[dir="ltr"] .reviews-track {
+            animation: scrollReviewsLtr 32s linear infinite;
+        }
+
+        .reviews-carousel-outer:hover .reviews-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes scrollReviewsRtl {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+
+        @keyframes scrollReviewsLtr {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
 
         .review-card {
+            width: 310px;
+            flex-shrink: 0;
             background: var(--glass-bg);
+            backdrop-filter: blur(14px);
             border: 1px solid var(--glass-border);
             border-radius: 28px;
-            padding: 18px;
+            padding: 16px;
             cursor: pointer;
-            position: relative;
-            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .review-card:hover {
             border-color: var(--blue-cyan);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 18px 40px rgba(0, 240, 255, 0.18);
         }
 
         .screenshot-frame {
             width: 100%;
-            height: 240px;
+            height: 250px;
             border-radius: 18px;
-            background: rgba(5, 11, 26, 0.8);
-            border: 1px dashed rgba(56, 189, 248, 0.3);
+            background: rgba(5, 11, 26, 0.85);
+            border: 1px dashed rgba(56, 189, 248, 0.35);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -624,7 +647,7 @@
         }
 
         .review-card:hover .screenshot-frame img {
-            transform: scale(1.04);
+            transform: scale(1.05);
         }
 
         .placeholder-overlay {
@@ -641,8 +664,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 14px;
-            padding: 0 4px;
+            margin-top: 12px;
+            padding: 0 6px;
         }
 
         .stars { color: var(--amber-warm); font-size: 0.85rem; }
@@ -674,9 +697,7 @@
             padding: 22px;
         }
 
-        .smooth-clip:hover {
-            border-color: var(--blue-electric);
-        }
+        .smooth-clip:hover { border-color: var(--blue-electric); }
 
         .clip-visual {
             height: 150px;
@@ -736,9 +757,10 @@
 
         @media (max-width: 900px) {
             .card-story, .card-photo, .card-stat { grid-column: span 12; }
-            .clips-grid, .reviews-grid { grid-template-columns: 1fr; }
+            .clips-grid { grid-template-columns: 1fr; }
             .hero-title { font-size: 2.3rem; }
             .generated-hook-text { font-size: 1.12rem; }
+            .review-card { width: 270px; }
         }
     </style>
 </head>
@@ -804,7 +826,6 @@
             <span class="marquee-item">PERSUASIVE COPYWRITING <span class="marquee-dot">✦</span></span>
             <span class="marquee-item">LIFE SKILLS TRAINING <span class="marquee-dot">✦</span></span>
             <span class="marquee-item">CREATIVE DIRECTION <span class="marquee-dot">✦</span></span>
-            <!-- Duplicate for seamless loop -->
             <span class="marquee-item">SCROLL-STOPPING HOOKS <span class="marquee-dot">✦</span></span>
             <span class="marquee-item">HIGH-RETENTION VIDEO EDITING <span class="marquee-dot">✦</span></span>
             <span class="marquee-item">PERSUASIVE COPYWRITING <span class="marquee-dot">✦</span></span>
@@ -910,57 +931,105 @@
         </div>
     </section>
 
-    <!-- Client Reviews / Screenshots Wall -->
-    <section class="container reviews-section">
-        <div class="section-title-area reveal-item destructible">
+    <!-- Infinite Rotating Client Reviews Carousel -->
+    <section class="reviews-section destructible">
+        <div class="section-title-area reveal-item">
             <span class="soft-pill-tag">💬 <span data-ar="آراء العملاء" data-en="Client Feedback">آراء العملاء</span></span>
             <h2 data-ar="كلام العملاء بعد الشغل" data-en="What Clients Say">كلام العملاء بعد الشغل</h2>
-            <p style="color: var(--text-muted);" data-ar="نتائج حقيقية وردود أفعال من براندات اشتغلت معاها (اضغط على أي سكرين للتكبير)" data-en="Real results and screenshots from brands I worked with (Click any screenshot to zoom)">نتائج حقيقية وردود أفعال من براندات اشتغلت معاها (اضغط على أي سكرين للتكبير)</p>
+            <p style="color: var(--text-muted);" data-ar="مرر الماوس لإيقاف الحركة، واضغط على أي سكرين لتكبيره" data-en="Hover to pause, click any screenshot to zoom in">مرر الماوس لإيقاف الحركة، واضغط على أي سكرين لتكبيره</p>
         </div>
 
-        <div class="reviews-grid">
-            <div class="review-card tilt-card reveal-item destructible" onclick="openLightbox('review1.jpg')">
-                <div class="screenshot-frame">
-                    <img src="review1.jpg" alt="تقييم عميل 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <div class="placeholder-overlay" style="display: none;">
-                        <i class="fa-solid fa-image fa-2x" style="color: var(--blue-electric); margin-bottom: 10px;"></i>
-                        <strong style="color: var(--text-main);" data-ar="مكان سكرين شوت #01" data-en="Screenshot Slot #01">مكان سكرين شوت #01</strong>
-                        <span style="font-size: 0.8rem; margin-top: 4px;">ارفع الصورة باسم review1.jpg</span>
+        <div class="reviews-carousel-outer">
+            <div class="reviews-track" id="reviewsTrack">
+                <!-- SET 1 (Original 6 Slots) -->
+                <div class="review-card" onclick="openLightbox('review1.jpg')">
+                    <div class="screenshot-frame">
+                        <img src="review1.jpg" alt="تقييم عميل 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="placeholder-overlay" style="display: none;">
+                            <i class="fa-solid fa-image fa-2x" style="color: var(--blue-electric); margin-bottom: 10px;"></i>
+                            <strong style="color: var(--text-main);">سكرين شوت #01</strong>
+                            <span style="font-size: 0.78rem; margin-top: 4px;">ارفعها باسم review1.jpg</span>
+                        </div>
+                    </div>
+                    <div class="review-meta">
+                        <span style="font-weight: 700; font-size: 0.88rem;" data-ar="إشادة بالسكريبتات" data-en="Copywriting Feedback">إشادة بالسكريبتات</span>
+                        <div class="stars">★★★★★</div>
                     </div>
                 </div>
-                <div class="review-meta">
-                    <span style="font-weight: 700; font-size: 0.9rem;" data-ar="إشادة بالنتائج والسكريبتات" data-en="Copywriting & Results">إشادة بالنتائج والسكريبتات</span>
-                    <div class="stars">★★★★★</div>
-                </div>
-            </div>
 
-            <div class="review-card tilt-card reveal-item destructible" onclick="openLightbox('review2.jpg')">
-                <div class="screenshot-frame">
-                    <img src="review2.jpg" alt="تقييم عميل 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <div class="placeholder-overlay" style="display: none;">
-                        <i class="fa-solid fa-image fa-2x" style="color: var(--amber-warm); margin-bottom: 10px;"></i>
-                        <strong style="color: var(--text-main);" data-ar="مكان سكرين شوت #02" data-en="Screenshot Slot #02">مكان سكرين شوت #02</strong>
-                        <span style="font-size: 0.8rem; margin-top: 4px;">ارفع الصورة باسم review2.jpg</span>
+                <div class="review-card" onclick="openLightbox('review2.jpg')">
+                    <div class="screenshot-frame">
+                        <img src="review2.jpg" alt="تقييم عميل 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="placeholder-overlay" style="display: none;">
+                            <i class="fa-solid fa-image fa-2x" style="color: var(--amber-warm); margin-bottom: 10px;"></i>
+                            <strong style="color: var(--text-main);">سكرين شوت #02</strong>
+                            <span style="font-size: 0.78rem; margin-top: 4px;">ارفعها باسم review2.jpg</span>
+                        </div>
+                    </div>
+                    <div class="review-meta">
+                        <span style="font-weight: 700; font-size: 0.88rem;" data-ar="تقييم المونتاج" data-en="Video Editing Review">تقييم المونتاج</span>
+                        <div class="stars">★★★★★</div>
                     </div>
                 </div>
-                <div class="review-meta">
-                    <span style="font-weight: 700; font-size: 0.9rem;" data-ar="تقييم جودة المونتاج" data-en="Video Editing Quality">تقييم جودة المونتاج</span>
-                    <div class="stars">★★★★★</div>
-                </div>
-            </div>
 
-            <div class="review-card tilt-card reveal-item destructible" onclick="openLightbox('review3.jpg')">
-                <div class="screenshot-frame">
-                    <img src="review3.jpg" alt="تقييم عميل 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <div class="placeholder-overlay" style="display: none;">
-                        <i class="fa-solid fa-image fa-2x" style="color: #C084FC; margin-bottom: 10px;"></i>
-                        <strong style="color: var(--text-main);" data-ar="مكان سكرين شوت #03" data-en="Screenshot Slot #03">مكان سكرين شوت #03</strong>
-                        <span style="font-size: 0.8rem; margin-top: 4px;">ارفع الصورة باسم review3.jpg</span>
+                <div class="review-card" onclick="openLightbox('review3.jpg')">
+                    <div class="screenshot-frame">
+                        <img src="review3.jpg" alt="تقييم عميل 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="placeholder-overlay" style="display: none;">
+                            <i class="fa-solid fa-image fa-2x" style="color: #C084FC; margin-bottom: 10px;"></i>
+                            <strong style="color: var(--text-main);">سكرين شوت #03</strong>
+                            <span style="font-size: 0.78rem; margin-top: 4px;">ارفعها باسم review3.jpg</span>
+                        </div>
+                    </div>
+                    <div class="review-meta">
+                        <span style="font-weight: 700; font-size: 0.88rem;" data-ar="نتائج الحملات" data-en="Campaign Results">نتائج الحملات</span>
+                        <div class="stars">★★★★★</div>
                     </div>
                 </div>
-                <div class="review-meta">
-                    <span style="font-weight: 700; font-size: 0.9rem;" data-ar="تفاعل الحملات الإعلانية" data-en="Campaign Engagement">تفاعل الحملات الإعلانية</span>
-                    <div class="stars">★★★★★</div>
+
+                <div class="review-card" onclick="openLightbox('review4.jpg')">
+                    <div class="screenshot-frame">
+                        <img src="review4.jpg" alt="تقييم عميل 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="placeholder-overlay" style="display: none;">
+                            <i class="fa-solid fa-image fa-2x" style="color: var(--blue-cyan); margin-bottom: 10px;"></i>
+                            <strong style="color: var(--text-main);">سكرين شوت #04</strong>
+                            <span style="font-size: 0.78rem; margin-top: 4px;">ارفعها باسم review4.jpg</span>
+                        </div>
+                    </div>
+                    <div class="review-meta">
+                        <span style="font-weight: 700; font-size: 0.88rem;" data-ar="تفاعل الجمهور" data-en="Audience Engagement">تفاعل الجمهور</span>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+
+                <div class="review-card" onclick="openLightbox('review5.jpg')">
+                    <div class="screenshot-frame">
+                        <img src="review5.jpg" alt="تقييم عميل 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="placeholder-overlay" style="display: none;">
+                            <i class="fa-solid fa-image fa-2x" style="color: var(--amber-warm); margin-bottom: 10px;"></i>
+                            <strong style="color: var(--text-main);">سكرين شوت #05</strong>
+                            <span style="font-size: 0.78rem; margin-top: 4px;">ارفعها باسم review5.jpg</span>
+                        </div>
+                    </div>
+                    <div class="review-meta">
+                        <span style="font-weight: 700; font-size: 0.88rem;" data-ar="التزام وجودة" data-en="Quality & Delivery">التزام وجودة</span>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+
+                <div class="review-card" onclick="openLightbox('review6.jpg')">
+                    <div class="screenshot-frame">
+                        <img src="review6.jpg" alt="تقييم عميل 6" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="placeholder-overlay" style="display: none;">
+                            <i class="fa-solid fa-image fa-2x" style="color: #C084FC; margin-bottom: 10px;"></i>
+                            <strong style="color: var(--text-main);">سكرين شوت #06</strong>
+                            <span style="font-size: 0.78rem; margin-top: 4px;">ارفعها باسم review6.jpg</span>
+                        </div>
+                    </div>
+                    <div class="review-meta">
+                        <span style="font-weight: 700; font-size: 0.88rem;" data-ar="رأي المتدربين" data-en="Training Feedback">رأي المتدربين</span>
+                        <div class="stars">★★★★★</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1021,6 +1090,10 @@
     <script>
         let isHookMode = true;
         let currentLang = 'ar';
+
+        // Auto-duplicate Reviews Track for Seamless Infinite Loop
+        const reviewsTrack = document.getElementById('reviewsTrack');
+        reviewsTrack.innerHTML += reviewsTrack.innerHTML;
 
         // 1. Staggered Scroll Reveal Observer
         const revealObserver = new IntersectionObserver((entries) => {
