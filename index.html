@@ -18,6 +18,7 @@
             --blue-cyan: #22D3EE;
             --amber-warm: #F59E0B;
             --red-panic: #EF4444;
+            --purple-edu: #C084FC;
             --text-main: #F8FAFC;
             --text-muted: #94A3B8;
             --glass-border: rgba(56, 189, 248, 0.25);
@@ -101,10 +102,7 @@
             position: relative;
         }
 
-        /* Physics Collapse & Spring Rewind */
-        .destructible {
-            will-change: transform, opacity;
-        }
+        .destructible { will-change: transform, opacity; }
 
         .destructible.collapsing {
             transition: transform 0.85s cubic-bezier(0.55, 0.055, 0.675, 0.19), opacity 0.7s ease-in !important;
@@ -120,7 +118,7 @@
             position: sticky;
             top: 16px;
             z-index: 100;
-            padding: 0 20px;
+            padding: 0 16px;
             animation: slideDownNav 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
@@ -130,16 +128,17 @@
         }
 
         .floating-nav {
-            max-width: 960px;
+            max-width: 1120px;
             margin: 0 auto;
-            background: rgba(10, 20, 44, 0.82);
+            background: rgba(10, 20, 44, 0.86);
             backdrop-filter: blur(16px);
             border: 1px solid var(--glass-border);
             border-radius: 100px;
-            padding: 10px 24px;
+            padding: 10px 22px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
         }
 
@@ -147,9 +146,10 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 1.35rem;
+            font-size: 1.32rem;
             color: var(--text-main);
             text-decoration: none;
+            flex-shrink: 0;
         }
 
         .pulse-orb {
@@ -166,17 +166,69 @@
             50% { transform: scale(1.45); box-shadow: 0 0 18px var(--blue-cyan); }
         }
 
-        .nav-actions { display: flex; align-items: center; gap: 10px; }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        /* New Nav Pills: Quiz & Learn Marketing */
+        .nav-quiz-pill {
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(37, 99, 235, 0.25));
+            border: 1px solid rgba(34, 211, 238, 0.5);
+            color: #67E8F9;
+            padding: 6px 14px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.25s;
+        }
+
+        .nav-quiz-pill:hover {
+            background: var(--blue-cyan);
+            color: #050B1A;
+            transform: scale(1.05);
+            box-shadow: 0 0 16px rgba(34, 211, 238, 0.45);
+        }
+
+        .nav-learn-pill {
+            background: rgba(192, 132, 252, 0.16);
+            border: 1px solid rgba(192, 132, 252, 0.5);
+            color: #E9D5FF;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.25s;
+        }
+
+        .nav-learn-pill:hover {
+            background: var(--purple-edu);
+            color: #050B1A;
+            transform: scale(1.05);
+            box-shadow: 0 0 16px rgba(192, 132, 252, 0.45);
+        }
 
         .nav-link-pill {
             background: rgba(245, 158, 11, 0.14);
             border: 1px solid rgba(245, 158, 11, 0.4);
             color: #FCD34D;
-            padding: 6px 15px;
+            padding: 6px 14px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -193,11 +245,11 @@
             background: rgba(239, 68, 68, 0.18);
             border: 1px solid var(--red-panic);
             color: #FCA5A5;
-            padding: 6px 15px;
+            padding: 6px 14px;
             border-radius: 50px;
             font-family: inherit;
             font-weight: 700;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             cursor: pointer;
             transition: 0.25s;
         }
@@ -208,12 +260,12 @@
             background: rgba(56, 189, 248, 0.15);
             border: 1px solid var(--glass-border);
             color: var(--blue-electric);
-            padding: 6px 15px;
+            padding: 6px 14px;
             border-radius: 50px;
             cursor: pointer;
             font-weight: 700;
             font-family: inherit;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             transition: 0.25s;
         }
 
@@ -739,7 +791,6 @@
             color: var(--text-muted);
         }
 
-        /* Text Review Card Style (from Google Sheets) */
         .text-review-box {
             height: 230px;
             border-radius: 18px;
@@ -800,9 +851,9 @@
             text-align: start;
         }
 
-        .form-input, .form-textarea {
+        .form-input, .form-textarea, .form-select {
             width: 100%;
-            background: rgba(5, 11, 26, 0.8);
+            background: rgba(5, 11, 26, 0.85);
             border: 1px solid var(--glass-border);
             color: var(--text-main);
             padding: 13px 18px;
@@ -813,7 +864,7 @@
             transition: border-color 0.25s;
         }
 
-        .form-input:focus, .form-textarea:focus { border-color: var(--blue-cyan); }
+        .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--blue-cyan); }
 
         .form-full { grid-column: span 2; }
 
@@ -844,6 +895,57 @@
             color: var(--blue-cyan);
             display: none;
         }
+
+        /* Learn Marketing Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 11, 26, 0.88);
+            backdrop-filter: blur(14px);
+            z-index: 10001;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .learn-modal-card {
+            max-width: 560px;
+            width: 100%;
+            background: linear-gradient(145deg, #0F1D3D, #071024);
+            border: 1.5px solid rgba(192, 132, 252, 0.55);
+            border-radius: 34px;
+            padding: 36px 28px;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 25px 70px rgba(192, 132, 252, 0.2);
+            animation: popModal 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popModal {
+            from { opacity: 0; transform: scale(0.88) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .close-modal-btn {
+            position: absolute;
+            top: 18px;
+            left: 20px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            border: none;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        html[dir="ltr"] .close-modal-btn { left: auto; right: 20px; }
+        .close-modal-btn:hover { background: var(--red-panic); }
 
         /* Lightbox */
         .lightbox {
@@ -894,9 +996,7 @@
             transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-        .panic-overlay.visible .panic-modal {
-            transform: scale(1) translateY(0);
-        }
+        .panic-overlay.visible .panic-modal { transform: scale(1) translateY(0); }
 
         .timeline-badge {
             display: inline-flex;
@@ -974,9 +1074,8 @@
             .review-card { width: 275px; }
             .form-grid { grid-template-columns: 1fr; }
             .form-full { grid-column: span 1; }
-            .floating-nav { padding: 10px 14px; }
-            .brand-pill { font-size: 1.12rem; }
-            .nav-link-pill, .panic-pill, .lang-pill { padding: 5px 10px; font-size: 0.75rem; }
+            .floating-nav { border-radius: 26px; padding: 12px 16px; flex-direction: column; }
+            .nav-actions { justify-content: center; }
         }
     </style>
 </head>
@@ -994,13 +1093,27 @@
             </a>
 
             <div class="nav-actions">
+                <!-- 1. Test Your Marketing Level (Opens in New Tab) -->
+                <a href="quiz.html" target="_blank" class="nav-quiz-pill">
+                    <span>🎯</span>
+                    <span data-ar="اختبر مستواك في الماركتينج" data-en="Marketing Quiz">اختبر مستواك في الماركتينج</span>
+                </a>
+
+                <!-- 2. Learn Marketing Registration Modal -->
+                <button class="nav-learn-pill" onclick="openLearnModal()">
+                    <span>🎓</span>
+                    <span data-ar="عايز تتعلم ماركتينج؟" data-en="Learn Marketing">عايز تتعلم ماركتينج؟</span>
+                </button>
+
                 <a href="#reviews-section" class="nav-link-pill">
                     <span>💬</span>
                     <span data-ar="آراء العملاء" data-en="Reviews">آراء العملاء</span>
                 </a>
+
                 <button class="panic-pill" onclick="triggerPanic()">
                     ⚠️ <span data-ar="إياك تدوس هنا" data-en="Don't Click">إياك تدوس هنا</span>
                 </button>
+
                 <button class="lang-pill" onclick="toggleLanguage()" id="langBtn">EN</button>
             </div>
         </nav>
@@ -1317,6 +1430,44 @@
         <p data-ar="عبدالرحمن خالد عبدالحكيم — صناعة محتوى يصنع الفارق © 2026" data-en="Abdelrahman Khaled Abdelhakim — Content That Makes a Difference © 2026">عبدالرحمن خالد عبدالحكيم — صناعة محتوى يصنع الفارق © 2026</p>
     </footer>
 
+    <!-- Learn Marketing Registration Modal -->
+    <div class="modal-backdrop" id="learnModal" onclick="if(event.target===this) closeLearnModal()">
+        <div class="learn-modal-card">
+            <button class="close-modal-btn" onclick="closeLearnModal()">✕</button>
+            <span class="soft-pill-tag" style="color: #E9D5FF; background: rgba(192,132,252,0.18);">🎓 <span data-ar="التدريب والكورسات" data-en="Marketing Coaching">التدريب والكورسات</span></span>
+            <h2 style="font-size: 2.1rem; margin-bottom: 6px;" data-ar="عايز تتعلم ماركتينج وصناعة محتوى؟" data-en="Want to Learn Marketing & Content?">عايز تتعلم ماركتينج وصناعة محتوى؟</h2>
+            <p style="color: var(--text-muted); font-size: 0.94rem;" data-ar="سجّل بياناتك وهتواصل معاك شخصياً علشان نحدد خطة التدريب المناسبة لمستواك" data-en="Fill in your details and I will reach out personally with the right training plan">
+                سجّل بياناتك وهتواصل معاك شخصياً علشان نحدد خطة التدريب المناسبة لمستواك
+            </p>
+
+            <form id="learnMarketingForm" onsubmit="submitLearnForm(event)">
+                <div class="form-grid">
+                    <input type="text" id="stuName" class="form-input" required placeholder="الاسم بالكامل / Full Name">
+                    <input type="tel" id="stuPhone" class="form-input" required placeholder="رقم الواتساب / WhatsApp Number">
+                    <select id="stuLevel" class="form-select">
+                        <option value="مبتدئ من الصفر">مستواك: مبتدئ من الصفر</option>
+                        <option value="عندي خلفية بسيطة">مستواك: عندي خلفية بسيطة</option>
+                        <option value="صاحب بيزنس وعايز أسوق لنفسي">صاحب بيزنس وعايز أسوّق لنفسي</option>
+                    </select>
+                    <select id="stuTrack" class="form-select">
+                        <option value="كتابة المحتوى والهُوكات (Copywriting)">المجال: كتابة المحتوى والهُوكات</option>
+                        <option value="أساسيات الديجيتال ماركتينج">المجال: أساسيات الديجيتال ماركتينج</option>
+                        <option value="صناعة الريلز والمونتاج">المجال: صناعة الريلز والمونتاج</option>
+                        <option value="الباقة الشاملة (ماركتينج + محتوى)">الباقة الشاملة (ماركتينج + محتوى)</option>
+                    </select>
+                    <textarea id="stuNotes" class="form-textarea form-full" rows="2" placeholder="هدفك إيه من التعلم؟ (اختياري)"></textarea>
+                </div>
+
+                <button type="submit" id="stuSubmitBtn" class="btn-smooth-primary magnetic-btn" style="margin-top: 20px; width: 100%; justify-content: center;">
+                    <span>🚀</span>
+                    <span data-ar="سجّل بياناتي الآن" data-en="Register Now">سجّل بياناتي الآن</span>
+                </button>
+
+                <div class="form-status-msg" id="learnStatusMsg"></div>
+            </form>
+        </div>
+    </div>
+
     <!-- Lightbox Modal -->
     <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
         <img id="lightboxImg" src="" alt="Screenshot Zoom">
@@ -1387,7 +1538,6 @@
             pointer.y = null;
         });
 
-        // Click Shockwave Ripple & Particle Blast
         window.addEventListener('click', (e) => {
             shockwaves.push({
                 x: e.clientX,
@@ -1427,17 +1577,14 @@
                 this.x += this.vx * speedMult;
                 this.y += this.vy * speedMult;
 
-                // Smoothly return velocity to base drift after shockwave
                 this.vx += (this.baseVx - this.vx) * 0.04;
                 this.vy += (this.baseVy - this.vy) * 0.04;
 
-                // Wrap around screen edges
                 if (this.x < 0) this.x = canvas.width;
                 if (this.x > canvas.width) this.x = 0;
                 if (this.y < 0) this.y = canvas.height;
                 if (this.y > canvas.height) this.y = 0;
 
-                // Magnetic attraction toward cursor
                 if (pointer.x !== null && pointer.y !== null) {
                     const dx = pointer.x - this.x;
                     const dy = pointer.y - this.y;
@@ -1472,7 +1619,6 @@
         function animateConstellation() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // Draw Click Shockwaves
             for (let s = shockwaves.length - 1; s >= 0; s--) {
                 const sw = shockwaves[s];
                 sw.radius += 7;
@@ -1488,13 +1634,11 @@
                 ctx.stroke();
             }
 
-            // Update & Connect Particles
             for (let i = 0; i < particles.length; i++) {
                 const p1 = particles[i];
                 p1.update();
                 p1.draw();
 
-                // Connect to nearby particles
                 for (let j = i + 1; j < particles.length; j++) {
                     const p2 = particles[j];
                     const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
@@ -1512,7 +1656,6 @@
                     }
                 }
 
-                // Connect particle directly to mouse pointer
                 if (pointer.x !== null && pointer.y !== null) {
                     const mDist = Math.hypot(p1.x - pointer.x, p1.y - pointer.y);
                     if (mDist < pointer.radius) {
@@ -1534,12 +1677,65 @@
         animateConstellation();
 
         /* =========================================================
-           2. SITE INTERACTIVITY, PANIC REWIND & GOOGLE SHEETS REVIEWS
+           2. LEARN MARKETING MODAL + GOOGLE SHEETS + WHATSAPP
            ========================================================= */
         const GOOGLE_SHEET_API = "https://script.google.com/macros/s/AKfycbwy2ya2a2Ey7dqGpV-RVUQzeDjrNTLUuzNn4cfo3N91_5qem-Ihz9inkR-pHaDnaoo/exec";
         let isHookMode = true;
         let currentLang = 'ar';
         let selectedRating = 5;
+
+        function openLearnModal() {
+            document.getElementById('learnModal').classList.add('open');
+        }
+
+        function closeLearnModal() {
+            document.getElementById('learnModal').classList.remove('open');
+        }
+
+        async function submitLearnForm(e) {
+            e.preventDefault();
+            const btn = document.getElementById('stuSubmitBtn');
+            const statusMsg = document.getElementById('learnStatusMsg');
+            const name = document.getElementById('stuName').value.trim();
+            const phone = document.getElementById('stuPhone').value.trim();
+            const level = document.getElementById('stuLevel').value;
+            const track = document.getElementById('stuTrack').value;
+            const notes = document.getElementById('stuNotes').value.trim();
+
+            btn.disabled = true;
+            btn.style.opacity = '0.6';
+
+            // Saves to your Google Sheet with [طالب تدريب] tag (Approved stays empty so it won't show in client reviews)
+            try {
+                await fetch(GOOGLE_SHEET_API, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: `[طالب تدريب] ${name}`,
+                        brand: `واتساب: ${phone} | ${level}`,
+                        review: `المجال: ${track} — ملاحظات: ${notes || 'لا يوجد'}`,
+                        rating: 5
+                    })
+                });
+            } catch (err) {}
+
+            statusMsg.style.display = 'block';
+            statusMsg.innerHTML = currentLang === 'ar'
+                ? '🎉 تم تسجيل بياناتك بنجاح! جاري تحويلك للواتساب لتأكيد ميعادك...'
+                : '🎉 Registered successfully! Redirecting you to WhatsApp...';
+
+            const waText = `أهلاً يا عبدالرحمن، سجلت بياناتي في موقعك علشان أتعلم ماركتينج:\n- الاسم: ${name}\n- المستوى: ${level}\n- المجال المطلوب: ${track}${notes ? '\n- هدفي: ' + notes : ''}`;
+
+            setTimeout(() => {
+                window.open(`https://wa.me/201118184864?text=${encodeURIComponent(waText)}`, '_blank');
+                document.getElementById('learnMarketingForm').reset();
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                closeLearnModal();
+                statusMsg.style.display = 'none';
+            }, 900);
+        }
 
         function playEditorSound(type) {
             try {
