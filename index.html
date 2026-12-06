@@ -148,6 +148,27 @@
 
         .nav-actions { display: flex; align-items: center; gap: 10px; }
 
+        .nav-link-pill {
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: #FCD34D;
+            padding: 6px 15px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.82rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.25s;
+        }
+
+        .nav-link-pill:hover {
+            background: var(--amber-warm);
+            color: #050B1A;
+            transform: scale(1.05);
+        }
+
         .panic-pill {
             background: rgba(239, 68, 68, 0.18);
             border: 1px solid var(--red-panic);
@@ -568,9 +589,43 @@
             transition: opacity 0.2s ease, transform 0.2s ease;
         }
 
-        /* Infinite Rotating Client Reviews Carousel */
-        .reviews-section { padding: 35px 0 30px; overflow: hidden; }
+        /* Portfolio Slots */
+        .portfolio-section { padding: 30px 0 45px; }
         .section-title-area { text-align: center; margin-bottom: 34px; padding: 0 24px; }
+        .clips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+        .smooth-clip {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 22px;
+        }
+
+        .smooth-clip:hover { border-color: var(--blue-electric); }
+
+        .clip-visual {
+            height: 150px;
+            border-radius: 18px;
+            background: rgba(5, 11, 26, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            font-size: 2rem;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .smooth-clip:hover .clip-visual i {
+            transform: scale(1.2) rotate(-6deg);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Infinite Rotating Client Reviews Carousel */
+        .reviews-section {
+            padding: 35px 0 80px;
+            overflow: hidden;
+            scroll-margin-top: 90px;
+        }
 
         .reviews-carousel-outer {
             position: relative;
@@ -701,7 +756,7 @@
         /* Submit Review Form Card */
         .submit-review-wrap {
             max-width: 720px;
-            margin: 34px auto 0;
+            margin: 38px auto 0;
             padding: 0 24px;
         }
 
@@ -735,9 +790,7 @@
             transition: border-color 0.25s;
         }
 
-        .form-input:focus, .form-textarea:focus {
-            border-color: var(--blue-cyan);
-        }
+        .form-input:focus, .form-textarea:focus { border-color: var(--blue-cyan); }
 
         .form-full { grid-column: span 2; }
 
@@ -784,36 +837,6 @@
 
         .lightbox.open { display: flex; }
         .lightbox img { max-width: 90%; max-height: 85vh; border-radius: 20px; border: 2px solid var(--blue-cyan); }
-
-        /* Portfolio Slots */
-        .portfolio-section { padding: 40px 0 80px; }
-        .clips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-
-        .smooth-clip {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 28px;
-            padding: 22px;
-        }
-
-        .smooth-clip:hover { border-color: var(--blue-electric); }
-
-        .clip-visual {
-            height: 150px;
-            border-radius: 18px;
-            background: rgba(5, 11, 26, 0.7);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 14px;
-            font-size: 2rem;
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .smooth-clip:hover .clip-visual i {
-            transform: scale(1.2) rotate(-6deg);
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
 
         /* Panic Overlay */
         .panic-overlay {
@@ -862,6 +885,9 @@
             .review-card { width: 275px; }
             .form-grid { grid-template-columns: 1fr; }
             .form-full { grid-column: span 1; }
+            .floating-nav { padding: 10px 14px; }
+            .brand-pill { font-size: 1.12rem; }
+            .nav-link-pill, .panic-pill, .lang-pill { padding: 5px 10px; font-size: 0.75rem; }
         }
     </style>
 </head>
@@ -881,6 +907,10 @@
             </a>
 
             <div class="nav-actions">
+                <a href="#reviews-section" class="nav-link-pill">
+                    <span>💬</span>
+                    <span data-ar="آراء العملاء" data-en="Reviews">آراء العملاء</span>
+                </a>
                 <button class="panic-pill" onclick="triggerPanic()">
                     ⚠️ <span data-ar="إياك تدوس هنا" data-en="Don't Click">إياك تدوس هنا</span>
                 </button>
@@ -1032,8 +1062,37 @@
         </div>
     </section>
 
-    <!-- Infinite Rotating Client Reviews Carousel -->
-    <section class="reviews-section destructible">
+    <!-- Portfolio Slots (Now Before Reviews) -->
+    <section class="container portfolio-section">
+        <div class="section-title-area reveal-item destructible">
+            <span class="soft-pill-tag" data-ar="معرض الأعمال" data-en="Selected Works">معرض الأعمال</span>
+            <h2 data-ar="نماذج من شغلي" data-en="Featured Projects">نماذج من شغلي</h2>
+            <p style="color: var(--text-muted);" data-ar="مشاريع مختارة تجمع بين قوة الكلمة وجاذبية الصورة" data-en="Selected campaigns combining persuasive copy and visual storytelling">مشاريع مختارة تجمع بين قوة الكلمة وجاذبية الصورة</p>
+        </div>
+
+        <div class="clips-grid">
+            <div class="smooth-clip tilt-card reveal-item destructible">
+                <div class="clip-visual" style="color: var(--blue-electric);"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <h3 data-ar="حملات التسويق والكتابة الإبداعية" data-en="Marketing & Copywriting">حملات التسويق والكتابة الإبداعية</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="قريباً: عرض تفصيلي لأقوى الحملات والسكريبتات للبراندات." data-en="Coming soon: Detailed breakdown of top brand campaigns.">قريباً: عرض تفصيلي لأقوى الحملات والسكريبتات للبراندات.</p>
+            </div>
+
+            <div class="smooth-clip tilt-card reveal-item destructible">
+                <div class="clip-visual" style="color: var(--amber-warm);"><i class="fa-solid fa-circle-play"></i></div>
+                <h3 data-ar="إنتاج ومونتاج الريلز" data-en="High-Retention Reels">إنتاج ومونتاج الريلز</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="قريباً: فيديوهات مختارة بأعلى نسب مشاهدة وتفاعل." data-en="Coming soon: Featured high-retention video edits.">قريباً: فيديوهات مختارة بأعلى نسب مشاهدة وتفاعل.</p>
+            </div>
+
+            <div class="smooth-clip tilt-card reveal-item destructible">
+                <div class="clip-visual" style="color: #C084FC;"><i class="fa-solid fa-microphone-lines"></i></div>
+                <h3 data-ar="ورش التدريب وتطوير المهارات" data-en="Training & Workshops">ورش التدريب وتطوير المهارات</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="قريباً: توثيق لأهم الجلسات التدريبية وورش العمل." data-en="Coming soon: Highlights from live training sessions.">قريباً: توثيق لأهم الجلسات التدريبية وورش العمل.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Infinite Rotating Client Reviews Carousel & Form (Now After Portfolio) -->
+    <section id="reviews-section" class="reviews-section destructible">
         <div class="section-title-area reveal-item">
             <span class="soft-pill-tag">💬 <span data-ar="آراء العملاء" data-en="Client Feedback">آراء العملاء</span></span>
             <h2 data-ar="كلام العملاء بعد الشغل" data-en="What Clients Say">كلام العملاء بعد الشغل</h2>
@@ -1168,35 +1227,6 @@
         </div>
     </section>
 
-    <!-- Portfolio Slots -->
-    <section class="container portfolio-section">
-        <div class="section-title-area reveal-item destructible">
-            <span class="soft-pill-tag" data-ar="معرض الأعمال" data-en="Selected Works">معرض الأعمال</span>
-            <h2 data-ar="نماذج من شغلي" data-en="Featured Projects">نماذج من شغلي</h2>
-            <p style="color: var(--text-muted);" data-ar="مشاريع مختارة تجمع بين قوة الكلمة وجاذبية الصورة" data-en="Selected campaigns combining persuasive copy and visual storytelling">مشاريع مختارة تجمع بين قوة الكلمة وجاذبية الصورة</p>
-        </div>
-
-        <div class="clips-grid">
-            <div class="smooth-clip tilt-card reveal-item destructible">
-                <div class="clip-visual" style="color: var(--blue-electric);"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                <h3 data-ar="حملات التسويق والكتابة الإبداعية" data-en="Marketing & Copywriting">حملات التسويق والكتابة الإبداعية</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="قريباً: عرض تفصيلي لأقوى الحملات والسكريبتات للبراندات." data-en="Coming soon: Detailed breakdown of top brand campaigns.">قريباً: عرض تفصيلي لأقوى الحملات والسكريبتات للبراندات.</p>
-            </div>
-
-            <div class="smooth-clip tilt-card reveal-item destructible">
-                <div class="clip-visual" style="color: var(--amber-warm);"><i class="fa-solid fa-circle-play"></i></div>
-                <h3 data-ar="إنتاج ومونتاج الريلز" data-en="High-Retention Reels">إنتاج ومونتاج الريلز</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="قريباً: فيديوهات مختارة بأعلى نسب مشاهدة وتفاعل." data-en="Coming soon: Featured high-retention video edits.">قريباً: فيديوهات مختارة بأعلى نسب مشاهدة وتفاعل.</p>
-            </div>
-
-            <div class="smooth-clip tilt-card reveal-item destructible">
-                <div class="clip-visual" style="color: #C084FC;"><i class="fa-solid fa-microphone-lines"></i></div>
-                <h3 data-ar="ورش التدريب وتطوير المهارات" data-en="Training & Workshops">ورش التدريب وتطوير المهارات</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="قريباً: توثيق لأهم الجلسات التدريبية وورش العمل." data-en="Coming soon: Highlights from live training sessions.">قريباً: توثيق لأهم الجلسات التدريبية وورش العمل.</p>
-            </div>
-        </div>
-    </section>
-
     <footer class="destructible">
         <p data-ar="عبدالرحمن خالد عبدالحكيم — صناعة محتوى يصنع الفارق © 2026" data-en="Abdelrahman Khaled Abdelhakim — Content That Makes a Difference © 2026">عبدالرحمن خالد عبدالحكيم — صناعة محتوى يصنع الفارق © 2026</p>
     </footer>
@@ -1267,7 +1297,6 @@
             } catch (err) {
                 console.log('Loading default screenshots');
             }
-            // Duplicate track for seamless infinite marquee loop
             track.innerHTML += track.innerHTML;
         }
 
