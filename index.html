@@ -569,7 +569,7 @@
         }
 
         /* Infinite Rotating Client Reviews Carousel */
-        .reviews-section { padding: 35px 0 45px; overflow: hidden; }
+        .reviews-section { padding: 35px 0 30px; overflow: hidden; }
         .section-title-area { text-align: center; margin-bottom: 34px; padding: 0 24px; }
 
         .reviews-carousel-outer {
@@ -585,11 +585,11 @@
             display: flex;
             gap: 22px;
             width: max-content;
-            animation: scrollReviewsRtl 32s linear infinite;
+            animation: scrollReviewsRtl 35s linear infinite;
         }
 
         html[dir="ltr"] .reviews-track {
-            animation: scrollReviewsLtr 32s linear infinite;
+            animation: scrollReviewsLtr 35s linear infinite;
         }
 
         .reviews-carousel-outer:hover .reviews-track {
@@ -607,15 +607,18 @@
         }
 
         .review-card {
-            width: 310px;
+            width: 315px;
             flex-shrink: 0;
             background: var(--glass-bg);
             backdrop-filter: blur(14px);
             border: 1px solid var(--glass-border);
             border-radius: 28px;
-            padding: 16px;
+            padding: 18px;
             cursor: pointer;
             transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .review-card:hover {
@@ -626,7 +629,7 @@
 
         .screenshot-frame {
             width: 100%;
-            height: 250px;
+            height: 230px;
             border-radius: 18px;
             background: rgba(5, 11, 26, 0.85);
             border: 1px dashed rgba(56, 189, 248, 0.35);
@@ -646,9 +649,7 @@
             transition: transform 0.4s ease;
         }
 
-        .review-card:hover .screenshot-frame img {
-            transform: scale(1.05);
-        }
+        .review-card:hover .screenshot-frame img { transform: scale(1.05); }
 
         .placeholder-overlay {
             display: flex;
@@ -660,6 +661,33 @@
             color: var(--text-muted);
         }
 
+        /* Text Review Card Style (from Google Sheets) */
+        .text-review-box {
+            height: 230px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, rgba(5, 11, 26, 0.9), rgba(15, 29, 61, 0.85));
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: start;
+        }
+
+        .quote-text {
+            font-size: 0.96rem;
+            color: var(--text-main);
+            line-height: 1.65;
+            overflow-y: auto;
+        }
+
+        .reviewer-badge {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
         .review-meta {
             display: flex;
             justify-content: space-between;
@@ -668,7 +696,78 @@
             padding: 0 6px;
         }
 
-        .stars { color: var(--amber-warm); font-size: 0.85rem; }
+        .stars { color: var(--amber-warm); font-size: 0.88rem; }
+
+        /* Submit Review Form Card */
+        .submit-review-wrap {
+            max-width: 720px;
+            margin: 34px auto 0;
+            padding: 0 24px;
+        }
+
+        .review-form-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 34px;
+            padding: 34px 28px;
+            text-align: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 20px;
+            text-align: start;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            background: rgba(5, 11, 26, 0.8);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 13px 18px;
+            border-radius: 18px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.25s;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--blue-cyan);
+        }
+
+        .form-full { grid-column: span 2; }
+
+        .star-picker {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 14px 0;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .star-picker span {
+            color: #475569;
+            transition: transform 0.2s, color 0.2s;
+        }
+
+        .star-picker span.active {
+            color: var(--amber-warm);
+            transform: scale(1.15);
+        }
+
+        .form-status-msg {
+            margin-top: 14px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--blue-cyan);
+            display: none;
+        }
 
         /* Lightbox */
         .lightbox {
@@ -687,7 +786,7 @@
         .lightbox img { max-width: 90%; max-height: 85vh; border-radius: 20px; border: 2px solid var(--blue-cyan); }
 
         /* Portfolio Slots */
-        .portfolio-section { padding: 30px 0 80px; }
+        .portfolio-section { padding: 40px 0 80px; }
         .clips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 
         .smooth-clip {
@@ -760,7 +859,9 @@
             .clips-grid { grid-template-columns: 1fr; }
             .hero-title { font-size: 2.3rem; }
             .generated-hook-text { font-size: 1.12rem; }
-            .review-card { width: 270px; }
+            .review-card { width: 275px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-full { grid-column: span 1; }
         }
     </style>
 </head>
@@ -941,7 +1042,7 @@
 
         <div class="reviews-carousel-outer">
             <div class="reviews-track" id="reviewsTrack">
-                <!-- SET 1 (Original 6 Slots) -->
+                <!-- Screenshot Slots (review1.jpg to review6.jpg) -->
                 <div class="review-card" onclick="openLightbox('review1.jpg')">
                     <div class="screenshot-frame">
                         <img src="review1.jpg" alt="تقييم عميل 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -1033,6 +1134,38 @@
                 </div>
             </div>
         </div>
+
+        <!-- Client Review Submission Form -->
+        <div class="submit-review-wrap reveal-item">
+            <div class="review-form-card">
+                <span class="soft-pill-tag">✍️ <span data-ar="اشتغلنا سوا قبل كده؟" data-en="Worked Together Before?">اشتغلنا سوا قبل كده؟</span></span>
+                <h2 style="font-size: 2rem;" data-ar="سيب بصمتك ورأيك في الشغل" data-en="Leave Your Review">سيب بصمتك ورأيك في الشغل</h2>
+                <p style="color: var(--text-muted); font-size: 0.94rem;" data-ar="رأيك بيفرق جداً وبيظهر في الموقع مباشرة بعد المراجعة" data-en="Your feedback matters and appears on the wall once approved">رأيك بيفرق جداً وبيظهر في الموقع مباشرة بعد المراجعة</p>
+
+                <form id="clientReviewForm" onsubmit="submitClientReview(event)">
+                    <div class="star-picker" id="starPicker">
+                        <span class="active" data-val="1">★</span>
+                        <span class="active" data-val="2">★</span>
+                        <span class="active" data-val="3">★</span>
+                        <span class="active" data-val="4">★</span>
+                        <span class="active" data-val="5">★</span>
+                    </div>
+
+                    <div class="form-grid">
+                        <input type="text" id="revName" class="form-input" required placeholder="الاسم الكريم / Your Name">
+                        <input type="text" id="revBrand" class="form-input" required placeholder="اسم البراند أو المجال / Brand">
+                        <textarea id="revText" class="form-textarea form-full" rows="3" required placeholder="اكتب رأيك وتجربتك في الشغل معايا..."></textarea>
+                    </div>
+
+                    <button type="submit" id="revSubmitBtn" class="btn-smooth-primary magnetic-btn" style="margin-top: 18px;">
+                        <span>⭐</span>
+                        <span data-ar="أرسل تقييمك الآن" data-en="Submit Review">أرسل تقييمك الآن</span>
+                    </button>
+
+                    <div class="form-status-msg" id="formStatusMsg"></div>
+                </form>
+            </div>
+        </div>
     </section>
 
     <!-- Portfolio Slots -->
@@ -1088,14 +1221,107 @@
     </div>
 
     <script>
+        const GOOGLE_SHEET_API = "https://script.google.com/macros/s/AKfycbwy2ya2a2Ey7dqGpV-RVUQzeDjrNTLUuzNn4cfo3N91_5qem-Ihz9inkR-pHaDnaoo/exec";
         let isHookMode = true;
         let currentLang = 'ar';
+        let selectedRating = 5;
 
-        // Auto-duplicate Reviews Track for Seamless Infinite Loop
-        const reviewsTrack = document.getElementById('reviewsTrack');
-        reviewsTrack.innerHTML += reviewsTrack.innerHTML;
+        // Star Rating Picker Logic
+        document.querySelectorAll('#starPicker span').forEach(star => {
+            star.addEventListener('click', () => {
+                selectedRating = parseInt(star.getAttribute('data-val'));
+                document.querySelectorAll('#starPicker span').forEach(s => {
+                    s.classList.toggle('active', parseInt(s.getAttribute('data-val')) <= selectedRating);
+                });
+            });
+        });
 
-        // 1. Staggered Scroll Reveal Observer
+        // Fetch Approved Reviews from Google Sheets & Append to Carousel
+        async function loadApprovedReviews() {
+            const track = document.getElementById('reviewsTrack');
+            try {
+                const res = await fetch(GOOGLE_SHEET_API);
+                const approvedList = await res.json();
+
+                if (Array.isArray(approvedList) && approvedList.length > 0) {
+                    approvedList.forEach(item => {
+                        const starsStr = '★'.repeat(Math.min(5, Math.max(1, Number(item.rating) || 5)));
+                        const card = document.createElement('div');
+                        card.className = 'review-card';
+                        card.innerHTML = `
+                            <div class="text-review-box">
+                                <p class="quote-text">"${escapeHtml(item.review)}"</p>
+                                <div class="reviewer-badge">
+                                    <strong style="color: var(--blue-cyan); font-size: 0.95rem;">${escapeHtml(item.name)}</strong>
+                                    <span style="color: var(--text-muted); font-size: 0.8rem;">${escapeHtml(item.brand)}</span>
+                                </div>
+                            </div>
+                            <div class="review-meta">
+                                <span style="font-weight: 700; font-size: 0.85rem; color: var(--blue-electric);">تقييم موثّق ✓</span>
+                                <div class="stars">${starsStr}</div>
+                            </div>
+                        `;
+                        track.prepend(card);
+                    });
+                }
+            } catch (err) {
+                console.log('Loading default screenshots');
+            }
+            // Duplicate track for seamless infinite marquee loop
+            track.innerHTML += track.innerHTML;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text || '';
+            return div.innerHTML;
+        }
+
+        loadApprovedReviews();
+
+        // Submit New Client Review to Google Sheets
+        async function submitClientReview(e) {
+            e.preventDefault();
+            const btn = document.getElementById('revSubmitBtn');
+            const statusMsg = document.getElementById('formStatusMsg');
+            const name = document.getElementById('revName').value.trim();
+            const brand = document.getElementById('revBrand').value.trim();
+            const review = document.getElementById('revText').value.trim();
+
+            btn.disabled = true;
+            btn.style.opacity = '0.6';
+
+            try {
+                await fetch(GOOGLE_SHEET_API, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: name,
+                        brand: brand,
+                        review: review,
+                        rating: selectedRating
+                    })
+                });
+
+                statusMsg.style.display = 'block';
+                statusMsg.textContent = currentLang === 'ar'
+                    ? '🎉 شكراً ليك! تقييمك وصل بنجاح وهيظهر في الموقع فور مراجعته.'
+                    : '🎉 Thank you! Your review has been submitted and will appear once approved.';
+                document.getElementById('clientReviewForm').reset();
+            } catch (err) {
+                statusMsg.style.display = 'block';
+                statusMsg.style.color = '#FCA5A5';
+                statusMsg.textContent = currentLang === 'ar'
+                    ? 'حصلت مشكلة بسيطة في الإرسال، جرب تاني.'
+                    : 'Something went wrong, please try again.';
+            } finally {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+            }
+        }
+
+        // Staggered Scroll Reveal Observer
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry, i) => {
                 if (entry.isIntersecting) {
@@ -1109,7 +1335,7 @@
 
         document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
 
-        // 2. 3D Card Tilt Effect on Desktop
+        // 3D Card Tilt & Magnetic Buttons
         if (window.matchMedia('(pointer: fine)').matches) {
             document.querySelectorAll('.tilt-card').forEach(card => {
                 card.addEventListener('mousemove', (e) => {
@@ -1130,7 +1356,6 @@
                 });
             });
 
-            // 3. Magnetic Buttons Effect
             document.querySelectorAll('.magnetic-btn').forEach(btn => {
                 btn.addEventListener('mousemove', (e) => {
                     const rect = btn.getBoundingClientRect();
