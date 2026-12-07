@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>اختبر مستواك في الديجتال ماركتينج | عبدالرحمن خالد</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +11,7 @@
     <style>
         :root {
             --bg-dark: #050B1A;
-            --glass-bg: rgba(15, 29, 61, 0.72);
+            --glass-bg: rgba(15, 29, 61, 0.76);
             --blue-electric: #38BDF8;
             --blue-royal: #2563EB;
             --blue-cyan: #22D3EE;
@@ -23,7 +23,7 @@
             --glass-border: rgba(56, 189, 248, 0.28);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
         body {
             background:
@@ -37,8 +37,8 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 24px;
-            line-height: 1.7;
+            padding: 16px;
+            line-height: 1.65;
         }
 
         h1, h2 { font-family: 'Lalezar', cursive; font-weight: 400; letter-spacing: 0.5px; }
@@ -49,8 +49,8 @@
             background: var(--glass-bg);
             backdrop-filter: blur(18px);
             border: 1px solid var(--glass-border);
-            border-radius: 36px;
-            padding: 38px 30px;
+            border-radius: 28px;
+            padding: 28px 20px;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
         }
 
@@ -58,26 +58,27 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
-            gap: 12px;
+            margin-bottom: 16px;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .badge {
             background: rgba(56, 189, 248, 0.15);
             color: var(--blue-cyan);
-            padding: 6px 16px;
+            padding: 5px 13px;
             border-radius: 50px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 700;
         }
 
         .progress-track {
             width: 100%;
-            height: 8px;
+            height: 7px;
             background: rgba(5, 11, 26, 0.85);
             border-radius: 20px;
             overflow: hidden;
-            margin-bottom: 28px;
+            margin-bottom: 22px;
         }
 
         .progress-fill {
@@ -88,34 +89,33 @@
         }
 
         .question-title {
-            font-size: 1.35rem;
+            font-size: clamp(1.1rem, 3.5vw, 1.35rem);
             font-weight: 700;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
             color: var(--text-main);
         }
 
-        .options-list { display: flex; flex-direction: column; gap: 12px; }
+        .options-list { display: flex; flex-direction: column; gap: 10px; }
 
         .option-btn {
-            background: rgba(5, 11, 26, 0.78);
+            background: rgba(5, 11, 26, 0.8);
             border: 1px solid var(--glass-border);
             color: var(--text-main);
-            padding: 15px 20px;
-            border-radius: 20px;
+            padding: 13px 16px;
+            border-radius: 18px;
             text-align: start;
             font-family: inherit;
-            font-size: 1rem;
+            font-size: 0.94rem;
             font-weight: 600;
             cursor: pointer;
             transition: 0.25s;
             display: flex;
-            align-items: center;
-            gap: 12px;
+            align-items: flex-start;
+            gap: 10px;
         }
 
         .option-btn:hover:not(:disabled) {
             border-color: var(--blue-cyan);
-            transform: translateX(-4px);
             background: rgba(56, 189, 248, 0.12);
         }
 
@@ -132,65 +132,68 @@
         }
 
         .explanation-box {
-            margin-top: 18px;
-            padding: 14px 18px;
-            border-radius: 18px;
+            margin-top: 16px;
+            padding: 13px 15px;
+            border-radius: 16px;
             background: rgba(56, 189, 248, 0.1);
             border-right: 4px solid var(--blue-cyan);
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             color: #E2E8F0;
             display: none;
         }
 
         .next-btn {
-            margin-top: 22px;
+            margin-top: 18px;
             background: var(--amber-warm);
             color: #050B1A;
             border: none;
-            padding: 13px 30px;
+            padding: 13px 26px;
             border-radius: 100px;
             font-family: inherit;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.96rem;
             cursor: pointer;
             display: none;
             align-items: center;
+            justify-content: center;
             gap: 8px;
+            width: 100%;
         }
 
         .result-screen { text-align: center; display: none; }
         .score-circle {
-            width: 130px;
-            height: 130px;
+            width: 115px;
+            height: 115px;
             border-radius: 50%;
-            margin: 0 auto 18px;
+            margin: 0 auto 16px;
             background: linear-gradient(135deg, var(--blue-royal), var(--blue-cyan));
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: 'Lalezar', cursive;
-            font-size: 2.6rem;
+            font-size: 2.3rem;
             color: #050B1A;
             box-shadow: 0 12px 35px rgba(34, 211, 238, 0.35);
         }
 
         .result-actions {
             display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 24px;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 22px;
         }
 
         .btn-wa {
             background: var(--amber-warm);
             color: #050B1A;
-            padding: 13px 26px;
+            padding: 13px 22px;
             border-radius: 100px;
             text-decoration: none;
             font-weight: 700;
+            font-size: 0.92rem;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
         }
 
@@ -198,13 +201,19 @@
             background: rgba(56, 189, 248, 0.14);
             border: 1px solid var(--glass-border);
             color: var(--text-main);
-            padding: 13px 24px;
+            padding: 12px 22px;
             border-radius: 100px;
             text-decoration: none;
             font-weight: 700;
             cursor: pointer;
             font-family: inherit;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
+        }
+
+        @media (min-width: 640px) {
+            .quiz-container { padding: 38px 30px; border-radius: 36px; }
+            .next-btn { width: auto; }
+            .result-actions { flex-direction: row; justify-content: center; }
         }
     </style>
 </head>
@@ -213,8 +222,8 @@
     <div class="quiz-container">
         <div id="quizBody">
             <div class="top-bar">
-                <span class="badge">🎯 اختبار الديجتال ماركتينج — عبدالرحمن خالد</span>
-                <span id="qCounter" style="color: var(--text-muted); font-weight: 700; font-size: 0.9rem;">سؤال 1 من 7</span>
+                <span class="badge">🎯 اختبار الديجتال ماركتينج</span>
+                <span id="qCounter" style="color: var(--text-muted); font-weight: 700; font-size: 0.85rem;">سؤال 1 من 7</span>
             </div>
 
             <div class="progress-track">
@@ -233,8 +242,8 @@
 
         <div class="result-screen" id="resultScreen">
             <div class="score-circle" id="scoreDisplay">7/7</div>
-            <h2 id="levelTitle" style="font-size: 2.3rem; color: var(--blue-cyan); margin-bottom: 10px;"></h2>
-            <p id="levelDesc" style="color: var(--text-muted); max-width: 540px; margin: 0 auto;"></p>
+            <h2 id="levelTitle" style="font-size: clamp(1.75rem, 5vw, 2.3rem); color: var(--blue-cyan); margin-bottom: 10px;"></h2>
+            <p id="levelDesc" style="color: var(--text-muted); font-size: 0.94rem; max-width: 540px; margin: 0 auto;"></p>
 
             <div class="result-actions">
                 <a href="#" id="shareScoreWa" target="_blank" class="btn-wa">
