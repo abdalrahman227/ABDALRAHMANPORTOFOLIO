@@ -71,6 +71,60 @@
             pointer-events: none;
         }
 
+        /* Custom Interactive Cursor Follower Pill (Desktop) */
+        .custom-cursor-pill {
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: linear-gradient(135deg, var(--blue-cyan), var(--amber-warm));
+            color: #050B1A;
+            font-weight: 800;
+            font-size: 0.72rem;
+            padding: 6px 14px;
+            border-radius: 50px;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.6);
+            transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 25px rgba(34, 211, 238, 0.45);
+            white-space: nowrap;
+        }
+
+        .custom-cursor-pill.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Live Reels Tap Floating Hearts / Emojis */
+        .floating-reaction {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9995;
+            font-size: 1.65rem;
+            animation: floatReactionUp 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            user-select: none;
+        }
+
+        @keyframes floatReactionUp {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, 0) scale(0.4) rotate(0deg);
+            }
+            20% {
+                opacity: 1;
+                transform: translate(-50%, -25px) scale(1.2) rotate(-10deg);
+            }
+            60% {
+                opacity: 0.95;
+                transform: translate(calc(-50% + var(--sway, 18px)), -95px) scale(1) rotate(12deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% - var(--sway, 18px)), -165px) scale(0.7) rotate(-8deg);
+            }
+        }
+
         /* Cinematic Camera Shake & Glitch */
         @keyframes cameraShake {
             0%, 100% { transform: translate(0, 0) rotate(0deg); filter: none; }
@@ -262,7 +316,7 @@
         .container { max-width: 1100px; margin: 0 auto; padding: 0 18px; }
 
         /* Hero Section - Social Media Vibe */
-        .hero { padding: 36px 0 28px; text-align: center; }
+        .hero { padding: 36px 0 28px; text-align: center; position: relative; }
 
         .hook-capsule {
             display: inline-flex;
@@ -320,6 +374,50 @@
             padding: 42px 28px;
             box-shadow: 0 22px 55px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
             animation: fadeUpHero 0.9s ease-out forwards;
+            position: relative;
+            overflow: visible;
+        }
+
+        /* Floating Live Social Media Notification Bubbles */
+        .social-notif-badge {
+            position: absolute;
+            background: rgba(10, 20, 44, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            padding: 7px 14px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .notif-top-right {
+            top: -16px;
+            right: 26px;
+            animation: bobNotif1 3.8s ease-in-out infinite;
+        }
+
+        .notif-bottom-left {
+            bottom: -16px;
+            left: 26px;
+            border-color: rgba(244, 63, 94, 0.5);
+            animation: bobNotif2 4.2s ease-in-out infinite;
+        }
+
+        @keyframes bobNotif1 {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-7px) rotate(1deg); }
+        }
+
+        @keyframes bobNotif2 {
+            0%, 100% { transform: translateY(0) rotate(2deg); }
+            50% { transform: translateY(7px) rotate(-1deg); }
         }
 
         /* Social Platforms Strip */
@@ -343,6 +441,12 @@
             font-size: 0.78rem;
             font-weight: 700;
             color: #CBD5E1;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+
+        .platform-chip:hover {
+            transform: translateY(-3px);
+            border-color: var(--blue-cyan);
         }
 
         .platform-chip i.fa-tiktok { color: #22D3EE; }
@@ -569,6 +673,7 @@
 
         @keyframes smoothWave { 0% { height: 6px; } 100% { height: 24px; } }
 
+        /* Reels Viewfinder Portrait Card */
         .card-photo {
             grid-column: span 5;
             display: flex;
@@ -576,6 +681,38 @@
             align-items: center;
             justify-content: center;
             text-align: center;
+            position: relative;
+        }
+
+        .viewfinder-hud {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            padding: 0 6px;
+        }
+
+        .rec-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #FCA5A5;
+            background: rgba(239, 68, 68, 0.15);
+            padding: 3px 10px;
+            border-radius: 50px;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+
+        .rec-indicator .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--red-panic);
+            animation: blinkRec 1s infinite;
         }
 
         .portrait-wrapper {
@@ -587,6 +724,22 @@
             box-shadow: 0 12px 35px rgba(34, 211, 238, 0.35);
             margin-bottom: 14px;
             animation: floatAvatar 4.5s ease-in-out infinite;
+            position: relative;
+        }
+
+        /* Animated Rotating Ring around Portrait */
+        .portrait-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -7px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(34, 211, 238, 0.45);
+            animation: spinSlowRing 14s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes spinSlowRing {
+            to { transform: rotate(360deg); }
         }
 
         @keyframes floatAvatar {
@@ -697,6 +850,7 @@
             border: 1px solid var(--glass-border);
             border-radius: 26px;
             padding: 20px;
+            cursor: pointer;
         }
 
         .smooth-clip:hover { border-color: var(--blue-electric); }
@@ -710,8 +864,24 @@
             justify-content: center;
             margin-bottom: 12px;
             font-size: 1.9rem;
+            position: relative;
+            overflow: hidden;
             transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
+
+        /* Reels Timeline Progress Bar inside Portfolio Cards */
+        .clip-visual::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            width: 35%;
+            background: linear-gradient(90deg, var(--blue-cyan), var(--amber-warm));
+            transition: width 0.5s ease;
+        }
+
+        .smooth-clip:hover .clip-visual::after { width: 100%; }
 
         .smooth-clip:hover .clip-visual i {
             transform: scale(1.2) rotate(-6deg);
@@ -1084,8 +1254,8 @@
             }
 
             /* Hero Mobile */
-            .hero { padding: 24px 0 22px; }
-            .hook-capsule { padding: 6px 12px; gap: 8px; margin-bottom: 14px; }
+            .hero { padding: 28px 0 22px; }
+            .hook-capsule { padding: 6px 12px; gap: 8px; margin-bottom: 18px; }
             .switch-text { font-size: 0.75rem; }
             .fluid-toggle { width: 42px; height: 22px; }
             .fluid-knob { width: 16px; height: 16px; }
@@ -1093,8 +1263,15 @@
 
             .hero-card {
                 border-radius: 26px;
-                padding: 28px 16px;
+                padding: 32px 16px 30px;
             }
+
+            .social-notif-badge {
+                font-size: 0.7rem;
+                padding: 5px 11px;
+            }
+            .notif-top-right { right: 12px; top: -13px; }
+            .notif-bottom-left { left: 12px; bottom: -13px; }
 
             .platform-chip { font-size: 0.72rem; padding: 4px 10px; }
 
@@ -1132,6 +1309,7 @@
             .form-full { grid-column: span 1; }
             .review-form-card { padding: 24px 16px; border-radius: 24px; }
             #revSubmitBtn { width: 100%; }
+            .custom-cursor-pill { display: none !important; }
         }
     </style>
 </head>
@@ -1139,6 +1317,7 @@
 
     <div class="ambient-glow"></div>
     <canvas id="socialCanvas"></canvas>
+    <div class="custom-cursor-pill" id="cursorPill">WATCH ▶</div>
 
     <!-- Header -->
     <div class="nav-wrapper destructible">
@@ -1191,6 +1370,16 @@
         </div>
 
         <div class="hero-card tilt-card destructible">
+            <!-- Floating Social Media Notification Bubbles -->
+            <div class="social-notif-badge notif-top-right">
+                <span style="color: #F43F5E;">❤️</span>
+                <span id="liveNotif1">+48.5K Views • 3s Hook</span>
+            </div>
+            <div class="social-notif-badge notif-bottom-left">
+                <span>🔥</span>
+                <span id="liveNotif2">High Retention • 78%</span>
+            </div>
+
             <!-- Social Media Platforms Strip -->
             <div class="social-platforms-strip">
                 <span class="platform-chip"><i class="fa-brands fa-tiktok"></i> TikTok</span>
@@ -1263,8 +1452,12 @@
                 </div>
             </div>
 
-            <!-- Portrait Card -->
+            <!-- Reels Camera Viewfinder Portrait Card -->
             <div class="glass-card card-photo tilt-card reveal-item destructible">
+                <div class="viewfinder-hud">
+                    <span class="rec-indicator"><span class="dot"></span> REC • 9:16</span>
+                    <span id="recTimer" style="color: var(--blue-cyan); font-family: monospace;">00:00:03</span>
+                </div>
                 <div class="portrait-wrapper">
                     <img src="profile.jpg" alt="عبدالرحمن خالد" class="portrait-img" id="profileImg">
                 </div>
@@ -1340,19 +1533,19 @@
         </div>
 
         <div class="clips-grid">
-            <div class="smooth-clip tilt-card reveal-item destructible">
+            <div class="smooth-clip tilt-card reveal-item destructible cursor-watch">
                 <div class="clip-visual" style="color: var(--blue-electric);"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
                 <h3 data-ar="حملات السوشيال ميديا والكتابة" data-en="Social Media & Copywriting">حملات السوشيال ميديا والكتابة</h3>
                 <p style="color: var(--text-muted); font-size: 0.88rem;" data-ar="قريباً: عرض تفصيلي لأقوى الحملات والسكريبتات للبراندات." data-en="Coming soon: Detailed breakdown of top brand campaigns.">قريباً: عرض تفصيلي لأقوى الحملات والسكريبتات للبراندات.</p>
             </div>
 
-            <div class="smooth-clip tilt-card reveal-item destructible">
+            <div class="smooth-clip tilt-card reveal-item destructible cursor-watch">
                 <div class="clip-visual" style="color: var(--amber-warm);"><i class="fa-solid fa-circle-play"></i></div>
                 <h3 data-ar="إنتاج ومونتاج الريلز والتيك توك" data-en="High-Retention Reels & TikTok">إنتاج ومونتاج الريلز والتيك توك</h3>
                 <p style="color: var(--text-muted); font-size: 0.88rem;" data-ar="قريباً: فيديوهات مختارة بأعلى نسب مشاهدة وتفاعل." data-en="Coming soon: Featured high-retention video edits.">قريباً: فيديوهات مختارة بأعلى نسب مشاهدة وتفاعل.</p>
             </div>
 
-            <div class="smooth-clip tilt-card reveal-item destructible">
+            <div class="smooth-clip tilt-card reveal-item destructible cursor-watch">
                 <div class="clip-visual" style="color: #C084FC;"><i class="fa-solid fa-microphone-lines"></i></div>
                 <h3 data-ar="ورش التدريب وتطوير المهارات" data-en="Training & Workshops">ورش التدريب وتطوير المهارات</h3>
                 <p style="color: var(--text-muted); font-size: 0.88rem;" data-ar="قريباً: توثيق لأهم الجلسات التدريبية وورش العمل." data-en="Coming soon: Highlights from live training sessions.">قريباً: توثيق لأهم الجلسات التدريبية وورش العمل.</p>
@@ -1370,7 +1563,7 @@
 
         <div class="reviews-carousel-outer">
             <div class="reviews-track" id="reviewsTrack">
-                <div class="review-card" onclick="openLightbox('review1.jpg')">
+                <div class="review-card cursor-zoom" onclick="openLightbox('review1.jpg')">
                     <div class="screenshot-frame">
                         <img src="review1.jpg" alt="تقييم عميل 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="placeholder-overlay" style="display: none;">
@@ -1385,7 +1578,7 @@
                     </div>
                 </div>
 
-                <div class="review-card" onclick="openLightbox('review2.jpg')">
+                <div class="review-card cursor-zoom" onclick="openLightbox('review2.jpg')">
                     <div class="screenshot-frame">
                         <img src="review2.jpg" alt="تقييم عميل 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="placeholder-overlay" style="display: none;">
@@ -1400,7 +1593,7 @@
                     </div>
                 </div>
 
-                <div class="review-card" onclick="openLightbox('review3.jpg')">
+                <div class="review-card cursor-zoom" onclick="openLightbox('review3.jpg')">
                     <div class="screenshot-frame">
                         <img src="review3.jpg" alt="تقييم عميل 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="placeholder-overlay" style="display: none;">
@@ -1415,7 +1608,7 @@
                     </div>
                 </div>
 
-                <div class="review-card" onclick="openLightbox('review4.jpg')">
+                <div class="review-card cursor-zoom" onclick="openLightbox('review4.jpg')">
                     <div class="screenshot-frame">
                         <img src="review4.jpg" alt="تقييم عميل 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="placeholder-overlay" style="display: none;">
@@ -1430,7 +1623,7 @@
                     </div>
                 </div>
 
-                <div class="review-card" onclick="openLightbox('review5.jpg')">
+                <div class="review-card cursor-zoom" onclick="openLightbox('review5.jpg')">
                     <div class="screenshot-frame">
                         <img src="review5.jpg" alt="تقييم عميل 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="placeholder-overlay" style="display: none;">
@@ -1445,7 +1638,7 @@
                     </div>
                 </div>
 
-                <div class="review-card" onclick="openLightbox('review6.jpg')">
+                <div class="review-card cursor-zoom" onclick="openLightbox('review6.jpg')">
                     <div class="screenshot-frame">
                         <img src="review6.jpg" alt="تقييم عميل 6" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="placeholder-overlay" style="display: none;">
@@ -1529,7 +1722,66 @@
 
     <script>
         /* =========================================================
-           1. INTERACTIVE SOCIAL MEDIA CONSTELLATION BACKGROUND
+           1. LIVE REELS TAP FLOATING REACTIONS (Hearts / Fire / Rocket)
+           ========================================================= */
+        const reactionEmojis = ['❤️', '🔥', '🚀', '⚡', '🎬', '💬'];
+        let lastReactionTime = 0;
+
+        function spawnSocialReactions(x, y) {
+            const now = Date.now();
+            if (now - lastReactionTime < 140) return;
+            lastReactionTime = now;
+
+            const burstCount = 2;
+            for (let i = 0; i < burstCount; i++) {
+                const el = document.createElement('span');
+                el.className = 'floating-reaction';
+                el.textContent = reactionEmojis[Math.floor(Math.random() * reactionEmojis.length)];
+                const offsetX = (Math.random() - 0.5) * 36;
+                const sway = (Math.random() > 0.5 ? 1 : -1) * (14 + Math.random() * 20);
+                el.style.left = (x + offsetX) + 'px';
+                el.style.top = y + 'px';
+                el.style.setProperty('--sway', sway + 'px');
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1400);
+            }
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target.closest('input, textarea, select, button, a')) return;
+            spawnSocialReactions(e.clientX, e.clientY);
+        });
+
+        /* =========================================================
+           2. LIVE ROTATING SOCIAL MEDIA NOTIFICATIONS & REC TIMER
+           ========================================================= */
+        const notifPairs = [
+            ['+48.5K Views • 3s Hook', 'High Retention • 78%'],
+            ['+1,240 Saves on Reel', 'Viral Sound Sync 🎵'],
+            ['CTR +4.2% Ad Copy', 'Scroll Stopped 🛑']
+        ];
+        let notifIdx = 0;
+        setInterval(() => {
+            notifIdx = (notifIdx + 1) % notifPairs.length;
+            const n1 = document.getElementById('liveNotif1');
+            const n2 = document.getElementById('liveNotif2');
+            if (n1 && n2) {
+                n1.textContent = notifPairs[notifIdx][0];
+                n2.textContent = notifPairs[notifIdx][1];
+            }
+        }, 3600);
+
+        let recSec = 3;
+        setInterval(() => {
+            recSec = (recSec % 59) + 1;
+            const timerEl = document.getElementById('recTimer');
+            if (timerEl) {
+                timerEl.textContent = '00:00:' + String(recSec).padStart(2, '0');
+            }
+        }, 1000);
+
+        /* =========================================================
+           3. INTERACTIVE SOCIAL MEDIA CONSTELLATION BACKGROUND
            ========================================================= */
         const canvas = document.getElementById('socialCanvas');
         const ctx = canvas.getContext('2d');
@@ -1719,7 +1971,7 @@
         animateSocialConstellation();
 
         /* =========================================================
-           2. GOOGLE SHEETS REVIEWS, PANIC REWIND & INTERACTIVITY
+           4. GOOGLE SHEETS REVIEWS, PANIC REWIND & CURSOR PILL
            ========================================================= */
         const GOOGLE_SHEET_API = "https://script.google.com/macros/s/AKfycbwy2ya2a2Ey7dqGpV-RVUQzeDjrNTLUuzNn4cfo3N91_5qem-Ihz9inkR-pHaDnaoo/exec";
         let isHookMode = true;
@@ -1913,6 +2165,23 @@
         document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
 
         if (window.matchMedia('(pointer: fine)').matches) {
+            const cursorPill = document.getElementById('cursorPill');
+
+            window.addEventListener('mousemove', (e) => {
+                cursorPill.style.left = e.clientX + 'px';
+                cursorPill.style.top = (e.clientY - 22) + 'px';
+
+                if (e.target.closest('.cursor-watch')) {
+                    cursorPill.textContent = 'REEL ▶';
+                    cursorPill.classList.add('active');
+                } else if (e.target.closest('.cursor-zoom')) {
+                    cursorPill.textContent = 'ZOOM 🔍';
+                    cursorPill.classList.add('active');
+                } else {
+                    cursorPill.classList.remove('active');
+                }
+            });
+
             document.querySelectorAll('.tilt-card').forEach(card => {
                 card.addEventListener('mousemove', (e) => {
                     if (document.body.classList.contains('destroyed')) return;
