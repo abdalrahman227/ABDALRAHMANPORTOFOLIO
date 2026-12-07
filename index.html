@@ -182,7 +182,7 @@
         }
 
         .floating-nav {
-            max-width: 1060px;
+            max-width: 1120px;
             margin: 0 auto;
             background: rgba(10, 20, 44, 0.88);
             backdrop-filter: blur(16px);
@@ -231,7 +231,7 @@
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 8px;
         }
 
         .nav-utility-mobile { display: none; }
@@ -240,11 +240,11 @@
             background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(37, 99, 235, 0.28));
             border: 1px solid rgba(34, 211, 238, 0.55);
             color: #67E8F9;
-            padding: 6px 15px;
+            padding: 6px 14px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -259,15 +259,37 @@
             box-shadow: 0 0 16px rgba(34, 211, 238, 0.45);
         }
 
+        .nav-video-pill {
+            background: rgba(56, 189, 248, 0.16);
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            color: #BAE6FD;
+            padding: 6px 14px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: 0.25s;
+        }
+
+        .nav-video-pill:hover {
+            background: var(--blue-electric);
+            color: #050B1A;
+            transform: scale(1.04);
+        }
+
         .nav-link-pill {
             background: rgba(245, 158, 11, 0.14);
             border: 1px solid rgba(245, 158, 11, 0.45);
             color: #FCD34D;
-            padding: 6px 15px;
+            padding: 6px 14px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -285,11 +307,11 @@
             background: rgba(239, 68, 68, 0.18);
             border: 1px solid var(--red-panic);
             color: #FCA5A5;
-            padding: 6px 14px;
+            padding: 6px 13px;
             border-radius: 50px;
             font-family: inherit;
             font-weight: 700;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             cursor: pointer;
             white-space: nowrap;
             transition: 0.25s;
@@ -301,12 +323,12 @@
             background: rgba(56, 189, 248, 0.15);
             border: 1px solid var(--glass-border);
             color: var(--blue-electric);
-            padding: 6px 14px;
+            padding: 6px 13px;
             border-radius: 50px;
             cursor: pointer;
             font-weight: 700;
             font-family: inherit;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             white-space: nowrap;
             transition: 0.25s;
         }
@@ -1341,15 +1363,20 @@
 
             .nav-actions {
                 width: 100%;
-                justify-content: center;
-                gap: 8px;
+                overflow-x: auto;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                padding-bottom: 2px;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
             }
 
-            .nav-quiz-pill, .nav-link-pill {
-                padding: 6px 13px;
-                font-size: 0.77rem;
-                flex: 1;
-                justify-content: center;
+            .nav-actions::-webkit-scrollbar { display: none; }
+
+            .nav-quiz-pill, .nav-video-pill, .nav-link-pill {
+                padding: 6px 12px;
+                font-size: 0.75rem;
+                flex-shrink: 0;
             }
 
             .panic-pill, .lang-pill {
@@ -1448,6 +1475,11 @@
                     <span data-ar="اختبر مستواك في الماركتينج" data-en="Marketing Quiz">اختبر مستواك في الماركتينج</span>
                 </a>
 
+                <a href="https://drive.google.com/drive/folders/1RjQhaHIMNksbDKdtkSSdG3Oh7-be91IM?usp=drive_link" target="_blank" class="nav-video-pill">
+                    <span>🎬</span>
+                    <span data-ar="أعمال المونتاج" data-en="Video Portfolio">أعمال المونتاج</span>
+                </a>
+
                 <a href="#reviews-section" class="nav-link-pill">
                     <span>💬</span>
                     <span data-ar="آراء العملاء" data-en="Reviews">آراء العملاء</span>
@@ -1502,6 +1534,10 @@
                 <a href="https://wa.me/201118184864" target="_blank" class="btn-smooth-primary magnetic-btn">
                     <i class="fa-brands fa-whatsapp"></i>
                     <span data-ar="ابدأ مشروعك معايا الآن" data-en="Start Your Project Now">ابدأ مشروعك معايا الآن</span>
+                </a>
+                <a href="https://drive.google.com/drive/folders/1RjQhaHIMNksbDKdtkSSdG3Oh7-be91IM?usp=drive_link" target="_blank" class="btn-smooth-glass magnetic-btn" style="border-color: rgba(245, 158, 11, 0.45);">
+                    <i class="fa-solid fa-film" style="color: var(--amber-warm);"></i>
+                    <span data-ar="بورتفوليو الفيديوهات والمونتاج" data-en="Video Editing Portfolio">بورتفوليو الفيديوهات والمونتاج</span>
                 </a>
                 <a href="https://www.tiktok.com/@abdalrahman.mkt?_r=1&_t=ZS-9BxOUyq5vbY" target="_blank" class="btn-smooth-glass magnetic-btn">
                     <i class="fa-brands fa-tiktok"></i>
@@ -1650,7 +1686,7 @@
                     </div>
                 </div>
 
-               <!-- Work #2: Bent El Balad -->
+                <!-- Work #2: Bent El Balad -->
                 <div class="smooth-clip cursor-zoom" onclick="openLightbox('work2.jpg')">
                     <div class="clip-visual" style="border: none;">
                         <img src="work2.jpg" alt="حملة مطعم بنت البلد">
@@ -1658,7 +1694,7 @@
                     <div>
                         <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: var(--amber-warm); background: rgba(245,158,11,0.15);" data-ar="مطعم بنت البلد • Bent El Balad" data-en="Bent El Balad Restaurant">مطعم بنت البلد • Bent El Balad</span>
                         <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="خطوط بنت البلد للطيران ✈️" data-en="Bent El Balad Airlines ✈️">خطوط بنت البلد للطيران ✈️</h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="فكرة إبداعية وكوبي رايتينج يحوّل خدمة الدليفري لرحلة طيران تخطف العين وتزود الطلبات." data-en="Witty creative concept & copywriting turning food delivery into a viral airline announcement.">فكرة إبداعية وكوبي رايتينج يحوّل خدمة الدليفري لرحلة طيران تخطف العين وتزود الطلبات.</p>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="فكرة إبداعية وكوبي رايتينج ساخر يحوّل خدمة الدليفري لرحلة طيران تخطف العين وتزود الطلبات." data-en="Witty creative concept & copywriting turning food delivery into a viral airline announcement.">فكرة إبداعية وكوبي رايتينج ساخر يحوّل خدمة الدليفري لرحلة طيران تخطف العين وتزود الطلبات.</p>
                     </div>
                 </div>
 
