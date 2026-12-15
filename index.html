@@ -862,7 +862,9 @@
             filter: drop-shadow(0 4px 14px rgba(192, 132, 252, 0.42)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.25));
         }
 
-        /* Clients & Agencies Section (3 Tracks) */
+        /* =========================================================
+           CLIENTS & AGENCIES LOGOS SHOWCASE (CLEAN VISUAL WALL)
+           ========================================================= */
         .clients-section {
             padding: 20px 0 36px;
         }
@@ -895,7 +897,7 @@
             align-items: center;
             gap: 14px;
             padding-bottom: 16px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
             border-bottom: 1px solid rgba(56, 189, 248, 0.16);
         }
 
@@ -943,31 +945,45 @@
             color: var(--blue-electric);
         }
 
-        .client-pills-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
+        /* Pure Logos Grid inside each Agency Card */
+        .logos-wall {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
             margin-top: auto;
         }
 
-        .client-brand-chip {
-            background: rgba(5, 11, 26, 0.78);
-            border: 1px solid rgba(56, 189, 248, 0.22);
-            color: #E2E8F0;
-            padding: 6px 13px;
-            border-radius: 50px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            display: inline-flex;
+        .brand-logo-tile {
+            height: 76px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1.5px solid rgba(56, 189, 248, 0.3);
+            padding: 10px 14px;
+            display: flex;
             align-items: center;
-            gap: 6px;
-            transition: 0.22s;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
         }
 
-        .client-brand-chip:hover {
+        .brand-logo-tile:hover {
+            transform: translateY(-4px) scale(1.04);
             border-color: var(--amber-warm);
-            color: #FDE68A;
-            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(34, 211, 238, 0.3);
+        }
+
+        .brand-logo-tile img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .brand-logo-tile:hover img {
+            transform: scale(1.06);
         }
 
         /* Instant Hook Generator Section */
@@ -1564,6 +1580,7 @@
             .clients-grid { grid-template-columns: 1fr; gap: 14px; }
             .agency-card { padding: 20px 16px; border-radius: 24px; }
             .agency-logo-box { width: 52px; height: 52px; }
+            .brand-logo-tile { height: 68px; }
 
             /* Hook Generator Mobile */
             .generator-card { padding: 28px 16px; border-radius: 26px; }
@@ -1774,80 +1791,97 @@
         </div>
     </section>
 
-    <!-- Clients & Agencies Section (3 Tracks) -->
+    <!-- Clients & Agencies Section (Logos Only) -->
     <section class="container clients-section destructible">
         <div class="section-title-area reveal-item">
             <span class="soft-pill-tag">🤝 <span data-ar="شركاء النجاح والعملاء" data-en="Clients & Agencies">شركاء النجاح والعملاء</span></span>
             <h2 data-ar="براندات ووكالات اشتغلت معاها" data-en="Brands & Agencies I Worked With">براندات ووكالات اشتغلت معاها</h2>
-            <p style="color: var(--text-muted); font-size: 0.94rem;" data-ar="خبرة متنوعة بين العمل مع وكالات الدعاية والإعلان وإدارة المشاريع كفري لانسر" data-en="Experience spanning creative agencies and direct freelance brand partnerships">خبرة متنوعة بين العمل مع وكالات الدعاية والإعلان وإدارة المشاريع كفري لانسر</p>
         </div>
 
         <div class="clients-grid">
             <!-- 1. Al-Shater Agency -->
             <div class="agency-card tilt-card reveal-item">
-                <div>
-                    <div class="agency-header">
-                        <div class="agency-logo-box">
-                            <img src="shater-logo.png" alt="لوجو الشاطر إيجنسي" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="agency-logo-fallback" style="display: none;"><i class="fa-solid fa-chess-knight"></i></div>
-                        </div>
-                        <div class="agency-title-wrap">
-                            <h3 data-ar="الشاطر إيجنسي" data-en="Al-Shater Agency">الشاطر إيجنسي</h3>
-                            <span class="agency-subtitle" data-ar="عبر الوكالة • Agency" data-en="Via Agency">عبر الوكالة • Agency</span>
-                        </div>
+                <div class="agency-header">
+                    <div class="agency-logo-box">
+                        <img src="shater-logo.png" alt="الشاطر إيجنسي" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="agency-logo-fallback" style="display: none;"><i class="fa-solid fa-chess-knight"></i></div>
                     </div>
-                    <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 14px;" data-ar="كتابة محتوى إعلاني وسكريبتات ريلز لعدد من عملاء الوكالة:" data-en="Ad copywriting & Reels scripts for agency clients:">كتابة محتوى إعلاني وسكريبتات ريلز لعدد من عملاء الوكالة:</p>
+                    <div class="agency-title-wrap">
+                        <h3 data-ar="الشاطر إيجنسي" data-en="Al-Shater Agency">الشاطر إيجنسي</h3>
+                        <span class="agency-subtitle" data-ar="عبر الوكالة" data-en="Via Agency">عبر الوكالة</span>
+                    </div>
                 </div>
 
-                <div class="client-pills-list">
-                    <span class="client-brand-chip">🌿 جذور (Gezor)</span>
-                    <span class="client-brand-chip">🍽️ مطعم بنت البلد</span>
-                    <span class="client-brand-chip">✨ + عملاء متنوعين</span>
+                <div class="logos-wall">
+                    <div class="brand-logo-tile">
+                        <img src="shater-brand1.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
+                    </div>
+                    <div class="brand-logo-tile">
+                        <img src="shater-brand2.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
+                    </div>
+                    <div class="brand-logo-tile">
+                        <img src="shater-brand3.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
+                    </div>
+                    <div class="brand-logo-tile">
+                        <img src="shater-brand4.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
+                    </div>
                 </div>
             </div>
 
             <!-- 2. Al-Helm For Media -->
             <div class="agency-card tilt-card reveal-item">
-                <div>
-                    <div class="agency-header">
-                        <div class="agency-logo-box" style="border-color: rgba(245, 158, 11, 0.45);">
-                            <img src="helm-logo.png" alt="لوجو الحلم فور ميديا" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="agency-logo-fallback" style="display: none; color: var(--amber-warm);"><i class="fa-solid fa-clapperboard"></i></div>
-                        </div>
-                        <div class="agency-title-wrap">
-                            <h3 data-ar="الحلم فور ميديا" data-en="Al-Helm For Media">الحلم فور ميديا</h3>
-                            <span class="agency-subtitle" style="color: var(--amber-warm);" data-ar="عبر الوكالة • Media Agency" data-en="Via Media Agency">عبر الوكالة • Media Agency</span>
-                        </div>
+                <div class="agency-header">
+                    <div class="agency-logo-box" style="border-color: rgba(245, 158, 11, 0.45);">
+                        <img src="helm-logo.png" alt="الحلم فور ميديا" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="agency-logo-fallback" style="display: none; color: var(--amber-warm);"><i class="fa-solid fa-clapperboard"></i></div>
                     </div>
-                    <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 14px;" data-ar="تطوير الأفكار الإبداعية والهوكات التسويقية لبراندات الشركة:" data-en="Creative concepts & marketing hooks for company brands:">تطوير الأفكار الإبداعية والهوكات التسويقية لبراندات الشركة:</p>
+                    <div class="agency-title-wrap">
+                        <h3 data-ar="الحلم فور ميديا" data-en="Al-Helm For Media">الحلم فور ميديا</h3>
+                        <span class="agency-subtitle" style="color: var(--amber-warm);" data-ar="عبر الوكالة" data-en="Via Media Agency">عبر الوكالة</span>
+                    </div>
                 </div>
 
-                <div class="client-pills-list">
-                    <span class="client-brand-chip">🥐 مخبوزات أفينا</span>
-                    <span class="client-brand-chip">🍰 كرنفال بيكري</span>
-                    <span class="client-brand-chip">🚀 + براندات تجارية</span>
+                <div class="logos-wall">
+                    <div class="brand-logo-tile">
+                        <img src="helm-brand1.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
+                    </div>
+                    <div class="brand-logo-tile">
+                        <img src="helm-brand2.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
+                    </div>
+                    <div class="brand-logo-tile">
+                        <img src="helm-brand3.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
+                    </div>
+                    <div class="brand-logo-tile">
+                        <img src="helm-brand4.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
+                    </div>
                 </div>
             </div>
 
             <!-- 3. Freelance Direct Clients -->
             <div class="agency-card tilt-card reveal-item">
-                <div>
-                    <div class="agency-header">
-                        <div class="agency-logo-box" style="border-color: rgba(192, 132, 252, 0.45);">
-                            <div class="agency-logo-fallback" style="color: #C084FC;"><i class="fa-solid fa-rocket"></i></div>
-                        </div>
-                        <div class="agency-title-wrap">
-                            <h3 data-ar="عمل حر (Freelance)" data-en="Freelance Partnerships">عمل حر (Freelance)</h3>
-                            <span class="agency-subtitle" style="color: #C084FC;" data-ar="تعاقد مباشر • Direct" data-en="Direct Clients">تعاقد مباشر • Direct</span>
-                        </div>
+                <div class="agency-header">
+                    <div class="agency-logo-box" style="border-color: rgba(192, 132, 252, 0.45);">
+                        <div class="agency-logo-fallback" style="color: #C084FC;"><i class="fa-solid fa-rocket"></i></div>
                     </div>
-                    <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 14px;" data-ar="إدارة المحتوى، كتابة الإعلانات، والمونتاج بشكل مباشر مع أصحاب المشاريع:" data-en="Direct content strategy, copywriting & editing for business owners:">إدارة المحتوى، كتابة الإعلانات، والمونتاج بشكل مباشر مع أصحاب المشاريع:</p>
+                    <div class="agency-title-wrap">
+                        <h3 data-ar="عمل حر (Freelance)" data-en="Freelance">عمل حر (Freelance)</h3>
+                        <span class="agency-subtitle" style="color: #C084FC;" data-ar="تعاقد مباشر" data-en="Direct Clients">تعاقد مباشر</span>
+                    </div>
                 </div>
 
-                <div class="client-pills-list">
-                    <span class="client-brand-chip">📱 Smart Store</span>
-                    <span class="client-brand-chip">🎓 مبادرة YLY</span>
-                    <span class="client-brand-chip">💼 رواد أعمال ومشاريع ناشئة</span>
+                <div class="logos-wall">
+                    <div class="brand-logo-tile">
+                        <img src="free-brand1.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
+                    </div>
+                    <div class="brand-logo-tile">
+                        <img src="free-brand2.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
+                    </div>
+                    <div class="brand-logo-tile">
+                        <img src="free-brand3.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
+                    </div>
+                    <div class="brand-logo-tile">
+                        <img src="free-brand4.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
+                    </div>
                 </div>
             </div>
         </div>
