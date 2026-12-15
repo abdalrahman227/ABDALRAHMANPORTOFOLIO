@@ -833,6 +833,116 @@
             filter: drop-shadow(0 4px 14px rgba(192, 132, 252, 0.42)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.25));
         }
 
+        /* =========================================================
+           CLIENTS & AGENCIES SECTION (3 TRACKS)
+           ========================================================= */
+        .clients-section {
+            padding: 20px 0 36px;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .agency-card {
+            background: linear-gradient(155deg, rgba(15, 29, 61, 0.78), rgba(7, 15, 34, 0.88));
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .agency-card:hover {
+            border-color: var(--blue-cyan);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        .agency-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+        }
+
+        .agency-logo-box {
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
+            background: rgba(5, 11, 26, 0.9);
+            border: 1.5px solid rgba(56, 189, 248, 0.38);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .agency-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 6px;
+            display: block;
+        }
+
+        .agency-logo-fallback {
+            font-size: 1.45rem;
+            color: var(--blue-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .agency-title-wrap h3 {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        .agency-subtitle {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--blue-electric);
+        }
+
+        .client-pills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .client-brand-chip {
+            background: rgba(5, 11, 26, 0.78);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            color: #E2E8F0;
+            padding: 6px 13px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.22s;
+        }
+
+        .client-brand-chip:hover {
+            border-color: var(--amber-warm);
+            color: #FDE68A;
+            transform: translateY(-2px);
+        }
+
         /* Instant Hook Generator Section */
         .generator-section { padding: 14px 0 32px; }
 
@@ -1423,6 +1533,11 @@
             .glass-card { padding: 20px 18px; border-radius: 24px; }
             .portrait-wrapper { width: 155px; height: 155px; }
 
+            /* Clients & Agencies Grid Mobile */
+            .clients-grid { grid-template-columns: 1fr; gap: 14px; }
+            .agency-card { padding: 20px 16px; border-radius: 24px; }
+            .agency-logo-box { width: 52px; height: 52px; }
+
             /* Hook Generator Mobile */
             .generator-card { padding: 28px 16px; border-radius: 26px; }
             .generator-controls { flex-direction: column; gap: 10px; }
@@ -1624,6 +1739,85 @@
                 <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="خبرة في تبسيط الأفكار المعقدة والتأثير المباشر في الجمهور." data-en="Proven stage presence and ability to simplify complex ideas.">خبرة في تبسيط الأفكار المعقدة والتأثير المباشر في الجمهور.</p>
             </div>
 
+        </div>
+    </section>
+
+    <!-- Clients & Agencies Section (3 Tracks) -->
+    <section class="container clients-section destructible">
+        <div class="section-title-area reveal-item">
+            <span class="soft-pill-tag">🤝 <span data-ar="شركاء النجاح والعملاء" data-en="Clients & Agencies">شركاء النجاح والعملاء</span></span>
+            <h2 data-ar="براندات ووكالات اشتغلت معاها" data-en="Brands & Agencies I Worked With">براندات ووكالات اشتغلت معاها</h2>
+            <p style="color: var(--text-muted); font-size: 0.94rem;" data-ar="خبرة متنوعة بين العمل مع وكالات الدعاية والإعلان وإدارة المشاريع كفري لانسر" data-en="Experience spanning creative agencies and direct freelance brand partnerships">خبرة متنوعة بين العمل مع وكالات الدعاية والإعلان وإدارة المشاريع كفري لانسر</p>
+        </div>
+
+        <div class="clients-grid">
+            <!-- 1. Al-Shater Agency -->
+            <div class="agency-card tilt-card reveal-item">
+                <div>
+                    <div class="agency-header">
+                        <div class="agency-logo-box">
+                            <img src="shater-logo.png" alt="لوجو الشاطر إيجنسي" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="agency-logo-fallback" style="display: none;"><i class="fa-solid fa-chess-knight"></i></div>
+                        </div>
+                        <div class="agency-title-wrap">
+                            <h3 data-ar="الشاطر إيجنسي" data-en="Al-Shater Agency">الشاطر إيجنسي</h3>
+                            <span class="agency-subtitle" data-ar="عبر الوكالة • Agency" data-en="Via Agency">عبر الوكالة • Agency</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 14px;" data-ar="كتابة محتوى إعلاني وسكريبتات ريلز لعدد من عملاء الوكالة:" data-en="Ad copywriting & Reels scripts for agency clients:">كتابة محتوى إعلاني وسكريبتات ريلز لعدد من عملاء الوكالة:</p>
+                </div>
+
+                <div class="client-pills-list">
+                    <span class="client-brand-chip">🌿 جذور (Gezor)</span>
+                    <span class="client-brand-chip">🍽️ مطعم بنت البلد</span>
+                    <span class="client-brand-chip">✨ + عملاء متنوعين</span>
+                </div>
+            </div>
+
+            <!-- 2. Al-Helm For Media -->
+            <div class="agency-card tilt-card reveal-item">
+                <div>
+                    <div class="agency-header">
+                        <div class="agency-logo-box" style="border-color: rgba(245, 158, 11, 0.45);">
+                            <img src="helm-logo.png" alt="لوجو الحلم فور ميديا" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="agency-logo-fallback" style="display: none; color: var(--amber-warm);"><i class="fa-solid fa-clapperboard"></i></div>
+                        </div>
+                        <div class="agency-title-wrap">
+                            <h3 data-ar="الحلم فور ميديا" data-en="Al-Helm For Media">الحلم فور ميديا</h3>
+                            <span class="agency-subtitle" style="color: var(--amber-warm);" data-ar="عبر الوكالة • Media Agency" data-en="Via Media Agency">عبر الوكالة • Media Agency</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 14px;" data-ar="تطوير الأفكار الإبداعية والهوكات التسويقية لبراندات الشركة:" data-en="Creative concepts & marketing hooks for company brands:">تطوير الأفكار الإبداعية والهوكات التسويقية لبراندات الشركة:</p>
+                </div>
+
+                <div class="client-pills-list">
+                    <span class="client-brand-chip">🥐 مخبوزات أفينا</span>
+                    <span class="client-brand-chip">🍰 كرنفال بيكري</span>
+                    <span class="client-brand-chip">🚀 + براندات تجارية</span>
+                </div>
+            </div>
+
+            <!-- 3. Freelance Direct Clients -->
+            <div class="agency-card tilt-card reveal-item">
+                <div>
+                    <div class="agency-header">
+                        <div class="agency-logo-box" style="border-color: rgba(192, 132, 252, 0.45);">
+                            <div class="agency-logo-fallback" style="color: #C084FC;"><i class="fa-solid fa-rocket"></i></div>
+                        </div>
+                        <div class="agency-title-wrap">
+                            <h3 data-ar="عمل حر (Freelance)" data-en="Freelance Partnerships">عمل حر (Freelance)</h3>
+                            <span class="agency-subtitle" style="color: #C084FC;" data-ar="تعاقد مباشر • Direct" data-en="Direct Clients">تعاقد مباشر • Direct</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 14px;" data-ar="إدارة المحتوى، كتابة الإعلانات، والمونتاج بشكل مباشر مع أصحاب المشاريع:" data-en="Direct content strategy, copywriting & editing for business owners:">إدارة المحتوى، كتابة الإعلانات، والمونتاج بشكل مباشر مع أصحاب المشاريع:</p>
+                </div>
+
+                <div class="client-pills-list">
+                    <span class="client-brand-chip">📱 Smart Store</span>
+                    <span class="client-brand-chip">🎓 مبادرة YLY</span>
+                    <span class="client-brand-chip">💼 رواد أعمال ومشاريع ناشئة</span>
+                </div>
+            </div>
         </div>
     </section>
 
