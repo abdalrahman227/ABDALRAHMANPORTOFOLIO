@@ -1924,8 +1924,7 @@
                     </div>
                 </div>
 
-                <!-- Work #3 -->
-                          <!-- Work #3: Rawnaq Alnanaa Cafe -->
+                <!-- Work #3: Rawnaq Alnanaa Cafe -->
                 <div class="smooth-clip cursor-zoom" onclick="openLightbox('work3.jpg')">
                     <div class="clip-visual" style="border: none;">
                         <img src="work3.jpg" alt="حملة كافيه رونق النعناع - Oreo Milkshake">
@@ -1937,27 +1936,15 @@
                     </div>
                 </div>
 
-                    <div>
-                        <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: var(--amber-warm); background: rgba(245,158,11,0.15);" data-ar="ريلز ومونتاج" data-en="Reels & Editing">ريلز ومونتاج</span>
-                        <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="نموذج عمل #03" data-en="Project Sample #03">نموذج عمل #03</h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="فيديوهات قصيرة بإيقاع سريع وهُوكات تخطف العين في أول 3 ثواني." data-en="Fast-paced Reels engineered for high watch time.">فيديوهات قصيرة بإيقاع سريع وهُوكات تخطف العين في أول 3 ثواني.</p>
-                    </div>
-                </div>
-
-                <!-- Work #4 -->
+                <!-- Work #4: RAAQ Perfume -->
                 <div class="smooth-clip cursor-zoom" onclick="openLightbox('work4.jpg')">
-                    <div class="clip-visual">
-                        <img src="work4.jpg" alt="عمل #04" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="placeholder-overlay" style="display: none;">
-                            <i class="fa-solid fa-fire" style="color: #F43F5E; margin-bottom: 8px;"></i>
-                            <strong style="color: var(--text-main); font-size: 0.95rem;">مشروع #04</strong>
-                            <span style="font-size: 0.75rem;">ارفع الصورة باسم work4.jpg</span>
-                        </div>
+                    <div class="clip-visual" style="border: none;">
+                        <img src="work4.jpg" alt="حملة عطر راق - RAAQ Hero">
                     </div>
                     <div>
-                        <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem;" data-ar="إعلانات سوشيال ميديا" data-en="Ad Copywriting">إعلانات سوشيال ميديا</span>
-                        <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="نموذج عمل #04" data-en="Project Sample #04">نموذج عمل #04</h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="صياغة رسائل إعلانية تحوّل المشاهد لعميل مهتم بالشراء." data-en="Persuasive ad copy turning views into paying customers.">صياغة رسائل إعلانية تحوّل المشاهد لعميل مهتم بالشراء.</p>
+                        <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: var(--amber-warm); background: rgba(245,158,11,0.15);" data-ar="راق للعطور • RAAQ" data-en="RAAQ Perfumes">راق للعطور • RAAQ</span>
+                        <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="عطر Hero.. حضور يسبق كلامك ✨" data-en="Hero Perfume.. Presence Before Words ✨">عطر Hero.. حضور يسبق كلامك ✨</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="صياغة رسالة إعلانية فاخرة تبرز هوية العطر وتجذب عشاق الروائح المميزة." data-en="Luxury ad copywriting highlighting the bold identity of Hero fragrance.">صياغة رسالة إعلانية فاخرة تبرز هوية العطر وتجذب عشاق الروائح المميزة.</p>
                     </div>
                 </div>
 
@@ -2176,7 +2163,6 @@
             const cy = introCanvas.height / 2;
             const iconRadius = Math.min(introCanvas.width, introCanvas.height) * 0.16;
 
-            // Sample target points forming a Neon Ring + Play Triangle
             const targets = [];
             const ringCount = 95;
             for (let i = 0; i < ringCount; i++) {
@@ -2188,7 +2174,6 @@
                 });
             }
 
-            // Triangle vertices inside circle
             const triR = iconRadius * 0.48;
             const v1 = { x: cx - triR * 0.55, y: cy - triR * 0.85 };
             const v2 = { x: cx - triR * 0.55, y: cy + triR * 0.85 };
@@ -2230,8 +2215,6 @@
                 ictx.fillStyle = 'rgba(3, 7, 18, 0.28)';
                 ictx.fillRect(0, 0, introCanvas.width, introCanvas.height);
 
-                // Phase 1 (0 - 1500ms): Magnetic Assembly into Play Icon
-                // Phase 2 (1500ms+): Explosive Burst + Shockwave
                 const isBursting = elapsed > 1450 || introExploded;
 
                 if (isBursting && !introExploded) {
