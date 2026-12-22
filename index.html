@@ -136,22 +136,10 @@
         }
 
         @keyframes floatReactionUp {
-            0% {
-                opacity: 0;
-                transform: translate(-50%, 0) scale(0.4) rotate(0deg);
-            }
-            20% {
-                opacity: 1;
-                transform: translate(-50%, -25px) scale(1.2) rotate(-10deg);
-            }
-            60% {
-                opacity: 0.95;
-                transform: translate(calc(-50% + var(--sway, 18px)), -95px) scale(1) rotate(12deg);
-            }
-            100% {
-                opacity: 0;
-                transform: translate(calc(-50% - var(--sway, 18px)), -165px) scale(0.7) rotate(-8deg);
-            }
+            0% { opacity: 0; transform: translate(-50%, 0) scale(0.4) rotate(0deg); }
+            20% { opacity: 1; transform: translate(-50%, -25px) scale(1.2) rotate(-10deg); }
+            60% { opacity: 0.95; transform: translate(calc(-50% + var(--sway, 18px)), -95px) scale(1) rotate(12deg); }
+            100% { opacity: 0; transform: translate(calc(-50% - var(--sway, 18px)), -165px) scale(0.7) rotate(-8deg); }
         }
 
         /* Cinematic Camera Shake & Glitch */
@@ -163,9 +151,7 @@
             60% { transform: translate(6px, 5px) rotate(0.8deg); }
         }
 
-        body.camera-shaking {
-            animation: cameraShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-        }
+        body.camera-shaking { animation: cameraShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
 
         /* Scroll Reveal Animation */
         .reveal-item {
@@ -174,10 +160,7 @@
             transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .reveal-item.in-view {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
+        .reveal-item.in-view { opacity: 1; transform: translateY(0) scale(1); }
 
         .tilt-card {
             transform-style: preserve-3d;
@@ -186,12 +169,10 @@
         }
 
         .destructible { will-change: transform, opacity; }
-
         .destructible.collapsing {
             transition: transform 0.85s cubic-bezier(0.55, 0.055, 0.675, 0.19), opacity 0.7s ease-in !important;
             pointer-events: none;
         }
-
         .destructible.rewinding {
             transition: transform 1.05s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.6s ease-out !important;
         }
@@ -225,12 +206,7 @@
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
         }
 
-        .nav-top-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
+        .nav-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
         .brand-pill {
             display: flex;
@@ -257,12 +233,7 @@
             50% { transform: scale(1.45); box-shadow: 0 0 18px var(--blue-cyan); }
         }
 
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
+        .nav-actions { display: flex; align-items: center; gap: 8px; }
         .nav-utility-mobile { display: none; }
 
         .nav-quiz-pill {
@@ -280,13 +251,7 @@
             white-space: nowrap;
             transition: 0.25s;
         }
-
-        .nav-quiz-pill:hover {
-            background: var(--blue-cyan);
-            color: #050B1A;
-            transform: scale(1.04);
-            box-shadow: 0 0 16px rgba(34, 211, 238, 0.45);
-        }
+        .nav-quiz-pill:hover { background: var(--blue-cyan); color: #050B1A; transform: scale(1.04); box-shadow: 0 0 16px rgba(34, 211, 238, 0.45); }
 
         .nav-video-pill {
             background: rgba(56, 189, 248, 0.16);
@@ -303,12 +268,7 @@
             white-space: nowrap;
             transition: 0.25s;
         }
-
-        .nav-video-pill:hover {
-            background: var(--blue-electric);
-            color: #050B1A;
-            transform: scale(1.04);
-        }
+        .nav-video-pill:hover { background: var(--blue-electric); color: #050B1A; transform: scale(1.04); }
 
         .nav-link-pill {
             background: rgba(245, 158, 11, 0.14);
@@ -325,12 +285,7 @@
             white-space: nowrap;
             transition: 0.25s;
         }
-
-        .nav-link-pill:hover {
-            background: var(--amber-warm);
-            color: #050B1A;
-            transform: scale(1.04);
-        }
+        .nav-link-pill:hover { background: var(--amber-warm); color: #050B1A; transform: scale(1.04); }
 
         .panic-pill {
             background: rgba(239, 68, 68, 0.18);
@@ -345,7 +300,6 @@
             white-space: nowrap;
             transition: 0.25s;
         }
-
         .panic-pill:hover { background: var(--red-panic); color: white; transform: scale(1.05); }
 
         .lang-pill {
@@ -361,7 +315,6 @@
             white-space: nowrap;
             transition: 0.25s;
         }
-
         .lang-pill:hover { background: var(--blue-electric); color: var(--bg-dark); }
 
         .container { max-width: 1100px; margin: 0 auto; padding: 0 18px; }
@@ -401,7 +354,6 @@
             flex-shrink: 0;
             transition: 0.3s;
         }
-
         .fluid-toggle.active { background: linear-gradient(135deg, var(--blue-royal), var(--blue-cyan)); }
 
         .fluid-knob {
@@ -414,7 +366,6 @@
             border-radius: 50%;
             transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-
         .fluid-toggle.active .fluid-knob { right: 27px; }
 
         .hero-card {
@@ -429,7 +380,6 @@
             overflow: visible;
         }
 
-        /* Floating Live Social Media Notification Bubbles */
         .social-notif-badge {
             position: absolute;
             background: rgba(10, 20, 44, 0.92);
@@ -447,39 +397,13 @@
             pointer-events: none;
             z-index: 5;
         }
+        .notif-top-right { top: -16px; right: 26px; animation: bobNotif1 3.8s ease-in-out infinite; }
+        .notif-bottom-left { bottom: -16px; left: 26px; border-color: rgba(244, 63, 94, 0.5); animation: bobNotif2 4.2s ease-in-out infinite; }
 
-        .notif-top-right {
-            top: -16px;
-            right: 26px;
-            animation: bobNotif1 3.8s ease-in-out infinite;
-        }
+        @keyframes bobNotif1 { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
+        @keyframes bobNotif2 { 0%, 100% { transform: translateY(0) rotate(2deg); } 50% { transform: translateY(7px) rotate(-1deg); } }
 
-        .notif-bottom-left {
-            bottom: -16px;
-            left: 26px;
-            border-color: rgba(244, 63, 94, 0.5);
-            animation: bobNotif2 4.2s ease-in-out infinite;
-        }
-
-        @keyframes bobNotif1 {
-            0%, 100% { transform: translateY(0) rotate(-2deg); }
-            50% { transform: translateY(-7px) rotate(1deg); }
-        }
-
-        @keyframes bobNotif2 {
-            0%, 100% { transform: translateY(0) rotate(2deg); }
-            50% { transform: translateY(7px) rotate(-1deg); }
-        }
-
-        /* Social Platforms Strip */
-        .social-platforms-strip {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
-        }
+        .social-platforms-strip { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
 
         .platform-chip {
             display: inline-flex;
@@ -494,12 +418,7 @@
             color: #CBD5E1;
             transition: transform 0.25s, border-color 0.25s;
         }
-
-        .platform-chip:hover {
-            transform: translateY(-3px);
-            border-color: var(--blue-cyan);
-        }
-
+        .platform-chip:hover { transform: translateY(-3px); border-color: var(--blue-cyan); }
         .platform-chip i.fa-tiktok { color: #22D3EE; }
         .platform-chip i.fa-instagram { color: #F43F5E; }
         .platform-chip i.fa-youtube { color: #EF4444; }
@@ -512,7 +431,6 @@
             margin: 0 auto 16px;
             transition: opacity 0.25s ease, transform 0.25s ease;
         }
-
         body.en .hero-title { font-size: clamp(1.75rem, 4.5vw, 2.75rem); }
 
         .gradient-text {
@@ -522,18 +440,9 @@
             -webkit-text-fill-color: transparent;
             animation: textShimmer 4s linear infinite;
         }
+        @keyframes textShimmer { to { background-position: 220% center; } }
 
-        @keyframes textShimmer {
-            to { background-position: 220% center; }
-        }
-
-        .hero-desc {
-            font-size: clamp(0.96rem, 2.5vw, 1.12rem);
-            color: var(--text-muted);
-            max-width: 680px;
-            margin: 0 auto 28px;
-        }
-
+        .hero-desc { font-size: clamp(0.96rem, 2.5vw, 1.12rem); color: var(--text-muted); max-width: 680px; margin: 0 auto 28px; }
         .hero-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 
         .magnetic-btn {
@@ -541,7 +450,6 @@
             overflow: hidden;
             transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, box-shadow 0.3s ease;
         }
-
         .magnetic-btn::after {
             content: '';
             position: absolute;
@@ -553,11 +461,7 @@
             transform: skewX(-25deg);
             animation: btnShine 4.5s infinite;
         }
-
-        @keyframes btnShine {
-            0%, 75% { left: -100%; }
-            100% { left: 160%; }
-        }
+        @keyframes btnShine { 0%, 75% { left: -100%; } 100% { left: 160%; } }
 
         .btn-smooth-primary {
             background: var(--amber-warm);
@@ -576,7 +480,6 @@
             font-size: 0.95rem;
             box-shadow: 0 8px 24px rgba(245, 158, 11, 0.28);
         }
-
         .btn-smooth-primary:hover { background: #FBBF24; box-shadow: 0 12px 30px rgba(245, 158, 11, 0.45); }
 
         .btn-smooth-glass {
@@ -595,7 +498,6 @@
             font-family: inherit;
             font-size: 0.95rem;
         }
-
         .btn-smooth-glass:hover { border-color: var(--blue-cyan); background: rgba(34, 211, 238, 0.22); }
 
         /* Infinite Marquee Ticker */
@@ -610,53 +512,21 @@
             overflow: hidden;
             white-space: nowrap;
         }
-
-        .marquee-track {
-            display: inline-flex;
-            gap: 30px;
-            animation: marqueeScroll 22s linear infinite;
-        }
-
+        .marquee-track { display: inline-flex; gap: 30px; animation: marqueeScroll 22s linear infinite; }
         .marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
-
-        .marquee-item {
-            font-size: clamp(1.15rem, 3.5vw, 1.45rem);
-            color: var(--blue-cyan);
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-        }
-
+        .marquee-item { font-size: clamp(1.15rem, 3.5vw, 1.45rem); color: var(--blue-cyan); display: inline-flex; align-items: center; gap: 12px; }
         .marquee-dot { color: var(--amber-warm); font-size: 1rem; }
 
-        @keyframes marqueeScroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(50%); }
-        }
-
+        @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(50%); } }
         html[dir="ltr"] .marquee-track { animation: marqueeScrollLtr 22s linear infinite; }
-
-        @keyframes marqueeScrollLtr {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
+        @keyframes marqueeScrollLtr { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
         /* Bento Grid */
         .bento-section { padding: 14px 0 32px; }
         .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
 
-        .glass-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--glass-border);
-            border-radius: 28px;
-            padding: 24px;
-        }
-
-        .glass-card:hover {
-            border-color: rgba(56, 189, 248, 0.55);
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
-        }
+        .glass-card { background: var(--glass-bg); backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: 28px; padding: 24px; }
+        .glass-card:hover { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4); }
 
         .card-story { grid-column: span 7; display: flex; flex-direction: column; justify-content: space-between; }
 
@@ -713,7 +583,6 @@
             flex-shrink: 0;
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-
         .play-circle:hover { transform: scale(1.12); background: var(--blue-cyan); }
 
         .wave-bars { display: flex; align-items: center; gap: 4px; height: 24px; flex-grow: 1; }
@@ -721,31 +590,11 @@
         .wave-bars.playing .bar { background: var(--blue-cyan); animation: smoothWave 0.6s infinite alternate; }
         .bar:nth-child(2n) { animation-delay: 0.15s; height: 16px; }
         .bar:nth-child(3n) { animation-delay: 0.3s; height: 22px; }
-
         @keyframes smoothWave { 0% { height: 6px; } 100% { height: 24px; } }
 
         /* Reels Viewfinder Portrait Card */
-        .card-photo {
-            grid-column: span 5;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-        }
-
-        .viewfinder-hud {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-            padding: 0 6px;
-        }
+        .card-photo { grid-column: span 5; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; }
+        .viewfinder-hud { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 10px; padding: 0 6px; }
 
         .rec-indicator {
             display: inline-flex;
@@ -757,14 +606,7 @@
             border-radius: 50px;
             border: 1px solid rgba(239, 68, 68, 0.35);
         }
-
-        .rec-indicator .dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--red-panic);
-            animation: blinkRec 1s infinite;
-        }
+        .rec-indicator .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red-panic); animation: blinkRec 1s infinite; }
 
         .portrait-wrapper {
             width: 175px;
@@ -777,7 +619,6 @@
             animation: floatAvatar 4.5s ease-in-out infinite;
             position: relative;
         }
-
         .portrait-wrapper::before {
             content: '';
             position: absolute;
@@ -787,34 +628,13 @@
             animation: spinSlowRing 14s linear infinite;
             pointer-events: none;
         }
+        @keyframes spinSlowRing { to { transform: rotate(360deg); } }
+        @keyframes floatAvatar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 
-        @keyframes spinSlowRing {
-            to { transform: rotate(360deg); }
-        }
+        .portrait-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 50%; display: block; background: #0A1326; }
 
-        @keyframes floatAvatar {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-7px); }
-        }
-
-        .portrait-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
-            border-radius: 50%;
-            display: block;
-            background: #0A1326;
-        }
-
-        /* Metallic Glass Typography for Stats */
-        .card-stat {
-            grid-column: span 4;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
+        /* Stats Cards */
+        .card-stat { grid-column: span 4; text-align: center; position: relative; overflow: hidden; }
         .card-stat::before {
             content: '';
             position: absolute;
@@ -825,55 +645,17 @@
             background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.08), transparent 70%);
             pointer-events: none;
         }
-
-        .stat-value {
-            font-size: 2.35rem;
-            margin: 6px 0 8px;
-            display: inline-block;
-            position: relative;
-            font-variant-numeric: tabular-nums;
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .card-stat:hover .stat-value {
-            transform: scale(1.06);
-        }
-
+        .stat-value { font-size: 2.35rem; margin: 6px 0 8px; display: inline-block; position: relative; font-variant-numeric: tabular-nums; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .card-stat:hover .stat-value { transform: scale(1.06); }
         body.en .stat-value { font-size: 1.9rem; }
 
-        .metallic-cyan {
-            background: linear-gradient(180deg, #FFFFFF 0%, #BAE6FD 32%, #38BDF8 62%, #0284C7 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.42)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.25));
-        }
+        .metallic-cyan { background: linear-gradient(180deg, #FFFFFF 0%, #BAE6FD 32%, #38BDF8 62%, #0284C7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.42)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.25)); }
+        .metallic-gold { background: linear-gradient(180deg, #FFFBEB 0%, #FDE68A 32%, #F59E0B 64%, #B45309 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 14px rgba(245, 158, 11, 0.42)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.25)); }
+        .metallic-purple { background: linear-gradient(180deg, #FAF5FF 0%, #E9D5FF 32%, #C084FC 64%, #7E22CE 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 14px rgba(192, 132, 252, 0.42)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.25)); }
 
-        .metallic-gold {
-            background: linear-gradient(180deg, #FFFBEB 0%, #FDE68A 32%, #F59E0B 64%, #B45309 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 4px 14px rgba(245, 158, 11, 0.42)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.25));
-        }
-
-        .metallic-purple {
-            background: linear-gradient(180deg, #FAF5FF 0%, #E9D5FF 32%, #C084FC 64%, #7E22CE 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 4px 14px rgba(192, 132, 252, 0.42)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.25));
-        }
-
-        /* =========================================================
-           CLIENTS & AGENCIES LOGOS SHOWCASE (CLEAN VISUAL WALL)
-           ========================================================= */
-        .clients-section {
-            padding: 20px 0 36px;
-        }
-
-        .clients-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
+        /* Clients & Agencies Logos Showcase */
+        .clients-section { padding: 20px 0 36px; }
+        .clients-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 
         .agency-card {
             background: linear-gradient(155deg, rgba(15, 29, 61, 0.78), rgba(7, 15, 34, 0.88));
@@ -886,20 +668,9 @@
             justify-content: space-between;
             transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
+        .agency-card:hover { border-color: var(--blue-cyan); box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45); }
 
-        .agency-card:hover {
-            border-color: var(--blue-cyan);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-        }
-
-        .agency-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding-bottom: 16px;
-            margin-bottom: 18px;
-            border-bottom: 1px solid rgba(56, 189, 248, 0.16);
-        }
+        .agency-header { display: flex; align-items: center; gap: 14px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid rgba(56, 189, 248, 0.16); }
 
         .agency-logo-box {
             width: 58px;
@@ -914,43 +685,13 @@
             flex-shrink: 0;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
         }
+        .agency-logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 6px; display: block; }
+        .agency-logo-fallback { font-size: 1.45rem; color: var(--blue-cyan); display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 
-        .agency-logo-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            padding: 6px;
-            display: block;
-        }
+        .agency-title-wrap h3 { font-size: 1.15rem; color: var(--text-main); line-height: 1.3; }
+        .agency-subtitle { font-size: 0.78rem; font-weight: 700; color: var(--blue-electric); }
 
-        .agency-logo-fallback {
-            font-size: 1.45rem;
-            color: var(--blue-cyan);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 100%;
-        }
-
-        .agency-title-wrap h3 {
-            font-size: 1.15rem;
-            color: var(--text-main);
-            line-height: 1.3;
-        }
-
-        .agency-subtitle {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--blue-electric);
-        }
-
-        .logos-wall {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-top: auto;
-        }
+        .logos-wall { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: auto; }
 
         .brand-logo-tile {
             height: 76px;
@@ -966,28 +707,12 @@
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
             transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
         }
-
-        .brand-logo-tile:hover {
-            transform: translateY(-4px) scale(1.04);
-            border-color: var(--amber-warm);
-            box-shadow: 0 12px 26px rgba(34, 211, 238, 0.3);
-        }
-
-        .brand-logo-tile img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            display: block;
-            transition: transform 0.3s ease;
-        }
-
-        .brand-logo-tile:hover img {
-            transform: scale(1.06);
-        }
+        .brand-logo-tile:hover { transform: translateY(-4px) scale(1.04); border-color: var(--amber-warm); box-shadow: 0 12px 26px rgba(34, 211, 238, 0.3); }
+        .brand-logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; transition: transform 0.3s ease; }
+        .brand-logo-tile:hover img { transform: scale(1.06); }
 
         /* Instant Hook Generator Section */
         .generator-section { padding: 14px 0 32px; }
-
         .generator-card {
             background: linear-gradient(145deg, rgba(15, 29, 61, 0.8), rgba(8, 17, 38, 0.9));
             backdrop-filter: blur(20px);
@@ -997,18 +722,10 @@
             text-align: center;
             box-shadow: 0 20px 55px rgba(0, 0, 0, 0.4);
         }
-
         .generator-card h2, .section-title-area h2 { font-size: clamp(1.95rem, 4.5vw, 2.45rem); margin-bottom: 8px; }
         body.en .generator-card h2, body.en .section-title-area h2 { font-size: clamp(1.65rem, 4vw, 2rem); }
 
-        .generator-controls {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin: 22px auto;
-            max-width: 680px;
-            flex-wrap: wrap;
-        }
+        .generator-controls { display: flex; justify-content: center; gap: 12px; margin: 22px auto; max-width: 680px; flex-wrap: wrap; }
 
         .niche-select {
             background: rgba(5, 11, 26, 0.85);
@@ -1024,7 +741,6 @@
             cursor: pointer;
             transition: border-color 0.25s;
         }
-
         .niche-select:hover, .niche-select:focus { border-color: var(--blue-cyan); }
 
         .generate-btn {
@@ -1044,30 +760,11 @@
             box-shadow: 0 8px 25px rgba(34, 211, 238, 0.3);
         }
 
-        .hook-output-box {
-            max-width: 740px;
-            margin: 0 auto;
-            background: rgba(5, 11, 26, 0.75);
-            border: 1px dashed rgba(56, 189, 248, 0.4);
-            border-radius: 24px;
-            padding: 22px 18px;
-            transition: 0.3s;
-        }
-
-        .generated-hook-text {
-            font-size: clamp(1.06rem, 3vw, 1.3rem);
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 16px;
-            line-height: 1.55;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
+        .hook-output-box { max-width: 740px; margin: 0 auto; background: rgba(5, 11, 26, 0.75); border: 1px dashed rgba(56, 189, 248, 0.4); border-radius: 24px; padding: 22px 18px; transition: 0.3s; }
+        .generated-hook-text { font-size: clamp(1.06rem, 3vw, 1.3rem); font-weight: 700; color: var(--text-main); margin-bottom: 16px; line-height: 1.55; transition: opacity 0.2s ease, transform 0.2s ease; }
 
         /* Portfolio Infinite Rotating Carousel */
-        .portfolio-section {
-            padding: 24px 0 42px;
-            overflow: hidden;
-        }
+        .portfolio-section { padding: 24px 0 42px; overflow: hidden; }
         .section-title-area { text-align: center; margin-bottom: 28px; padding: 0 18px; }
 
         .portfolio-carousel-outer {
@@ -1079,30 +776,12 @@
             -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
         }
 
-        .portfolio-track {
-            display: flex;
-            gap: 20px;
-            width: max-content;
-            animation: scrollPortfolioRtl 55s linear infinite;
-        }
+        .portfolio-track { display: flex; gap: 20px; width: max-content; animation: scrollPortfolioRtl 55s linear infinite; }
+        html[dir="ltr"] .portfolio-track { animation: scrollPortfolioLtr 55s linear infinite; }
+        .portfolio-carousel-outer:hover .portfolio-track { animation-play-state: paused; }
 
-        html[dir="ltr"] .portfolio-track {
-            animation: scrollPortfolioLtr 55s linear infinite;
-        }
-
-        .portfolio-carousel-outer:hover .portfolio-track {
-            animation-play-state: paused;
-        }
-
-        @keyframes scrollPortfolioRtl {
-            0% { transform: translateX(50%); }
-            100% { transform: translateX(0); }
-        }
-
-        @keyframes scrollPortfolioLtr {
-            0% { transform: translateX(-50%); }
-            100% { transform: translateX(0); }
-        }
+        @keyframes scrollPortfolioRtl { 0% { transform: translateX(50%); } 100% { transform: translateX(0); } }
+        @keyframes scrollPortfolioLtr { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
 
         .smooth-clip {
             width: 325px;
@@ -1118,12 +797,7 @@
             flex-direction: column;
             justify-content: space-between;
         }
-
-        .smooth-clip:hover {
-            border-color: var(--blue-cyan);
-            transform: translateY(-6px) scale(1.02);
-            box-shadow: 0 18px 40px rgba(34, 211, 238, 0.18);
-        }
+        .smooth-clip:hover { border-color: var(--blue-cyan); transform: translateY(-6px) scale(1.02); box-shadow: 0 18px 40px rgba(34, 211, 238, 0.18); }
 
         .clip-visual {
             height: 210px;
@@ -1139,20 +813,8 @@
             position: relative;
             overflow: hidden;
         }
-
-        .clip-visual img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top;
-            display: block;
-            transition: transform 0.4s ease;
-        }
-
-        .smooth-clip:hover .clip-visual img {
-            transform: scale(1.05);
-        }
-
+        .clip-visual img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 0.4s ease; }
+        .smooth-clip:hover .clip-visual img { transform: scale(1.05); }
         .clip-visual::after {
             content: '';
             position: absolute;
@@ -1163,164 +825,126 @@
             background: linear-gradient(90deg, var(--blue-cyan), var(--amber-warm));
             transition: width 0.5s ease;
         }
-
         .smooth-clip:hover .clip-visual::after { width: 100%; }
 
-        /* Infinite Rotating Client Reviews Carousel */
-        .reviews-section {
-            padding: 28px 0 70px;
-            overflow: hidden;
-            scroll-margin-top: 110px;
-        }
+        .placeholder-overlay { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; color: var(--text-muted); }
 
-        .reviews-carousel-outer {
-            position: relative;
-            width: 100%;
-            overflow: hidden;
-            padding: 12px 0;
-            mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-        }
+        /* =========================================================
+           CLIENT CHAT REVIEWS LAYOUT
+           ========================================================= */
+        .reviews-section { padding: 28px 0 70px; overflow: hidden; scroll-margin-top: 110px; }
 
-        .reviews-track {
-            display: flex;
-            gap: 18px;
-            width: max-content;
-            animation: scrollReviewsRtl 35s linear infinite;
-        }
-
-        html[dir="ltr"] .reviews-track {
-            animation: scrollReviewsLtr 35s linear infinite;
-        }
-
-        .reviews-carousel-outer:hover .reviews-track {
-            animation-play-state: paused;
-        }
-
-        @keyframes scrollReviewsRtl {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(50%); }
-        }
-
-        @keyframes scrollReviewsLtr {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        .review-card {
-            width: 300px;
-            flex-shrink: 0;
-            background: var(--glass-bg);
-            backdrop-filter: blur(14px);
-            border: 1px solid var(--glass-border);
-            border-radius: 26px;
-            padding: 16px;
-            cursor: pointer;
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .review-card:hover {
-            border-color: var(--blue-cyan);
-            transform: translateY(-6px) scale(1.02);
-            box-shadow: 0 18px 40px rgba(0, 240, 255, 0.18);
-        }
-
-        .screenshot-frame {
-            width: 100%;
-            height: 215px;
-            border-radius: 16px;
-            background: rgba(5, 11, 26, 0.85);
-            border: 1px dashed rgba(56, 189, 248, 0.35);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .screenshot-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.4s ease;
-        }
-
-        .review-card:hover .screenshot-frame img { transform: scale(1.05); }
-
-        .placeholder-overlay {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 16px;
-            color: var(--text-muted);
-        }
-
-        .text-review-box {
-            height: 215px;
-            border-radius: 16px;
-            background: linear-gradient(145deg, rgba(5, 11, 26, 0.9), rgba(15, 29, 61, 0.85));
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            text-align: start;
-        }
-
-        .quote-text {
-            font-size: 0.92rem;
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-y: auto;
-        }
-
-        .reviewer-badge {
-            border-top: 1px solid rgba(255,255,255,0.08);
-            padding-top: 8px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .review-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 10px;
-            padding: 0 4px;
-        }
-
-        .stars { color: var(--amber-warm); font-size: 0.85rem; }
-
-        /* Submit Review Form Card */
-        .submit-review-wrap {
-            max-width: 720px;
-            margin: 30px auto 0;
+        .reviews-split {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
             padding: 0 18px;
+            align-items: start;
         }
 
-        .review-form-card {
-            background: var(--glass-bg);
+        .chat-window {
+            background: rgba(8, 17, 38, 0.88);
             backdrop-filter: blur(18px);
             border: 1px solid var(--glass-border);
             border-radius: 30px;
-            padding: 28px 20px;
-            text-align: center;
+            overflow: hidden;
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.42);
+            display: flex;
+            flex-direction: column;
+            height: 490px;
         }
 
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-top: 16px;
-            text-align: start;
+        .chat-header {
+            background: rgba(15, 29, 61, 0.92);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
         }
+
+        .chat-header-info { display: flex; align-items: center; gap: 12px; }
+
+        .chat-avatar-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue-electric), var(--blue-cyan));
+            color: #050B1A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .chat-online-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #34D399;
+            margin-inline-end: 5px;
+            box-shadow: 0 0 8px #34D399;
+        }
+
+        .chat-messages-area {
+            flex: 1;
+            padding: 18px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(56, 189, 248, 0.35) transparent;
+        }
+
+        .chat-messages-area::-webkit-scrollbar { width: 5px; }
+        .chat-messages-area::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 10px; }
+
+        .chat-bubble {
+            max-width: 88%;
+            background: linear-gradient(145deg, rgba(19, 36, 74, 0.92), rgba(12, 24, 52, 0.95));
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 20px 20px 20px 6px;
+            padding: 13px 16px;
+            align-self: flex-start;
+            animation: bubblePop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        html[dir="ltr"] .chat-bubble { border-radius: 20px 20px 6px 20px; }
+
+        .chat-bubble.reply-me {
+            align-self: flex-end;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(34, 211, 238, 0.2));
+            border-color: rgba(34, 211, 238, 0.45);
+            border-radius: 20px 20px 6px 20px;
+            max-width: 78%;
+        }
+
+        html[dir="ltr"] .chat-bubble.reply-me { border-radius: 20px 20px 20px 6px; }
+
+        @keyframes bubblePop {
+            from { opacity: 0; transform: translateY(14px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .chat-sender-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 5px; }
+        .chat-sender-name { font-weight: 700; font-size: 0.88rem; color: var(--blue-cyan); }
+        .chat-sender-brand { font-size: 0.74rem; color: var(--text-muted); }
+        .chat-msg-text { font-size: 0.92rem; color: var(--text-main); line-height: 1.6; }
+        .chat-msg-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 0.75rem; }
+        .chat-stars { color: var(--amber-warm); letter-spacing: 1px; }
+        .chat-ticks { color: #38BDF8; font-size: 0.78rem; }
+
+        /* Submit Review Form Card */
+        .submit-review-wrap { max-width: 100%; margin: 0; padding: 0; }
+        .review-form-card { background: var(--glass-bg); backdrop-filter: blur(18px); border: 1px solid var(--glass-border); border-radius: 30px; padding: 28px 20px; text-align: center; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; text-align: start; }
 
         .form-input, .form-textarea {
             width: 100%;
@@ -1334,56 +958,21 @@
             outline: none;
             transition: border-color 0.25s;
         }
-
         .form-input:focus, .form-textarea:focus { border-color: var(--blue-cyan); }
-
         .form-full { grid-column: span 2; }
 
-        .star-picker {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin: 12px 0;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
+        .star-picker { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px 0; font-size: 1.5rem; cursor: pointer; }
+        .star-picker span { color: #475569; transition: transform 0.2s, color 0.2s; }
+        .star-picker span.active { color: var(--amber-warm); transform: scale(1.15); }
 
-        .star-picker span {
-            color: #475569;
-            transition: transform 0.2s, color 0.2s;
-        }
-
-        .star-picker span.active {
-            color: var(--amber-warm);
-            transform: scale(1.15);
-        }
-
-        .form-status-msg {
-            margin-top: 14px;
-            font-weight: 700;
-            font-size: 0.92rem;
-            color: var(--blue-cyan);
-            display: none;
-        }
+        .form-status-msg { margin-top: 14px; font-weight: 700; font-size: 0.92rem; color: var(--blue-cyan); display: none; }
 
         /* Lightbox */
-        .lightbox {
-            position: fixed;
-            inset: 0;
-            background: rgba(5, 11, 26, 0.92);
-            backdrop-filter: blur(12px);
-            z-index: 10000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
+        .lightbox { position: fixed; inset: 0; background: rgba(5, 11, 26, 0.92); backdrop-filter: blur(12px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px; }
         .lightbox.open { display: flex; }
         .lightbox img { max-width: 94%; max-height: 85vh; border-radius: 18px; border: 2px solid var(--blue-cyan); }
 
-        /* Upgraded Cinematic Panic Overlay */
+        /* Panic Overlay */
         .panic-overlay {
             position: fixed;
             inset: 0;
@@ -1398,7 +987,6 @@
             pointer-events: none;
             transition: opacity 0.5s ease;
         }
-
         .panic-overlay.visible { opacity: 1; pointer-events: all; }
 
         .panic-modal {
@@ -1413,7 +1001,6 @@
             transform: scale(0.75) translateY(30px);
             transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-
         .panic-overlay.visible .panic-modal { transform: scale(1) translateY(0); }
 
         .timeline-badge {
@@ -1430,27 +1017,10 @@
             margin-bottom: 12px;
             letter-spacing: 1px;
         }
+        .rec-dot { width: 8px; height: 8px; background: var(--red-panic); border-radius: 50%; animation: blinkRec 0.8s infinite; }
+        @keyframes blinkRec { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
 
-        .rec-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--red-panic);
-            border-radius: 50%;
-            animation: blinkRec 0.8s infinite;
-        }
-
-        @keyframes blinkRec {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.2; }
-        }
-
-        .panic-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-top: 22px;
-            align-items: center;
-        }
+        .panic-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; align-items: center; }
 
         .rewind-btn {
             background: linear-gradient(135deg, var(--blue-electric), var(--blue-cyan));
@@ -1468,18 +1038,9 @@
             box-shadow: 0 10px 28px rgba(34, 211, 238, 0.35);
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-
         .rewind-btn:hover { transform: scale(1.05); }
 
-        .panic-wa-link {
-            color: var(--amber-warm);
-            font-size: 0.88rem;
-            font-weight: 700;
-            text-decoration: none;
-            margin-top: 4px;
-            transition: 0.2s;
-        }
-
+        .panic-wa-link { color: var(--amber-warm); font-size: 0.88rem; font-weight: 700; text-decoration: none; margin-top: 4px; transition: 0.2s; }
         .panic-wa-link:hover { color: #FCD34D; text-decoration: underline; }
 
         footer { text-align: center; padding: 20px 16px 32px; color: var(--text-muted); font-size: 0.84rem; }
@@ -1489,112 +1050,51 @@
            ========================================================= */
         @media (max-width: 900px) {
             .nav-wrapper { top: 10px; padding: 0 10px; }
-
-            .floating-nav {
-                border-radius: 24px;
-                padding: 10px 14px;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 8px;
-            }
-
-            .nav-top-row {
-                width: 100%;
-                justify-content: space-between;
-            }
-
+            .floating-nav { border-radius: 24px; padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 8px; }
+            .nav-top-row { width: 100%; justify-content: space-between; }
             .brand-pill { font-size: 1.18rem; }
-
-            .nav-utility-mobile {
-                display: flex;
-                align-items: center;
-                gap: 6px;
-            }
-
+            .nav-utility-mobile { display: flex; align-items: center; gap: 6px; }
             .nav-utility-desktop { display: none; }
-
-            .nav-actions {
-                width: 100%;
-                overflow-x: auto;
-                justify-content: flex-start;
-                flex-wrap: nowrap;
-                padding-bottom: 2px;
-                scrollbar-width: none;
-                -ms-overflow-style: none;
-            }
-
+            .nav-actions { width: 100%; overflow-x: auto; justify-content: flex-start; flex-wrap: nowrap; padding-bottom: 2px; scrollbar-width: none; -ms-overflow-style: none; }
             .nav-actions::-webkit-scrollbar { display: none; }
+            .nav-quiz-pill, .nav-video-pill, .nav-link-pill { padding: 6px 12px; font-size: 0.75rem; flex-shrink: 0; }
+            .panic-pill, .lang-pill { padding: 5px 11px; font-size: 0.74rem; }
 
-            .nav-quiz-pill, .nav-video-pill, .nav-link-pill {
-                padding: 6px 12px;
-                font-size: 0.75rem;
-                flex-shrink: 0;
-            }
-
-            .panic-pill, .lang-pill {
-                padding: 5px 11px;
-                font-size: 0.74rem;
-            }
-
-            /* Hero Mobile */
             .hero { padding: 28px 0 22px; }
             .hook-capsule { padding: 6px 12px; gap: 8px; margin-bottom: 18px; }
             .switch-text { font-size: 0.75rem; }
             .fluid-toggle { width: 42px; height: 22px; }
             .fluid-knob { width: 16px; height: 16px; }
             .fluid-toggle.active .fluid-knob { right: 23px; }
-
-            .hero-card {
-                border-radius: 26px;
-                padding: 32px 16px 30px;
-            }
-
-            .social-notif-badge {
-                font-size: 0.7rem;
-                padding: 5px 11px;
-            }
+            .hero-card { border-radius: 26px; padding: 32px 16px 30px; }
+            .social-notif-badge { font-size: 0.7rem; padding: 5px 11px; }
             .notif-top-right { right: 12px; top: -13px; }
             .notif-bottom-left { left: 12px; bottom: -13px; }
-
             .platform-chip { font-size: 0.72rem; padding: 4px 10px; }
+            .hero-buttons { flex-direction: column; width: 100%; gap: 10px; }
+            .hero-buttons a { width: 100%; padding: 13px 20px; font-size: 0.92rem; }
 
-            .hero-buttons {
-                flex-direction: column;
-                width: 100%;
-                gap: 10px;
-            }
-
-            .hero-buttons a {
-                width: 100%;
-                padding: 13px 20px;
-                font-size: 0.92rem;
-            }
-
-            /* Bento & Cards Mobile */
             .card-story, .card-photo, .card-stat { grid-column: span 12; }
             .glass-card { padding: 20px 18px; border-radius: 24px; }
             .portrait-wrapper { width: 155px; height: 155px; }
 
-            /* Clients & Agencies Grid Mobile */
             .clients-grid { grid-template-columns: 1fr; gap: 14px; }
             .agency-card { padding: 20px 16px; border-radius: 24px; }
             .agency-logo-box { width: 52px; height: 52px; }
             .brand-logo-tile { height: 68px; }
 
-            /* Hook Generator Mobile */
             .generator-card { padding: 28px 16px; border-radius: 26px; }
             .generator-controls { flex-direction: column; gap: 10px; }
             .niche-select, .generate-btn { width: 100%; min-width: unset; }
             .hook-output-box { padding: 18px 14px; }
             .hook-output-box .btn-smooth-primary { width: 100%; font-size: 0.88rem; padding: 12px 16px; }
 
-            /* Portfolio & Reviews Mobile */
             .smooth-clip { width: 275px; padding: 15px; border-radius: 22px; }
             .clip-visual { height: 185px; }
-            .review-card { width: 265px; padding: 14px; border-radius: 22px; }
-            .screenshot-frame, .text-review-box { height: 195px; }
 
-            /* Forms Mobile */
+            .reviews-split { grid-template-columns: 1fr; padding: 0 14px; }
+            .chat-window { height: 420px; }
+            .chat-bubble { max-width: 94%; }
             .form-grid { grid-template-columns: 1fr; gap: 10px; }
             .form-full { grid-column: span 1; }
             .review-form-card { padding: 24px 16px; border-radius: 24px; }
@@ -1623,7 +1123,6 @@
                     <span data-ar="عبدالرحمن خالد" data-en="Abdelrahman Khaled">عبدالرحمن خالد</span>
                 </a>
 
-                <!-- Mobile Top Utility Buttons -->
                 <div class="nav-utility-mobile">
                     <button class="panic-pill" onclick="triggerPanic()">
                         ⚠️ <span data-ar="إياك تدوس" data-en="Don't Click">إياك تدوس</span>
@@ -1648,7 +1147,6 @@
                     <span data-ar="كلام العملاء" data-en="Reviews">كلام العملاء</span>
                 </a>
 
-                <!-- Desktop Utility Buttons -->
                 <button class="panic-pill nav-utility-desktop" onclick="triggerPanic()">
                     ⚠️ <span data-ar="إياك تدوس هنا" data-en="Don't Click">إياك تدوس هنا</span>
                 </button>
@@ -1669,7 +1167,6 @@
         </div>
 
         <div class="hero-card tilt-card destructible">
-            <!-- Floating Live Social Media Notification Bubbles -->
             <div class="social-notif-badge notif-top-right">
                 <span style="color: #F43F5E;">❤️</span>
                 <span id="liveNotif1">+48.5K Views • 3s Hook</span>
@@ -1679,7 +1176,6 @@
                 <span id="liveNotif2">Retention 78%</span>
             </div>
 
-            <!-- Social Media Platforms Strip -->
             <div class="social-platforms-strip">
                 <span class="platform-chip"><i class="fa-brands fa-tiktok"></i> TikTok</span>
                 <span class="platform-chip"><i class="fa-brands fa-instagram"></i> Instagram Reels</span>
@@ -1729,8 +1225,6 @@
     <!-- Bento Grid -->
     <section class="container bento-section">
         <div class="bento-grid">
-            
-            <!-- Story Player -->
             <div class="glass-card card-story tilt-card reveal-item destructible">
                 <div>
                     <span class="soft-pill-tag" data-ar="في 15 ثانية" data-en="In 15 Seconds">في 15 ثانية</span>
@@ -1755,7 +1249,6 @@
                 </div>
             </div>
 
-            <!-- Reels Camera Viewfinder Portrait Card -->
             <div class="glass-card card-photo tilt-card reveal-item destructible">
                 <div class="viewfinder-hud">
                     <span class="rec-indicator"><span class="dot"></span> REC • 9:16</span>
@@ -1768,7 +1261,6 @@
                 <p style="color: var(--text-muted); font-size: 0.86rem; margin-top: 2px;" data-ar="كتابة محتوى • مونتاج ريلز • تدريب" data-en="Copywriting • Reels Editing • Training">كتابة محتوى • مونتاج ريلز • تدريب</p>
             </div>
 
-            <!-- Stats with Metallic Glass Typography & Odometer Counters -->
             <div class="glass-card card-stat tilt-card reveal-item destructible">
                 <span class="soft-pill-tag" data-ar="التسويق والمحتوى" data-en="Content & Copy">التسويق والمحتوى</span>
                 <div class="stat-value metallic-cyan stat-counter" data-type="year" data-target="2023" data-ar="من نوفمبر 2023" data-en="Since Nov 2023">من نوفمبر 2023</div>
@@ -1786,7 +1278,6 @@
                 <div class="stat-value metallic-purple stat-counter" data-type="number" data-target="30" data-ar="+30 ساعة تدريبية" data-en="30+ Hours">+30 ساعة تدريبية</div>
                 <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="أكتر من 30 ساعة تدريب عملي على الماركتينج والمهارات الحياتية." data-en="Over 30 hours leading practical marketing and soft-skills workshops.">أكتر من 30 ساعة تدريب عملي على الماركتينج والمهارات الحياتية.</p>
             </div>
-
         </div>
     </section>
 
@@ -1812,18 +1303,10 @@
                 </div>
 
                 <div class="logos-wall">
-                    <div class="brand-logo-tile">
-                        <img src="shater-brand1.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
-                    </div>
-                    <div class="brand-logo-tile">
-                        <img src="shater-brand2.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
-                    </div>
-                    <div class="brand-logo-tile">
-                        <img src="shater-brand3.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
-                    </div>
-                    <div class="brand-logo-tile">
-                        <img src="shater-brand4.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
-                    </div>
+                    <div class="brand-logo-tile"><img src="shater-brand1.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
+                    <div class="brand-logo-tile"><img src="shater-brand2.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
+                    <div class="brand-logo-tile"><img src="shater-brand3.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
+                    <div class="brand-logo-tile"><img src="shater-brand4.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
                 </div>
             </div>
 
@@ -1841,18 +1324,10 @@
                 </div>
 
                 <div class="logos-wall">
-                    <div class="brand-logo-tile">
-                        <img src="helm-brand1.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
-                    </div>
-                    <div class="brand-logo-tile">
-                        <img src="helm-brand2.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
-                    </div>
-                    <div class="brand-logo-tile">
-                        <img src="helm-brand3.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
-                    </div>
-                    <div class="brand-logo-tile">
-                        <img src="helm-brand4.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
-                    </div>
+                    <div class="brand-logo-tile"><img src="helm-brand1.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
+                    <div class="brand-logo-tile"><img src="helm-brand2.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
+                    <div class="brand-logo-tile"><img src="helm-brand3.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
+                    <div class="brand-logo-tile"><img src="helm-brand4.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
                 </div>
             </div>
 
@@ -1869,18 +1344,10 @@
                 </div>
 
                 <div class="logos-wall">
-                    <div class="brand-logo-tile">
-                        <img src="free-brand1.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
-                    </div>
-                    <div class="brand-logo-tile">
-                        <img src="free-brand2.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
-                    </div>
-                    <div class="brand-logo-tile">
-                        <img src="free-brand3.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
-                    </div>
-                    <div class="brand-logo-tile">
-                        <img src="free-brand4.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';">
-                    </div>
+                    <div class="brand-logo-tile"><img src="free-brand1.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
+                    <div class="brand-logo-tile"><img src="free-brand2.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
+                    <div class="brand-logo-tile"><img src="free-brand3.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
+                    <div class="brand-logo-tile"><img src="free-brand4.png" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
                 </div>
             </div>
         </div>
@@ -1934,9 +1401,7 @@
             <div class="portfolio-track" id="portfolioTrack">
                 <!-- Work #1: Gezor Mona Lisa -->
                 <div class="smooth-clip cursor-zoom" onclick="openLightbox('work1.jpg')">
-                    <div class="clip-visual" style="border: none;">
-                        <img src="work1.jpg" alt="حملة براند جذور - Gezor">
-                    </div>
+                    <div class="clip-visual" style="border: none;"><img src="work1.jpg" alt="حملة براند جذور - Gezor"></div>
                     <div>
                         <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem;" data-ar="براند جذور • Gezor" data-en="Gezor Cosmetics">براند جذور • Gezor</span>
                         <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="بشرة أصفى من الموناليزا 🎨" data-en="Clearer Skin Than Mona Lisa 🎨">بشرة أصفى من الموناليزا 🎨</h3>
@@ -1946,9 +1411,7 @@
 
                 <!-- Work #2: Bent El Balad -->
                 <div class="smooth-clip cursor-zoom" onclick="openLightbox('work2.jpg')">
-                    <div class="clip-visual" style="border: none;">
-                        <img src="work2.jpg" alt="حملة مطعم بنت البلد">
-                    </div>
+                    <div class="clip-visual" style="border: none;"><img src="work2.jpg" alt="حملة مطعم بنت البلد"></div>
                     <div>
                         <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: var(--amber-warm); background: rgba(245,158,11,0.15);" data-ar="مطعم بنت البلد • Bent El Balad" data-en="Bent El Balad Restaurant">مطعم بنت البلد • Bent El Balad</span>
                         <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="خطوط بنت البلد للطيران ✈️" data-en="Bent El Balad Airlines ✈️">خطوط بنت البلد للطيران ✈️</h3>
@@ -1958,9 +1421,7 @@
 
                 <!-- Work #3: Rawnaq Alnanaa Cafe -->
                 <div class="smooth-clip cursor-zoom" onclick="openLightbox('work3.jpg')">
-                    <div class="clip-visual" style="border: none;">
-                        <img src="work3.jpg" alt="حملة كافيه رونق النعناع - Oreo Milkshake">
-                    </div>
+                    <div class="clip-visual" style="border: none;"><img src="work3.jpg" alt="حملة كافيه رونق النعناع - Oreo Milkshake"></div>
                     <div>
                         <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: #34D399; background: rgba(52, 211, 153, 0.15);" data-ar="كافيه رونق النعناع • Rawnaq Alnanaa" data-en="Rawnaq Alnanaa Cafe">كافيه رونق النعناع • Rawnaq Alnanaa</span>
                         <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="مو مجرد ميلك شيك.. رحلة أوريو 🥤" data-en="Not Just a Milkshake.. An Oreo Journey 🥤">مو مجرد ميلك شيك.. رحلة أوريو 🥤</h3>
@@ -1970,9 +1431,7 @@
 
                 <!-- Work #4: RAAQ Perfume -->
                 <div class="smooth-clip cursor-zoom" onclick="openLightbox('work4.jpg')">
-                    <div class="clip-visual" style="border: none;">
-                        <img src="work4.jpg" alt="حملة عطر راق - RAAQ Hero">
-                    </div>
+                    <div class="clip-visual" style="border: none;"><img src="work4.jpg" alt="حملة عطر راق - RAAQ Hero"></div>
                     <div>
                         <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: var(--amber-warm); background: rgba(245,158,11,0.15);" data-ar="راق للعطور • RAAQ" data-en="RAAQ Perfumes">راق للعطور • RAAQ</span>
                         <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="عطر Hero.. الثقة ما تحتاج تبرير ✨" data-en="Hero Perfume.. Confidence Needs No Explaining ✨">عطر Hero.. الثقة ما تحتاج تبرير ✨</h3>
@@ -1982,9 +1441,7 @@
 
                 <!-- Work #5: Gezor Rapunzel Hair Care -->
                 <div class="smooth-clip cursor-zoom" onclick="openLightbox('work5.jpg')">
-                    <div class="clip-visual" style="border: none;">
-                        <img src="work5.jpg" alt="حملة براند جذور - سر شعر روبانزل">
-                    </div>
+                    <div class="clip-visual" style="border: none;"><img src="work5.jpg" alt="حملة براند جذور - سر شعر روبانزل"></div>
                     <div>
                         <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: #C084FC; background: rgba(192, 132, 252, 0.15);" data-ar="براند جذور • Gezor" data-en="Gezor Cosmetics">براند جذور • Gezor</span>
                         <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="سر شعر روبانزل مش الوردة السحرية ✨" data-en="Rapunzel’s Hair Secret Isn't the Magic Flower ✨">سر شعر روبانزل مش الوردة السحرية ✨</h3>
@@ -1994,9 +1451,7 @@
 
                 <!-- Work #6: Social Media Insights -->
                 <div class="smooth-clip cursor-zoom" onclick="openLightbox('work6.jpg')">
-                    <div class="clip-visual" style="border: none;">
-                        <img src="work6.jpg" alt="نتائج ومشاهدات سوشيال ميديا">
-                    </div>
+                    <div class="clip-visual" style="border: none;"><img src="work6.jpg" alt="نتائج ومشاهدات سوشيال ميديا"></div>
                     <div>
                         <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: #34D399; background: rgba(52,211,153,0.15);" data-ar="نتائج وأرقام • Insights" data-en="Results & Insights">نتائج وأرقام • Insights</span>
                         <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="أكتر من 239 ألف مشاهدة 📈" data-en="239K+ Views Delivered 📈">أكتر من 239 ألف مشاهدة 📈</h3>
@@ -2006,9 +1461,7 @@
 
                 <!-- Work #7: Avina Mille-Feuille -->
                 <div class="smooth-clip cursor-zoom" onclick="openLightbox('work7.jpg')">
-                    <div class="clip-visual" style="border: none;">
-                        <img src="work7.jpg" alt="حملة ميلفيه أفينا">
-                    </div>
+                    <div class="clip-visual" style="border: none;"><img src="work7.jpg" alt="حملة ميلفيه أفينا"></div>
                     <div>
                         <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: var(--amber-warm); background: rgba(245,158,11,0.15);" data-ar="حلويات أفينا • Avina" data-en="Avina Bakery">حلويات أفينا • Avina</span>
                         <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="ميلفيه بالحجم ده بـ 50 جنيه بس؟ 👀" data-en="Mille-Feuille This Big for 50 EGP? 👀">ميلفيه بالحجم ده بـ 50 جنيه بس؟ 👀</h3>
@@ -2016,12 +1469,9 @@
                     </div>
                 </div>
 
-
-                            <!-- Work #8: Uphero Armor Scrubs -->
+                <!-- Work #8: Uphero Armor Scrubs -->
                 <div class="smooth-clip cursor-zoom" onclick="openLightbox('work8.jpg')">
-                    <div class="clip-visual" style="border: none;">
-                        <img src="work8.jpg" alt="حملة براند Uphero - Armor Scrubs">
-                    </div>
+                    <div class="clip-visual" style="border: none;"><img src="work8.jpg" alt="حملة براند Uphero - Armor Scrubs"></div>
                     <div>
                         <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: #34D399; background: rgba(52,211,153,0.15);" data-ar="أب هيرو • Uphero" data-en="Uphero Medical Wear">أب هيرو • Uphero</span>
                         <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="مش مجرد قماش.. ده درع يحميك 🩺" data-en="It's Not Just Fabric, It's Armor 🩺">مش مجرد قماش.. ده درع يحميك 🩺</h3>
@@ -2031,16 +1481,13 @@
 
                 <!-- Work #9: Uphero Contemporary Style -->
                 <div class="smooth-clip cursor-zoom" onclick="openLightbox('work9.jpg')">
-                    <div class="clip-visual" style="border: none;">
-                        <img src="work9.jpg" alt="حملة براند Uphero - Contemporary Style">
-                    </div>
+                    <div class="clip-visual" style="border: none;"><img src="work9.jpg" alt="حملة براند Uphero - Contemporary Style"></div>
                     <div>
                         <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: #C084FC; background: rgba(192,132,252,0.15);" data-ar="أب هيرو • Uphero" data-en="Uphero Medical Wear">أب هيرو • Uphero</span>
                         <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="ستايل عصري وخامات راقية ✨" data-en="Contemporary Style & Premium Fit ✨">ستايل عصري وخامات راقية ✨</h3>
                         <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="بوست سوشيال ميديا بالإنجليزي بيركز على القَصّات الأنيقة والراحة لكل مقاس." data-en="English social copy focusing on tailored cuts, comfort, and modern medical elegance.">بوست سوشيال ميديا بالإنجليزي بيركز على القَصّات الأنيقة والراحة لكل مقاس.</p>
                     </div>
                 </div>
-
 
                 <!-- Work #10 -->
                 <div class="smooth-clip cursor-zoom" onclick="openLightbox('work10.jpg')">
@@ -2062,137 +1509,76 @@
         </div>
     </section>
 
-    <!-- Infinite Rotating Client Reviews Carousel & Form -->
+    <!-- Client Reviews as Live Chat + Form -->
     <section id="reviews-section" class="reviews-section destructible">
         <div class="section-title-area reveal-item">
             <span class="soft-pill-tag">💬 <span data-ar="آراء العملاء" data-en="Client Feedback">آراء العملاء</span></span>
             <h2 data-ar="الناس قالت إيه بعد الشغل؟" data-en="What Clients Said">الناس قالت إيه بعد الشغل؟</h2>
-            <p style="color: var(--text-muted); font-size: 0.92rem;" data-ar="اضغط على أي سكرين عشان يكبر معاك" data-en="Tap any screenshot to zoom in">اضغط على أي سكرين عشان يكبر معاك</p>
+            <p style="color: var(--text-muted); font-size: 0.92rem;" data-ar="رسايل حقيقية من عملاء اشتغلنا سوا" data-en="Real messages from people I worked with">رسايل حقيقية من عملاء اشتغلنا سوا</p>
         </div>
 
-        <div class="reviews-carousel-outer">
-            <div class="reviews-track" id="reviewsTrack">
-                <div class="review-card cursor-zoom" onclick="openLightbox('review1.jpg')">
-                    <div class="screenshot-frame">
-                        <img src="review1.jpg" alt="تقييم عميل 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="placeholder-overlay" style="display: none;">
-                            <i class="fa-solid fa-image fa-2x" style="color: var(--blue-electric); margin-bottom: 10px;"></i>
-                            <strong style="color: var(--text-main);">سكرين شوت #01</strong>
-                            <span style="font-size: 0.78rem; margin-top: 4px;">ارفعها باسم review1.jpg</span>
+        <div class="reviews-split">
+            <!-- Live Chat Window -->
+            <div class="chat-window reveal-item">
+                <div class="chat-header">
+                    <div class="chat-header-info">
+                        <div class="chat-avatar-badge">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <div>
+                            <strong style="display: block; font-size: 0.95rem; line-height: 1.2;" data-ar="رسايل العملاء" data-en="Client Messages">رسايل العملاء</strong>
+                            <span style="font-size: 0.74rem; color: #34D399;">
+                                <span class="chat-online-dot"></span>
+                                <span data-ar="تقييمات حقيقية موثّقة" data-en="Verified feedback">تقييمات حقيقية موثّقة</span>
+                            </span>
                         </div>
                     </div>
-                    <div class="review-meta">
-                        <span style="font-weight: 700; font-size: 0.85rem;" data-ar="رأي في السكريبتات" data-en="Copywriting Feedback">رأي في السكريبتات</span>
-                        <div class="stars">★★★★★</div>
-                    </div>
+                    <span class="soft-pill-tag" style="margin: 0; font-size: 0.72rem;" id="reviewsCountBadge">Live Chat</span>
                 </div>
 
-                <div class="review-card cursor-zoom" onclick="openLightbox('review2.jpg')">
-                    <div class="screenshot-frame">
-                        <img src="review2.jpg" alt="تقييم عميل 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="placeholder-overlay" style="display: none;">
-                            <i class="fa-solid fa-image fa-2x" style="color: var(--amber-warm); margin-bottom: 10px;"></i>
-                            <strong style="color: var(--text-main);">سكرين شوت #02</strong>
-                            <span style="font-size: 0.78rem; margin-top: 4px;">ارفعها باسم review2.jpg</span>
+                <div class="chat-messages-area" id="chatMessagesArea">
+                    <div class="chat-bubble reply-me">
+                        <div class="chat-msg-text" data-ar="دي شوية من الرسايل اللي وصلتني بعد الشغل.. ولو اشتغلنا سوا سيبلي رأيك في المربع اللي جنبي 👇" data-en="Here are some messages from clients after we worked together. Drop yours in the box next to me 👇">
+                            دي شوية من الرسايل اللي وصلتني بعد الشغل.. ولو اشتغلنا سوا سيبلي رأيك في المربع اللي جنبي 👇
                         </div>
-                    </div>
-                    <div class="review-meta">
-                        <span style="font-weight: 700; font-size: 0.85rem;" data-ar="رأي في المونتاج" data-en="Video Editing Review">رأي في المونتاج</span>
-                        <div class="stars">★★★★★</div>
-                    </div>
-                </div>
-
-                <div class="review-card cursor-zoom" onclick="openLightbox('review3.jpg')">
-                    <div class="screenshot-frame">
-                        <img src="review3.jpg" alt="تقييم عميل 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="placeholder-overlay" style="display: none;">
-                            <i class="fa-solid fa-image fa-2x" style="color: #C084FC; margin-bottom: 10px;"></i>
-                            <strong style="color: var(--text-main);">سكرين شوت #03</strong>
-                            <span style="font-size: 0.78rem; margin-top: 4px;">ارفعها باسم review3.jpg</span>
+                        <div class="chat-msg-footer">
+                            <span style="color: var(--text-muted);" data-ar="عبدالرحمن خالد" data-en="Abdelrahman">عبدالرحمن خالد</span>
+                            <span class="chat-ticks"><i class="fa-solid fa-check-double"></i></span>
                         </div>
-                    </div>
-                    <div class="review-meta">
-                        <span style="font-weight: 700; font-size: 0.85rem;" data-ar="نتائج الحملات" data-en="Campaign Results">نتائج الحملات</span>
-                        <div class="stars">★★★★★</div>
-                    </div>
-                </div>
-
-                <div class="review-card cursor-zoom" onclick="openLightbox('review4.jpg')">
-                    <div class="screenshot-frame">
-                        <img src="review4.jpg" alt="تقييم عميل 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="placeholder-overlay" style="display: none;">
-                            <i class="fa-solid fa-image fa-2x" style="color: var(--blue-cyan); margin-bottom: 10px;"></i>
-                            <strong style="color: var(--text-main);">سكرين شوت #04</strong>
-                            <span style="font-size: 0.78rem; margin-top: 4px;">ارفعها باسم review4.jpg</span>
-                        </div>
-                    </div>
-                    <div class="review-meta">
-                        <span style="font-weight: 700; font-size: 0.85rem;" data-ar="تفاعل الجمهور" data-en="Audience Engagement">تفاعل الجمهور</span>
-                        <div class="stars">★★★★★</div>
-                    </div>
-                </div>
-
-                <div class="review-card cursor-zoom" onclick="openLightbox('review5.jpg')">
-                    <div class="screenshot-frame">
-                        <img src="review5.jpg" alt="تقييم عميل 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="placeholder-overlay" style="display: none;">
-                            <i class="fa-solid fa-image fa-2x" style="color: var(--amber-warm); margin-bottom: 10px;"></i>
-                            <strong style="color: var(--text-main);">سكرين شوت #05</strong>
-                            <span style="font-size: 0.78rem; margin-top: 4px;">ارفعها باسم review5.jpg</span>
-                        </div>
-                    </div>
-                    <div class="review-meta">
-                        <span style="font-weight: 700; font-size: 0.85rem;" data-ar="التزام وجودة" data-en="Quality & Delivery">التزام وجودة</span>
-                        <div class="stars">★★★★★</div>
-                    </div>
-                </div>
-
-                <div class="review-card cursor-zoom" onclick="openLightbox('review6.jpg')">
-                    <div class="screenshot-frame">
-                        <img src="review6.jpg" alt="تقييم عميل 6" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="placeholder-overlay" style="display: none;">
-                            <i class="fa-solid fa-image fa-2x" style="color: #C084FC; margin-bottom: 10px;"></i>
-                            <strong style="color: var(--text-main);">سكرين شوت #06</strong>
-                            <span style="font-size: 0.78rem; margin-top: 4px;">ارفعها باسم review6.jpg</span>
-                        </div>
-                    </div>
-                    <div class="review-meta">
-                        <span style="font-weight: 700; font-size: 0.85rem;" data-ar="رأي المتدربين" data-en="Training Feedback">رأي المتدربين</span>
-                        <div class="stars">★★★★★</div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Client Review Submission Form -->
-        <div class="submit-review-wrap reveal-item">
-            <div class="review-form-card">
-                <span class="soft-pill-tag">✍️ <span data-ar="اشتغلنا سوا؟" data-en="Worked Together?">اشتغلنا سوا؟</span></span>
-                <h2 style="font-size: 1.85rem;" data-ar="قول رأيك بصراحة" data-en="Drop Your Honest Review">قول رأيك بصراحة</h2>
-                <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="تقييمك بيوصلني وهينزل على الموقع بعد المراجعة" data-en="Your note comes straight to me and goes live once reviewed">تقييمك بيوصلني وهينزل على الموقع بعد المراجعة</p>
+            <!-- Form Card -->
+            <div class="submit-review-wrap reveal-item">
+                <div class="review-form-card">
+                    <span class="soft-pill-tag">✍️ <span data-ar="اشتغلنا سوا؟" data-en="Worked Together?">اشتغلنا سوا؟</span></span>
+                    <h2 style="font-size: 1.75rem;" data-ar="قول رأيك بصراحة" data-en="Drop Your Honest Review">قول رأيك بصراحة</h2>
+                    <p style="color: var(--text-muted); font-size: 0.88rem;" data-ar="رسالتك بتوصلني وتظهر في الشات بعد المراجعة" data-en="Your message comes straight to me and shows up in the chat once approved">رسالتك بتوصلني وتظهر في الشات بعد المراجعة</p>
 
-                <form id="clientReviewForm" onsubmit="submitClientReview(event)">
-                    <div class="star-picker" id="starPicker">
-                        <span class="active" data-val="1">★</span>
-                        <span class="active" data-val="2">★</span>
-                        <span class="active" data-val="3">★</span>
-                        <span class="active" data-val="4">★</span>
-                        <span class="active" data-val="5">★</span>
-                    </div>
+                    <form id="clientReviewForm" onsubmit="submitClientReview(event)">
+                        <div class="star-picker" id="starPicker">
+                            <span class="active" data-val="1">★</span>
+                            <span class="active" data-val="2">★</span>
+                            <span class="active" data-val="3">★</span>
+                            <span class="active" data-val="4">★</span>
+                            <span class="active" data-val="5">★</span>
+                        </div>
 
-                    <div class="form-grid">
-                        <input type="text" id="revName" class="form-input" required placeholder="اسمك / Your Name">
-                        <input type="text" id="revBrand" class="form-input" required placeholder="اسم البراند أو المجال / Brand">
-                        <textarea id="revText" class="form-textarea form-full" rows="3" required placeholder="احكيلي تجربتك في الشغل معايا كانت عاملة إزاي..."></textarea>
-                    </div>
+                        <div class="form-grid">
+                            <input type="text" id="revName" class="form-input form-full" required placeholder="اسمك / Your Name">
+                            <input type="text" id="revBrand" class="form-input form-full" required placeholder="اسم البراند أو المجال / Brand">
+                            <textarea id="revText" class="form-textarea form-full" rows="4" required placeholder="احكيلي تجربتك في الشغل معايا كانت عاملة إزاي..."></textarea>
+                        </div>
 
-                    <button type="submit" id="revSubmitBtn" class="btn-smooth-primary magnetic-btn" style="margin-top: 16px;">
-                        <span>⭐</span>
-                        <span data-ar="ابعت تقييمك" data-en="Send Review">ابعت تقييمك</span>
-                    </button>
+                        <button type="submit" id="revSubmitBtn" class="btn-smooth-primary magnetic-btn" style="margin-top: 16px; width: 100%;">
+                            <span>📨</span>
+                            <span data-ar="ابعت رسالتك في الشات" data-en="Send to Chat">ابعت رسالتك في الشات</span>
+                        </button>
 
-                    <div class="form-status-msg" id="formStatusMsg"></div>
-                </form>
+                        <div class="form-status-msg" id="formStatusMsg"></div>
+                    </form>
+                </div>
             </div>
         </div>
     </section>
@@ -2230,9 +1616,7 @@
     </div>
 
     <script>
-        /* =========================================================
-           0. 3D NEON PARTICLE PLAY INTRO (ASSEMBLE -> PULSE -> EXPLODE)
-           ========================================================= */
+        /* 0. 3D NEON PARTICLE PLAY INTRO */
         const introOverlay = document.getElementById('particleIntroOverlay');
         const introCanvas = document.getElementById('introParticleCanvas');
         let introExploded = false;
@@ -2242,9 +1626,7 @@
             introExploded = true;
             introOverlay.classList.add('intro-done');
             setTimeout(() => {
-                if (introOverlay && introOverlay.parentNode) {
-                    introOverlay.parentNode.removeChild(introOverlay);
-                }
+                if (introOverlay && introOverlay.parentNode) introOverlay.parentNode.removeChild(introOverlay);
             }, 800);
         }
 
@@ -2252,52 +1634,30 @@
             const ictx = introCanvas.getContext('2d');
             introCanvas.width = window.innerWidth;
             introCanvas.height = window.innerHeight;
-
             const cx = introCanvas.width / 2;
             const cy = introCanvas.height / 2;
             const iconRadius = Math.min(introCanvas.width, introCanvas.height) * 0.16;
 
             const targets = [];
-            const ringCount = 95;
-            for (let i = 0; i < ringCount; i++) {
-                const angle = (i / ringCount) * Math.PI * 2;
-                targets.push({
-                    x: cx + Math.cos(angle) * iconRadius,
-                    y: cy + Math.sin(angle) * iconRadius,
-                    color: i % 2 === 0 ? '#38BDF8' : '#22D3EE'
-                });
+            for (let i = 0; i < 95; i++) {
+                const angle = (i / 95) * Math.PI * 2;
+                targets.push({ x: cx + Math.cos(angle) * iconRadius, y: cy + Math.sin(angle) * iconRadius, color: i % 2 === 0 ? '#38BDF8' : '#22D3EE' });
             }
-
             const triR = iconRadius * 0.48;
             const v1 = { x: cx - triR * 0.55, y: cy - triR * 0.85 };
             const v2 = { x: cx - triR * 0.55, y: cy + triR * 0.85 };
             const v3 = { x: cx + triR * 0.95, y: cy };
-            const edges = [[v1, v2], [v2, v3], [v3, v1]];
-
-            edges.forEach(([a, b]) => {
+            [[v1, v2], [v2, v3], [v3, v1]].forEach(([a, b]) => {
                 for (let s = 0; s <= 24; s++) {
                     const t = s / 24;
-                    targets.push({
-                        x: a.x + (b.x - a.x) * t,
-                        y: a.y + (b.y - a.y) * t,
-                        color: s % 3 === 0 ? '#F59E0B' : '#F8FAFC'
-                    });
+                    targets.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, color: s % 3 === 0 ? '#F59E0B' : '#F8FAFC' });
                 }
             });
 
             const introParticles = targets.map(t => {
                 const randAngle = Math.random() * Math.PI * 2;
                 const randDist = Math.max(introCanvas.width, introCanvas.height) * (0.45 + Math.random() * 0.4);
-                return {
-                    x: cx + Math.cos(randAngle) * randDist,
-                    y: cy + Math.sin(randAngle) * randDist,
-                    tx: t.x,
-                    ty: t.y,
-                    vx: 0,
-                    vy: 0,
-                    color: t.color,
-                    size: Math.random() * 2.2 + 1.6
-                };
+                return { x: cx + Math.cos(randAngle) * randDist, y: cy + Math.sin(randAngle) * randDist, tx: t.x, ty: t.y, vx: 0, vy: 0, color: t.color, size: Math.random() * 2.2 + 1.6 };
             });
 
             const startIntroTime = performance.now();
@@ -2310,12 +1670,9 @@
                 ictx.fillRect(0, 0, introCanvas.width, introCanvas.height);
 
                 const isBursting = elapsed > 1450 || introExploded;
-
                 if (isBursting && !introExploded) {
                     introParticles.forEach(p => {
-                        const dx = p.x - cx;
-                        const dy = p.y - cy;
-                        const dist = Math.hypot(dx, dy) || 1;
+                        const dx = p.x - cx, dy = p.y - cy, dist = Math.hypot(dx, dy) || 1;
                         const blastSpeed = 14 + Math.random() * 18;
                         p.vx = (dx / dist) * blastSpeed;
                         p.vy = (dy / dist) * blastSpeed;
@@ -2324,14 +1681,8 @@
                 }
 
                 introParticles.forEach(p => {
-                    if (!isBursting) {
-                        p.x += (p.tx - p.x) * 0.11;
-                        p.y += (p.ty - p.y) * 0.11;
-                    } else {
-                        p.x += p.vx;
-                        p.y += p.vy;
-                    }
-
+                    if (!isBursting) { p.x += (p.tx - p.x) * 0.11; p.y += (p.ty - p.y) * 0.11; }
+                    else { p.x += p.vx; p.y += p.vy; }
                     ictx.beginPath();
                     ictx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
                     ictx.fillStyle = p.color;
@@ -2349,318 +1700,156 @@
                     ictx.lineWidth = 3;
                     ictx.stroke();
                 }
-
                 requestAnimationFrame(renderIntro);
             }
-
             requestAnimationFrame(renderIntro);
         }
 
-        /* =========================================================
-           1. ODOMETER COUNTER ANIMATION FOR EXPERIENCE STATS
-           ========================================================= */
+        /* 1. ODOMETER COUNTERS */
         let currentLang = 'ar';
-
         function formatStatText(el, val) {
-            const type = el.getAttribute('data-type');
-            const target = parseInt(el.getAttribute('data-target'));
-            if (type === 'year') {
-                return currentLang === 'ar' ? `من نوفمبر ${val}` : `Since Nov ${val}`;
-            }
-            if (target === 8) {
-                return currentLang === 'ar' ? `+${val} شهور خبرة` : `${val}+ Months`;
-            }
-            if (target === 30) {
-                return currentLang === 'ar' ? `+${val} ساعة تدريبية` : `${val}+ Hours`;
-            }
+            const type = el.getAttribute('data-type'), target = parseInt(el.getAttribute('data-target'));
+            if (type === 'year') return currentLang === 'ar' ? `من نوفمبر ${val}` : `Since Nov ${val}`;
+            if (target === 8) return currentLang === 'ar' ? `+${val} شهور خبرة` : `${val}+ Months`;
+            if (target === 30) return currentLang === 'ar' ? `+${val} ساعة تدريبية` : `${val}+ Hours`;
             return el.getAttribute('data-' + currentLang);
         }
-
         function animateStatCounter(el) {
-            const type = el.getAttribute('data-type');
-            const target = parseInt(el.getAttribute('data-target'));
-            const start = type === 'year' ? 2015 : 0;
-            const duration = 1350;
-            const startTime = performance.now();
-
+            const type = el.getAttribute('data-type'), target = parseInt(el.getAttribute('data-target'));
+            const start = type === 'year' ? 2015 : 0, duration = 1350, startTime = performance.now();
             function step(now) {
-                const progress = Math.min((now - startTime) / duration, 1);
-                const eased = 1 - Math.pow(1 - progress, 3);
-                const currentVal = Math.floor(start + (target - start) * eased);
-                el.textContent = formatStatText(el, currentVal);
-
-                if (progress < 1) {
-                    requestAnimationFrame(step);
-                } else {
-                    el.textContent = el.getAttribute('data-' + currentLang);
-                }
+                const progress = Math.min((now - startTime) / duration, 1), eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = formatStatText(el, Math.floor(start + (target - start) * eased));
+                if (progress < 1) requestAnimationFrame(step);
+                else el.textContent = el.getAttribute('data-' + currentLang);
             }
             requestAnimationFrame(step);
         }
-
         const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    animateStatCounter(entry.target);
-                    counterObserver.unobserve(entry.target);
-                }
-            });
+            entries.forEach(entry => { if (entry.isIntersecting) { animateStatCounter(entry.target); counterObserver.unobserve(entry.target); } });
         }, { threshold: 0.35 });
-
         document.querySelectorAll('.stat-counter').forEach(el => counterObserver.observe(el));
 
-        /* =========================================================
-           2. LIVE REELS TAP FLOATING REACTIONS
-           ========================================================= */
+        /* 2. FLOATING REACTIONS */
         const reactionEmojis = ['❤️', '🔥', '🚀', '⚡', '🎬', '💬'];
         let lastReactionTime = 0;
-
-        function spawnSocialReactions(x, y) {
+        window.addEventListener('click', (e) => {
+            if (e.target.closest('input, textarea, select, button, a, #particleIntroOverlay')) return;
             const now = Date.now();
             if (now - lastReactionTime < 140) return;
             lastReactionTime = now;
-
-            const burstCount = 2;
-            for (let i = 0; i < burstCount; i++) {
+            for (let i = 0; i < 2; i++) {
                 const el = document.createElement('span');
                 el.className = 'floating-reaction';
                 el.textContent = reactionEmojis[Math.floor(Math.random() * reactionEmojis.length)];
-                const offsetX = (Math.random() - 0.5) * 36;
-                const sway = (Math.random() > 0.5 ? 1 : -1) * (14 + Math.random() * 20);
-                el.style.left = (x + offsetX) + 'px';
-                el.style.top = y + 'px';
-                el.style.setProperty('--sway', sway + 'px');
+                el.style.left = (e.clientX + (Math.random() - 0.5) * 36) + 'px';
+                el.style.top = e.clientY + 'px';
+                el.style.setProperty('--sway', ((Math.random() > 0.5 ? 1 : -1) * (14 + Math.random() * 20)) + 'px');
                 document.body.appendChild(el);
                 setTimeout(() => el.remove(), 1400);
             }
-        }
-
-        window.addEventListener('click', (e) => {
-            if (e.target.closest('input, textarea, select, button, a, #particleIntroOverlay')) return;
-            spawnSocialReactions(e.clientX, e.clientY);
         });
 
-        /* =========================================================
-           3. LIVE ROTATING SOCIAL MEDIA NOTIFICATIONS & REC TIMER
-           ========================================================= */
-        const notifPairs = [
-            ['+48.5K Views • 3s Hook', 'Retention 78%'],
-            ['+1,240 Saves on Reel', 'Sound Sync 🎵'],
-            ['CTR +4.2% Ad Copy', 'Scroll Stopped 🛑']
-        ];
+        /* 3. LIVE NOTIFICATIONS & REC TIMER */
+        const notifPairs = [['+48.5K Views • 3s Hook', 'Retention 78%'], ['+1,240 Saves on Reel', 'Sound Sync 🎵'], ['CTR +4.2% Ad Copy', 'Scroll Stopped 🛑']];
         let notifIdx = 0;
         setInterval(() => {
             notifIdx = (notifIdx + 1) % notifPairs.length;
-            const n1 = document.getElementById('liveNotif1');
-            const n2 = document.getElementById('liveNotif2');
-            if (n1 && n2) {
-                n1.textContent = notifPairs[notifIdx][0];
-                n2.textContent = notifPairs[notifIdx][1];
-            }
+            const n1 = document.getElementById('liveNotif1'), n2 = document.getElementById('liveNotif2');
+            if (n1 && n2) { n1.textContent = notifPairs[notifIdx][0]; n2.textContent = notifPairs[notifIdx][1]; }
         }, 3600);
-
         let recSec = 3;
         setInterval(() => {
             recSec = (recSec % 59) + 1;
             const timerEl = document.getElementById('recTimer');
-            if (timerEl) {
-                timerEl.textContent = '00:00:' + String(recSec).padStart(2, '0');
-            }
+            if (timerEl) timerEl.textContent = '00:00:' + String(recSec).padStart(2, '0');
         }, 1000);
 
-        /* =========================================================
-           4. INTERACTIVE SOCIAL MEDIA CONSTELLATION BACKGROUND
-           ========================================================= */
-        const canvas = document.getElementById('socialCanvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        let shockwaves = [];
-        let isPanicChaos = false;
-
+        /* 4. INTERACTIVE CONSTELLATION CANVAS */
+        const canvas = document.getElementById('socialCanvas'), ctx = canvas.getContext('2d');
+        let particles = [], shockwaves = [], isPanicChaos = false;
         const pointer = { x: null, y: null, radius: 165 };
         const socialGlyphs = ['▶', '♥', '⚡', '🎬', '🔥', '✦', '💬', '📈'];
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            initParticles();
-        }
-
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; initParticles(); }
         window.addEventListener('resize', resizeCanvas);
-
-        window.addEventListener('mousemove', (e) => {
-            pointer.x = e.clientX;
-            pointer.y = e.clientY;
-        });
-
-        window.addEventListener('mouseleave', () => {
-            pointer.x = null;
-            pointer.y = null;
-        });
-
-        window.addEventListener('touchmove', (e) => {
-            if (e.touches.length > 0) {
-                pointer.x = e.touches[0].clientX;
-                pointer.y = e.touches[0].clientY;
-            }
-        }, { passive: true });
-
-        window.addEventListener('touchend', () => {
-            pointer.x = null;
-            pointer.y = null;
-        });
-
+        window.addEventListener('mousemove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; });
+        window.addEventListener('mouseleave', () => { pointer.x = null; pointer.y = null; });
+        window.addEventListener('touchmove', (e) => { if (e.touches.length > 0) { pointer.x = e.touches[0].clientX; pointer.y = e.touches[0].clientY; } }, { passive: true });
+        window.addEventListener('touchend', () => { pointer.x = null; pointer.y = null; });
         window.addEventListener('click', (e) => {
-            shockwaves.push({
-                x: e.clientX,
-                y: e.clientY,
-                radius: 5,
-                alpha: 0.75
-            });
-
+            shockwaves.push({ x: e.clientX, y: e.clientY, radius: 5, alpha: 0.75 });
             particles.forEach(p => {
-                const dx = p.x - e.clientX;
-                const dy = p.y - e.clientY;
-                const dist = Math.hypot(dx, dy);
-                if (dist < 175 && dist > 0) {
-                    const force = (175 - dist) / 175;
-                    p.vx += (dx / dist) * force * 5;
-                    p.vy += (dy / dist) * force * 5;
-                }
+                const dx = p.x - e.clientX, dy = p.y - e.clientY, dist = Math.hypot(dx, dy);
+                if (dist < 175 && dist > 0) { const f = (175 - dist) / 175; p.vx += (dx / dist) * f * 5; p.vy += (dy / dist) * f * 5; }
             });
         });
 
         class SocialParticle {
             constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.baseVx = (Math.random() - 0.5) * 0.8;
-                this.baseVy = (Math.random() - 0.5) * 0.8;
-                this.vx = this.baseVx;
-                this.vy = this.baseVy;
+                this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
+                this.baseVx = (Math.random() - 0.5) * 0.8; this.baseVy = (Math.random() - 0.5) * 0.8;
+                this.vx = this.baseVx; this.vy = this.baseVy;
                 this.isGlyph = Math.random() > 0.62;
                 this.glyph = socialGlyphs[Math.floor(Math.random() * socialGlyphs.length)];
                 this.size = this.isGlyph ? (Math.random() * 6 + 11) : (Math.random() * 2.3 + 1.2);
                 const palette = ['#38BDF8', '#22D3EE', '#F59E0B', '#F43F5E'];
                 this.color = palette[Math.floor(Math.random() * palette.length)];
             }
-
             update() {
-                const speedMult = isPanicChaos ? 4.5 : 1;
-                this.x += this.vx * speedMult;
-                this.y += this.vy * speedMult;
-
-                this.vx += (this.baseVx - this.vx) * 0.04;
-                this.vy += (this.baseVy - this.vy) * 0.04;
-
-                if (this.x < 0) this.x = canvas.width;
-                if (this.x > canvas.width) this.x = 0;
-                if (this.y < 0) this.y = canvas.height;
-                if (this.y > canvas.height) this.y = 0;
-
+                const m = isPanicChaos ? 4.5 : 1;
+                this.x += this.vx * m; this.y += this.vy * m;
+                this.vx += (this.baseVx - this.vx) * 0.04; this.vy += (this.baseVy - this.vy) * 0.04;
+                if (this.x < 0) this.x = canvas.width; if (this.x > canvas.width) this.x = 0;
+                if (this.y < 0) this.y = canvas.height; if (this.y > canvas.height) this.y = 0;
                 if (pointer.x !== null && pointer.y !== null) {
-                    const dx = pointer.x - this.x;
-                    const dy = pointer.y - this.y;
-                    const dist = Math.hypot(dx, dy);
-                    if (dist < pointer.radius && dist > 18) {
-                        this.x += (dx / dist) * 1.15;
-                        this.y += (dy / dist) * 1.15;
-                    }
+                    const dx = pointer.x - this.x, dy = pointer.y - this.y, dist = Math.hypot(dx, dy);
+                    if (dist < pointer.radius && dist > 18) { this.x += (dx / dist) * 1.15; this.y += (dy / dist) * 1.15; }
                 }
             }
-
             draw() {
                 const activeColor = isPanicChaos ? '#EF4444' : this.color;
-                if (this.isGlyph) {
-                    ctx.font = `${this.size}px sans-serif`;
-                    ctx.fillStyle = activeColor;
-                    ctx.globalAlpha = 0.55;
-                    ctx.fillText(this.glyph, this.x, this.y);
-                    ctx.globalAlpha = 1;
-                } else {
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                    ctx.fillStyle = activeColor;
-                    ctx.shadowBlur = 9;
-                    ctx.shadowColor = activeColor;
-                    ctx.fill();
-                    ctx.shadowBlur = 0;
-                }
+                if (this.isGlyph) { ctx.font = `${this.size}px sans-serif`; ctx.fillStyle = activeColor; ctx.globalAlpha = 0.55; ctx.fillText(this.glyph, this.x, this.y); ctx.globalAlpha = 1; }
+                else { ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fillStyle = activeColor; ctx.shadowBlur = 9; ctx.shadowColor = activeColor; ctx.fill(); ctx.shadowBlur = 0; }
             }
         }
-
         function initParticles() {
             particles = [];
-            const area = canvas.width * canvas.height;
-            const count = Math.min(85, Math.max(30, Math.floor(area / 16000)));
-            for (let i = 0; i < count; i++) {
-                particles.push(new SocialParticle());
-            }
+            const count = Math.min(85, Math.max(30, Math.floor((canvas.width * canvas.height) / 16000)));
+            for (let i = 0; i < count; i++) particles.push(new SocialParticle());
         }
-
         function animateSocialConstellation() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-
             for (let s = shockwaves.length - 1; s >= 0; s--) {
-                const sw = shockwaves[s];
-                sw.radius += 7;
-                sw.alpha -= 0.022;
-                if (sw.alpha <= 0) {
-                    shockwaves.splice(s, 1);
-                    continue;
-                }
-                ctx.beginPath();
-                ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
-                ctx.strokeStyle = `rgba(34, 211, 238, ${sw.alpha})`;
-                ctx.lineWidth = 1.6;
-                ctx.stroke();
+                const sw = shockwaves[s]; sw.radius += 7; sw.alpha -= 0.022;
+                if (sw.alpha <= 0) { shockwaves.splice(s, 1); continue; }
+                ctx.beginPath(); ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2); ctx.strokeStyle = `rgba(34, 211, 238, ${sw.alpha})`; ctx.lineWidth = 1.6; ctx.stroke();
             }
-
             for (let i = 0; i < particles.length; i++) {
-                const p1 = particles[i];
-                p1.update();
-                p1.draw();
-
+                const p1 = particles[i]; p1.update(); p1.draw();
                 for (let j = i + 1; j < particles.length; j++) {
-                    const p2 = particles[j];
-                    const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
-                    const maxLink = 135;
-                    if (dist < maxLink) {
-                        const opacity = (1 - dist / maxLink) * 0.36;
-                        ctx.beginPath();
-                        ctx.moveTo(p1.x, p1.y);
-                        ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = isPanicChaos
-                            ? `rgba(239, 68, 68, ${opacity})`
-                            : `rgba(56, 189, 248, ${opacity})`;
-                        ctx.lineWidth = 0.85;
-                        ctx.stroke();
+                    const p2 = particles[j], dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+                    if (dist < 135) {
+                        const op = (1 - dist / 135) * 0.36;
+                        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = isPanicChaos ? `rgba(239, 68, 68, ${op})` : `rgba(56, 189, 248, ${op})`; ctx.lineWidth = 0.85; ctx.stroke();
                     }
                 }
-
                 if (pointer.x !== null && pointer.y !== null) {
                     const mDist = Math.hypot(p1.x - pointer.x, p1.y - pointer.y);
                     if (mDist < pointer.radius) {
-                        const mOpacity = (1 - mDist / pointer.radius) * 0.72;
-                        ctx.beginPath();
-                        ctx.moveTo(p1.x, p1.y);
-                        ctx.lineTo(pointer.x, pointer.y);
-                        ctx.strokeStyle = `rgba(34, 211, 238, ${mOpacity})`;
-                        ctx.lineWidth = 1.15;
-                        ctx.stroke();
+                        const mOp = (1 - mDist / pointer.radius) * 0.72;
+                        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(pointer.x, pointer.y);
+                        ctx.strokeStyle = `rgba(34, 211, 238, ${mOp})`; ctx.lineWidth = 1.15; ctx.stroke();
                     }
                 }
             }
-
             requestAnimationFrame(animateSocialConstellation);
         }
-
         resizeCanvas();
         animateSocialConstellation();
 
-        /* =========================================================
-           5. PORTFOLIO CAROUSEL, GOOGLE SHEETS REVIEWS & CURSOR PILL
-           ========================================================= */
+        /* 5. PORTFOLIO CAROUSEL, LIVE CHAT REVIEWS & CURSOR PILL */
         const pTrack = document.getElementById('portfolioTrack');
         if (pTrack) pTrack.innerHTML += pTrack.innerHTML;
 
@@ -2671,27 +1860,16 @@
         function playEditorSound(type) {
             try {
                 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-
+                const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+                osc.connect(gain); gain.connect(audioCtx.destination);
                 if (type === 'crash') {
-                    osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(220, audioCtx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(32, audioCtx.currentTime + 0.55);
-                    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55);
-                    osc.start();
-                    osc.stop(audioCtx.currentTime + 0.55);
-                } else if (type === 'rewind') {
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(140, audioCtx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(680, audioCtx.currentTime + 0.45);
-                    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
-                    osc.start();
-                    osc.stop(audioCtx.currentTime + 0.45);
+                    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(32, audioCtx.currentTime + 0.55);
+                    gain.gain.setValueAtTime(0.14, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.55);
+                } else {
+                    osc.type = 'triangle'; osc.frequency.setValueAtTime(140, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(680, audioCtx.currentTime + 0.45);
+                    gain.gain.setValueAtTime(0.12, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.45);
                 }
             } catch (e) {}
         }
@@ -2700,29 +1878,17 @@
             isPanicChaos = true;
             document.body.classList.add('camera-shaking', 'destroyed');
             playEditorSound('crash');
-
             const elements = Array.from(document.querySelectorAll('.destructible'));
-
             setTimeout(() => {
                 document.body.classList.remove('camera-shaking');
-
                 elements.forEach((el, index) => {
-                    el.classList.remove('rewinding');
-                    el.classList.add('collapsing');
+                    el.classList.remove('rewinding'); el.classList.add('collapsing');
                     el.style.transitionDelay = (index * 45) + 'ms';
-
-                    const direction = index % 2 === 0 ? 1 : -1;
-                    const randomX = direction * (60 + Math.random() * 140);
-                    const dropY = window.innerHeight + 250;
-                    const spin = direction * (12 + Math.random() * 25);
-
-                    el.style.transform = `translate3d(${randomX}px, ${dropY}px, 0) rotate(${spin}deg) scale(0.88)`;
+                    const d = index % 2 === 0 ? 1 : -1;
+                    el.style.transform = `translate3d(${d * (60 + Math.random() * 140)}px, ${window.innerHeight + 250}px, 0) rotate(${d * (12 + Math.random() * 25)}deg) scale(0.88)`;
                     el.style.opacity = '0';
                 });
-
-                setTimeout(() => {
-                    document.getElementById('panicOverlay').classList.add('visible');
-                }, 550);
+                setTimeout(() => document.getElementById('panicOverlay').classList.add('visible'), 550);
             }, 320);
         }
 
@@ -2730,74 +1896,59 @@
             isPanicChaos = false;
             document.getElementById('panicOverlay').classList.remove('visible');
             playEditorSound('rewind');
-
             const elements = Array.from(document.querySelectorAll('.destructible')).reverse();
-
             elements.forEach((el, index) => {
-                el.classList.remove('collapsing');
-                el.classList.add('rewinding');
+                el.classList.remove('collapsing'); el.classList.add('rewinding');
                 el.style.transitionDelay = (index * 40) + 'ms';
-                el.style.transform = 'translate3d(0, 0, 0) rotate(0deg) scale(1)';
-                el.style.opacity = '1';
+                el.style.transform = 'translate3d(0, 0, 0) rotate(0deg) scale(1)'; el.style.opacity = '1';
             });
-
             setTimeout(() => {
                 document.body.classList.remove('destroyed');
-                elements.forEach(el => {
-                    el.classList.remove('rewinding');
-                    el.style.transitionDelay = '0ms';
-                });
+                elements.forEach(el => { el.classList.remove('rewinding'); el.style.transitionDelay = '0ms'; });
             }, 1200);
         }
 
         document.querySelectorAll('#starPicker span').forEach(star => {
             star.addEventListener('click', () => {
                 selectedRating = parseInt(star.getAttribute('data-val'));
-                document.querySelectorAll('#starPicker span').forEach(s => {
-                    s.classList.toggle('active', parseInt(s.getAttribute('data-val')) <= selectedRating);
-                });
+                document.querySelectorAll('#starPicker span').forEach(s => s.classList.toggle('active', parseInt(s.getAttribute('data-val')) <= selectedRating));
             });
         });
 
+        function escapeHtml(text) { const div = document.createElement('div'); div.textContent = text || ''; return div.innerHTML; }
+
         async function loadApprovedReviews() {
-            const track = document.getElementById('reviewsTrack');
+            const chatArea = document.getElementById('chatMessagesArea');
+            const badge = document.getElementById('reviewsCountBadge');
+            if (!chatArea) return;
             try {
                 const res = await fetch(GOOGLE_SHEET_API);
                 const approvedList = await res.json();
-
                 if (Array.isArray(approvedList) && approvedList.length > 0) {
                     approvedList.forEach(item => {
                         const starsStr = '★'.repeat(Math.min(5, Math.max(1, Number(item.rating) || 5)));
-                        const card = document.createElement('div');
-                        card.className = 'review-card';
-                        card.innerHTML = `
-                            <div class="text-review-box">
-                                <p class="quote-text">"${escapeHtml(item.review)}"</p>
-                                <div class="reviewer-badge">
-                                    <strong style="color: var(--blue-cyan); font-size: 0.92rem;">${escapeHtml(item.name)}</strong>
-                                    <span style="color: var(--text-muted); font-size: 0.78rem;">${escapeHtml(item.brand)}</span>
-                                </div>
+                        const bubble = document.createElement('div');
+                        bubble.className = 'chat-bubble';
+                        bubble.innerHTML = `
+                            <div class="chat-sender-row">
+                                <span class="chat-sender-name">${escapeHtml(item.name)}</span>
+                                <span class="chat-sender-brand">${escapeHtml(item.brand)}</span>
                             </div>
-                            <div class="review-meta">
-                                <span style="font-weight: 700; font-size: 0.82rem; color: var(--blue-electric);">تقييم موثّق ✓</span>
-                                <div class="stars">${starsStr}</div>
+                            <div class="chat-msg-text">${escapeHtml(item.review)}</div>
+                            <div class="chat-msg-footer">
+                                <span class="chat-stars">${starsStr}</span>
+                                <span class="chat-ticks"><i class="fa-solid fa-check-double"></i></span>
                             </div>
                         `;
-                        track.prepend(card);
+                        chatArea.appendChild(bubble);
                     });
+                    if (badge) badge.textContent = approvedList.length + (currentLang === 'ar' ? ' رسالة' : ' msgs');
+                    chatArea.scrollTop = chatArea.scrollHeight;
                 }
             } catch (err) {
-                console.log('Loading default screenshots');
+                console.log('Chat waiting for approved reviews');
             }
-            track.innerHTML += track.innerHTML;
         }
-
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text || '';
-            return div.innerHTML;
-        }
-
         loadApprovedReviews();
 
         async function submitClientReview(e) {
@@ -2808,83 +1959,51 @@
             const brand = document.getElementById('revBrand').value.trim();
             const review = document.getElementById('revText').value.trim();
 
-            btn.disabled = true;
-            btn.style.opacity = '0.6';
-
+            btn.disabled = true; btn.style.opacity = '0.6';
             try {
                 await fetch(GOOGLE_SHEET_API, {
-                    method: 'POST',
-                    mode: 'no-cors',
+                    method: 'POST', mode: 'no-cors',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        name: name,
-                        brand: brand,
-                        review: review,
-                        rating: selectedRating
-                    })
+                    body: JSON.stringify({ name, brand, review, rating: selectedRating })
                 });
-
                 statusMsg.style.display = 'block';
+                statusMsg.style.color = 'var(--blue-cyan)';
                 statusMsg.textContent = currentLang === 'ar'
-                    ? '🎉 شكراً ليك! تقييمك وصل بنجاح وهينزل في الموقع بعد المراجعة.'
-                    : '🎉 Thanks! Your review is in and will appear once approved.';
+                    ? '🎉 شكراً ليك! رسالتك وصلت وهتنزل في الشات بعد المراجعة.'
+                    : '🎉 Thanks! Your message is in and will show up in the chat once approved.';
                 document.getElementById('clientReviewForm').reset();
             } catch (err) {
-                statusMsg.style.display = 'block';
-                statusMsg.style.color = '#FCA5A5';
-                statusMsg.textContent = currentLang === 'ar'
-                    ? 'حصلت مشكلة في الإرسال، جرب تاني.'
-                    : 'Something went wrong, please try again.';
+                statusMsg.style.display = 'block'; statusMsg.style.color = '#FCA5A5';
+                statusMsg.textContent = currentLang === 'ar' ? 'حصلت مشكلة في الإرسال، جرب تاني.' : 'Something went wrong, please try again.';
             } finally {
-                btn.disabled = false;
-                btn.style.opacity = '1';
+                btn.disabled = false; btn.style.opacity = '1';
             }
         }
 
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry, i) => {
-                if (entry.isIntersecting) {
-                    setTimeout(() => {
-                        entry.target.classList.add('in-view');
-                    }, i * 80);
-                    revealObserver.unobserve(entry.target);
-                }
+                if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('in-view'), i * 80); revealObserver.unobserve(entry.target); }
             });
         }, { threshold: 0.1 });
-
         document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
 
         if (window.matchMedia('(pointer: fine)').matches) {
             const cursorPill = document.getElementById('cursorPill');
-
             window.addEventListener('mousemove', (e) => {
-                cursorPill.style.left = e.clientX + 'px';
-                cursorPill.style.top = (e.clientY - 22) + 'px';
-
-                if (e.target.closest('.cursor-watch')) {
-                    cursorPill.textContent = 'REEL ▶';
-                    cursorPill.classList.add('active');
-                } else if (e.target.closest('.cursor-zoom')) {
-                    cursorPill.textContent = 'ZOOM 🔍';
-                    cursorPill.classList.add('active');
-                } else {
-                    cursorPill.classList.remove('active');
-                }
+                cursorPill.style.left = e.clientX + 'px'; cursorPill.style.top = (e.clientY - 22) + 'px';
+                if (e.target.closest('.cursor-watch')) { cursorPill.textContent = 'REEL ▶'; cursorPill.classList.add('active'); }
+                else if (e.target.closest('.cursor-zoom')) { cursorPill.textContent = 'ZOOM 🔍'; cursorPill.classList.add('active'); }
+                else cursorPill.classList.remove('active');
             });
 
             document.querySelectorAll('.tilt-card').forEach(card => {
                 card.addEventListener('mousemove', (e) => {
                     if (document.body.classList.contains('destroyed')) return;
                     const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const centerX = rect.width / 2;
-                    const centerY = rect.height / 2;
-                    const rotateX = ((y - centerY) / centerY) * -4.5;
-                    const rotateY = ((x - centerX) / centerX) * 4.5;
+                    const rotateX = (((e.clientY - rect.top) - rect.height / 2) / (rect.height / 2)) * -4.5;
+                    const rotateY = (((e.clientX - rect.left) - rect.width / 2) / (rect.width / 2)) * 4.5;
                     card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
                 });
-
                 card.addEventListener('mouseleave', () => {
                     if (document.body.classList.contains('destroyed')) return;
                     card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
@@ -2894,26 +2013,18 @@
             document.querySelectorAll('.magnetic-btn').forEach(btn => {
                 btn.addEventListener('mousemove', (e) => {
                     const rect = btn.getBoundingClientRect();
-                    const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
-                    const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
-                    btn.style.transform = `translate(${x}px, ${y}px)`;
+                    btn.style.transform = `translate(${(e.clientX - rect.left - rect.width / 2) * 0.22}px, ${(e.clientY - rect.top - rect.height / 2) * 0.22}px)`;
                 });
-                btn.addEventListener('mouseleave', () => {
-                    btn.style.transform = 'translate(0px, 0px)';
-                });
+                btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0px, 0px)'; });
             });
         }
 
         function openLightbox(src) {
-            const lb = document.getElementById('lightbox');
-            const img = document.getElementById('lightboxImg');
-            img.src = src;
-            lb.classList.add('open');
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').classList.add('open');
         }
 
-        /* =========================================================
-           REAL HOOKS DB (MATCHING ABDELRAHMAN'S ACTUAL VOICE)
-           ========================================================= */
+        /* REAL HOOKS DB */
         const hooksDB = {
             bakery: {
                 ar: [
@@ -3016,20 +2127,16 @@
         };
 
         let hookIndex = 0;
-
         function generateHook() {
             const niche = document.getElementById('nicheSelect').value;
             const list = hooksDB[niche][currentLang];
             hookIndex = (hookIndex + 1) % list.length;
             const chosenHook = list[hookIndex];
-
             const outputEl = document.getElementById('hookOutput');
-            outputEl.style.opacity = '0';
-            outputEl.style.transform = 'translateY(8px)';
+            outputEl.style.opacity = '0'; outputEl.style.transform = 'translateY(8px)';
             setTimeout(() => {
                 outputEl.textContent = `"${chosenHook}"`;
-                outputEl.style.opacity = '1';
-                outputEl.style.transform = 'translateY(0)';
+                outputEl.style.opacity = '1'; outputEl.style.transform = 'translateY(0)';
                 updateWhatsappLink(chosenHook);
             }, 180);
         }
@@ -3040,52 +2147,35 @@
                 : `Hi Abdelrahman, I tried the hook generator on your site and liked: "${hookText}" — let's work together!`;
             document.getElementById('sendHookWa').href = `https://wa.me/201118184864?text=${encodeURIComponent(msg)}`;
         }
-
         updateWhatsappLink("15 نوع دانش متغرقين عسل في أفينا");
 
         function toggleHookMode() {
             isHookMode = !isHookMode;
             document.getElementById('hookToggle').classList.toggle('active');
-            const headline = document.getElementById('heroHeadline');
-            const subtext = document.getElementById('heroSubtext');
-
-            headline.style.opacity = '0';
-            headline.style.transform = 'scale(0.96)';
-
+            const headline = document.getElementById('heroHeadline'), subtext = document.getElementById('heroSubtext');
+            headline.style.opacity = '0'; headline.style.transform = 'scale(0.96)';
             setTimeout(() => {
                 if (isHookMode) {
-                    headline.innerHTML = currentLang === 'ar' 
+                    headline.innerHTML = currentLang === 'ar'
                         ? 'السر مش في المكونات.. <span class="gradient-text">السر في الحكاية</span> اللي بتوقف الناس من أول 3 ثواني!'
                         : 'The secret isn’t the ingredients.. <span class="gradient-text">it’s the story</span> that stops people in 3 seconds!';
                     subtext.textContent = currentLang === 'ar'
                         ? 'أنا عبدالرحمن خالد. بكتب كوبي وسكريبتات ريلز بالعامية المصرية والسعودية وبمنتج فيديوهات قصيرة بتشد عين المشاهد وتخليه يكمل للآخر ويطلب.'
                         : 'I’m Abdelrahman Khaled. I write Egyptian and Saudi ad copy and Reels scripts, and edit short-form videos people actually finish watching.';
                 } else {
-                    headline.innerHTML = currentLang === 'ar'
-                        ? 'عبدالرحمن خالد. كتابة محتوى ومونتاج ريلز.'
-                        : 'Abdelrahman Khaled. Copywriting & Reels Editing.';
+                    headline.innerHTML = currentLang === 'ar' ? 'عبدالرحمن خالد. كتابة محتوى ومونتاج ريلز.' : 'Abdelrahman Khaled. Copywriting & Reels Editing.';
                     subtext.textContent = currentLang === 'ar'
                         ? 'شغل محتوى سوشيال ميديا وإعلانات ومونتاج فيديوهات للبراندات في مصر والسعودية.'
                         : 'Social media copywriting, ad scripts, and short-form video editing for brands in Egypt and Saudi Arabia.';
                 }
-                headline.style.opacity = '1';
-                headline.style.transform = 'scale(1)';
+                headline.style.opacity = '1'; headline.style.transform = 'scale(1)';
             }, 180);
         }
 
         let captionInterval;
         function playBioCaptions() {
-            const wave = document.getElementById('waveform');
-            const display = document.getElementById('reelsCaption');
-            const btn = document.getElementById('playBioBtn');
-
-            if (wave.classList.contains('playing')) {
-                clearInterval(captionInterval);
-                wave.classList.remove('playing');
-                btn.innerHTML = '<i class="fa-solid fa-play"></i>';
-                return;
-            }
-
+            const wave = document.getElementById('waveform'), display = document.getElementById('reelsCaption'), btn = document.getElementById('playBioBtn');
+            if (wave.classList.contains('playing')) { clearInterval(captionInterval); wave.classList.remove('playing'); btn.innerHTML = '<i class="fa-solid fa-play"></i>'; return; }
             const linesAr = [
                 'من نوفمبر 2023 وأنا بكتب للبراندات كلام يوقف السكرول ويبيع.',
                 'السر مش في الكلام الكتير. السر في أول جملة تخلي اللي قدامك يقف.',
@@ -3093,7 +2183,6 @@
                 'و+30 ساعة تدريب علمتني إزاي أشرح أي فكرة ببساطة من غير فزلكة.',
                 'جاهز نخلي كلام براندك مختلف؟ كلمني واتساب.'
             ];
-
             const linesEn = [
                 'Since Nov 2023, writing social copy for brands that stops the scroll and sells.',
                 'It’s never about saying more. It’s about landing the first line.',
@@ -3101,27 +2190,15 @@
                 '30+ training hours taught me how to explain anything clearly without fluff.',
                 'Ready to give your brand a voice people actually notice? Hit me up on WhatsApp.'
             ];
-
             const lines = currentLang === 'ar' ? linesAr : linesEn;
             let idx = 0;
-
-            wave.classList.add('playing');
-            btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
-            display.textContent = lines[0];
-
-            captionInterval = setInterval(function() {
+            wave.classList.add('playing'); btn.innerHTML = '<i class="fa-solid fa-pause"></i>'; display.textContent = lines[0];
+            captionInterval = setInterval(() => {
                 idx++;
                 if (idx < lines.length) {
                     display.style.opacity = '0';
-                    setTimeout(() => {
-                        display.textContent = lines[idx];
-                        display.style.opacity = '1';
-                    }, 150);
-                } else {
-                    clearInterval(captionInterval);
-                    wave.classList.remove('playing');
-                    btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i>';
-                }
+                    setTimeout(() => { display.textContent = lines[idx]; display.style.opacity = '1'; }, 150);
+                } else { clearInterval(captionInterval); wave.classList.remove('playing'); btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i>'; }
             }, 2400);
         }
 
@@ -3133,11 +2210,7 @@
             const label = currentLang === 'ar' ? 'EN' : 'عربي';
             document.getElementById('langBtn').textContent = label;
             document.getElementById('langBtnMobile').textContent = label;
-
-            document.querySelectorAll('[data-ar]').forEach(function(el) {
-                el.textContent = el.getAttribute('data-' + currentLang);
-            });
-
+            document.querySelectorAll('[data-ar]').forEach(el => { el.textContent = el.getAttribute('data-' + currentLang); });
             isHookMode = !isHookMode;
             toggleHookMode();
             generateHook();
