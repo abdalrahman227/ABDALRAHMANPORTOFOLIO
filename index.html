@@ -1389,7 +1389,7 @@
         </div>
     </section>
 
-    <!-- Portfolio Infinite Rotating Carousel (10 Works Slots) -->
+    <!-- Portfolio Infinite Rotating Carousel (10 Works) -->
     <section class="portfolio-section destructible">
         <div class="section-title-area reveal-item">
             <span class="soft-pill-tag" data-ar="معرض الأعمال" data-en="Selected Works">معرض الأعمال</span>
@@ -1488,6 +1488,7 @@
                         <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="بوست سوشيال ميديا بالإنجليزي بيركز على القَصّات الأنيقة والراحة لكل مقاس." data-en="English social copy focusing on tailored cuts, comfort, and modern medical elegance.">بوست سوشيال ميديا بالإنجليزي بيركز على القَصّات الأنيقة والراحة لكل مقاس.</p>
                     </div>
                 </div>
+
                 <!-- Work #10: Koshary Hekaya -->
                 <div class="smooth-clip cursor-zoom" onclick="openLightbox('work10.jpg')">
                     <div class="clip-visual" style="border: none;"><img src="work10.jpg" alt="حملة كشري حكاية - سابت الساحل وجاتلك"></div>
@@ -1497,7 +1498,8 @@
                         <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="كوبي خفيف بيلعب على زحمة الصيف ومصاريف الساحل عشان يربط الجو بعلبة كشري سخنة." data-en="Playful summer copy trading North Coast traffic and prices for a hot bowl of koshary.">كوبي خفيف بيلعب على زحمة الصيف ومصاريف الساحل عشان يربط الجو بعلبة كشري سخنة.</p>
                     </div>
                 </div>
-
+            </div>
+        </div>
     </section>
 
     <!-- Client Reviews as Live Chat + Form -->
@@ -1548,6 +1550,9 @@
                     <p style="color: var(--text-muted); font-size: 0.88rem;" data-ar="رسالتك بتوصلني وتظهر في الشات بعد المراجعة" data-en="Your message comes straight to me and shows up in the chat once approved">رسالتك بتوصلني وتظهر في الشات بعد المراجعة</p>
 
                     <form id="clientReviewForm" onsubmit="submitClientReview(event)">
+                        <!-- Honeypot field against bots (keep hidden) -->
+                        <input type="text" id="revWebsite" name="website" autocomplete="off" tabindex="-1" style="position:absolute; left:-9999px; opacity:0;" aria-hidden="true">
+
                         <div class="star-picker" id="starPicker">
                             <span class="active" data-val="1">★</span>
                             <span class="active" data-val="2">★</span>
@@ -1557,9 +1562,9 @@
                         </div>
 
                         <div class="form-grid">
-                            <input type="text" id="revName" class="form-input form-full" required placeholder="اسمك / Your Name">
-                            <input type="text" id="revBrand" class="form-input form-full" required placeholder="اسم البراند أو المجال / Brand">
-                            <textarea id="revText" class="form-textarea form-full" rows="4" required placeholder="احكيلي تجربتك في الشغل معايا كانت عاملة إزاي..."></textarea>
+                            <input type="text" id="revName" class="form-input form-full" required minlength="2" maxlength="60" placeholder="اسمك / Your Name">
+                            <input type="text" id="revBrand" class="form-input form-full" required minlength="2" maxlength="60" placeholder="اسم البراند أو المجال / Brand">
+                            <textarea id="revText" class="form-textarea form-full" rows="4" required minlength="10" maxlength="500" placeholder="احكيلي تجربتك في الشغل معايا كانت عاملة إزاي..."></textarea>
                         </div>
 
                         <button type="submit" id="revSubmitBtn" class="btn-smooth-primary magnetic-btn" style="margin-top: 16px; width: 100%;">
@@ -1840,9 +1845,16 @@
         resizeCanvas();
         animateSocialConstellation();
 
-        /* 5. PORTFOLIO CAROUSEL, LIVE CHAT REVIEWS & CURSOR PILL */
+        /* 5. SAFE PORTFOLIO CAROUSEL CLONING (cloneNode instead of innerHTML) */
         const pTrack = document.getElementById('portfolioTrack');
-        if (pTrack) pTrack.innerHTML += pTrack.innerHTML;
+        if (pTrack) {
+            const items = Array.from(pTrack.children);
+            items.forEach(item => {
+                const clone = item.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                pTrack.appendChild(clone);
+            });
+        }
 
         const GOOGLE_SHEET_API = "https://script.google.com/macros/s/AKfycbwy2ya2a2Ey7dqGpV-RVUQzeDjrNTLUuzNn4cfo3N91_5qem-Ihz9inkR-pHaDnaoo/exec";
         let isHookMode = true;
@@ -1942,26 +1954,55 @@
         }
         loadApprovedReviews();
 
+        /* SECURED REVIEW SUBMISSION (Honeypot + Cooldown + Validation) */
         async function submitClientReview(e) {
             e.preventDefault();
             const btn = document.getElementById('revSubmitBtn');
             const statusMsg = document.getElementById('formStatusMsg');
+
+            // 1. Honeypot check
+            const honeypot = document.getElementById('revWebsite').value.trim();
+            if (honeypot !== '') return;
+
+            // 2. Client-side cooldown (60 seconds)
+            const lastSubmit = Number(localStorage.getItem('lastReviewSubmit') || 0);
+            if (Date.now() - lastSubmit < 60000) {
+                statusMsg.style.display = 'block';
+                statusMsg.style.color = '#FCD34D';
+                statusMsg.textContent = currentLang === 'ar'
+                    ? 'استنى دقيقة قبل ما تبعت تقييم تاني.'
+                    : 'Please wait a minute before sending another review.';
+                return;
+            }
+
+            // 3. Clean & validate inputs
             const name = document.getElementById('revName').value.trim();
             const brand = document.getElementById('revBrand').value.trim();
             const review = document.getElementById('revText').value.trim();
+            const rating = Math.min(5, Math.max(1, Number(selectedRating) || 5));
+
+            if (name.length < 2 || brand.length < 2 || review.length < 10) {
+                statusMsg.style.display = 'block';
+                statusMsg.style.color = '#FCA5A5';
+                statusMsg.textContent = currentLang === 'ar'
+                    ? 'تأكد إنك كاتب الاسم والبراند ورأيك بشكل واضح (على الأقل 10 حروف).'
+                    : 'Please fill in your name, brand, and a review of at least 10 characters.';
+                return;
+            }
 
             btn.disabled = true; btn.style.opacity = '0.6';
             try {
                 await fetch(GOOGLE_SHEET_API, {
                     method: 'POST', mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name, brand, review, rating: selectedRating })
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ name, brand, review, rating, hp: honeypot })
                 });
+                localStorage.setItem('lastReviewSubmit', String(Date.now()));
                 statusMsg.style.display = 'block';
                 statusMsg.style.color = 'var(--blue-cyan)';
                 statusMsg.textContent = currentLang === 'ar'
-                    ? '🎉 شكراً ليك! رسالتك وصلت وهتنزل في الشات بعد المراجعة.'
-                    : '🎉 Thanks! Your message is in and will show up in the chat once approved.';
+                    ? 'رسالتك اتبعتت وهتنزل في الشات بعد المراجعة.'
+                    : 'Your message was sent and will appear in the chat after review.';
                 document.getElementById('clientReviewForm').reset();
             } catch (err) {
                 statusMsg.style.display = 'block'; statusMsg.style.color = '#FCA5A5';
@@ -2010,9 +2051,19 @@
             });
         }
 
+        /* SAFE LIGHTBOX (Prevents opening broken images) */
         function openLightbox(src) {
-            document.getElementById('lightboxImg').src = src;
-            document.getElementById('lightbox').classList.add('open');
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lightboxImg');
+            const probe = new Image();
+            probe.onload = () => {
+                img.src = src;
+                lb.classList.add('open');
+            };
+            probe.onerror = () => {
+                console.warn('Image failed to load:', src);
+            };
+            probe.src = src;
         }
 
         /* REAL HOOKS DB */
