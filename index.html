@@ -12,7 +12,7 @@
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://abdalrahmanportofolio.vercel.app/">
 
-    <!-- Open Graph / Social Sharing (WhatsApp, LinkedIn, Facebook) -->
+    <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://abdalrahmanportofolio.vercel.app/">
     <meta property="og:title" content="عبدالرحمن خالد | كاتب محتوى سوشيال ميديا ومونتير">
@@ -29,22 +29,24 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lalezar&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lalezar&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         :root {
-            --bg-dark: #050B1A;
-            --glass-bg: rgba(13, 25, 54, 0.68);
-            --blue-electric: #38BDF8;
-            --blue-royal: #2563EB;
-            --blue-cyan: #22D3EE;
-            --amber-warm: #F59E0B;
-            --social-pink: #F43F5E;
-            --red-panic: #EF4444;
-            --text-main: #F8FAFC;
-            --text-muted: #94A3B8;
-            --glass-border: rgba(56, 189, 248, 0.28);
+            --bg: #F7F6F2;
+            --surface: #FFFFFF;
+            --surface-soft: #EFECE6;
+            --text: #111111;
+            --text-muted: #55544E;
+            --accent: #D9480F;
+            --accent-soft: #FFF4EE;
+            --border: #111111;
+            --border-subtle: #DFDDD4;
+            --danger: #B91C1C;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -56,50 +58,52 @@
         }
 
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
+            background-color: var(--bg);
+            color: var(--text);
             font-family: 'IBM Plex Sans Arabic', sans-serif;
             overflow-x: clip;
             max-width: 100%;
             width: 100%;
             line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
         }
 
         body.en { font-family: 'Space Grotesk', sans-serif; }
 
-        h1, h2, .brand-pill, .stat-value, .marquee-item {
+        h1, .section-title-area h2, .stat-value {
             font-family: 'Lalezar', cursive;
-            letter-spacing: 0.5px;
             font-weight: 400;
+            letter-spacing: 0.3px;
+            color: var(--text);
         }
 
-        body.en h1, body.en h2, body.en .brand-pill, body.en .stat-value, body.en .marquee-item {
-            font-family: 'Syne', sans-serif;
-            font-weight: 800;
-            letter-spacing: -0.5px;
+        body.en h1, body.en .section-title-area h2, body.en .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.03em;
         }
 
-        /* =========================================================
-           3D NEON PARTICLE PLAY INTRO OVERLAY
-           ========================================================= */
+        h3 { font-weight: 700; color: var(--text); }
+
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+        /* 3D Particle Intro Overlay (Matching Clean Palette) */
         #particleIntroOverlay {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at center, #09132B 0%, #030712 100%);
+            background: #111111;
             z-index: 99999;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
         #particleIntroOverlay.intro-done {
             opacity: 0;
-            transform: scale(1.08);
+            transform: scale(1.06);
             pointer-events: none;
         }
-
         #introParticleCanvas {
             position: absolute;
             inset: 0;
@@ -108,416 +112,238 @@
             display: block;
         }
 
-        /* Social Media Interactive Constellation Canvas */
-        #socialCanvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .ambient-glow {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            background:
-                radial-gradient(circle at 85% 12%, rgba(37, 99, 235, 0.32), transparent 45%),
-                radial-gradient(circle at 15% 85%, rgba(34, 211, 238, 0.24), transparent 45%),
-                radial-gradient(circle at 50% 42%, rgba(244, 63, 94, 0.1), transparent 52%),
-                #050B1A;
-            pointer-events: none;
-        }
-
-        /* Custom Interactive Cursor Follower Pill (Desktop) */
-        .custom-cursor-pill {
-            position: fixed;
-            top: 0;
-            left: 0;
-            background: linear-gradient(135deg, var(--blue-cyan), var(--amber-warm));
-            color: #050B1A;
-            font-weight: 800;
-            font-size: 0.72rem;
-            padding: 6px 14px;
-            border-radius: 50px;
-            pointer-events: none;
-            z-index: 9998;
-            opacity: 0;
-            transform: translate(-50%, -50%) scale(0.6);
-            transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 8px 25px rgba(34, 211, 238, 0.45);
-            white-space: nowrap;
-        }
-
-        .custom-cursor-pill.active {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1);
-        }
-
-        /* Live Reels Tap Floating Hearts / Emojis */
-        .floating-reaction {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9995;
-            font-size: 1.65rem;
-            animation: floatReactionUp 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            user-select: none;
-        }
-
-        @keyframes floatReactionUp {
-            0% { opacity: 0; transform: translate(-50%, 0) scale(0.4) rotate(0deg); }
-            20% { opacity: 1; transform: translate(-50%, -25px) scale(1.2) rotate(-10deg); }
-            60% { opacity: 0.95; transform: translate(calc(-50% + var(--sway, 18px)), -95px) scale(1) rotate(12deg); }
-            100% { opacity: 0; transform: translate(calc(-50% - var(--sway, 18px)), -165px) scale(0.7) rotate(-8deg); }
-        }
-
-        /* Cinematic Camera Shake & Glitch */
-        @keyframes cameraShake {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); filter: none; }
-            15% { transform: translate(-8px, 5px) rotate(-1deg); filter: hue-rotate(45deg) contrast(1.3); }
-            30% { transform: translate(8px, -6px) rotate(1deg); filter: hue-rotate(-45deg); }
-            45% { transform: translate(-6px, -4px) rotate(-0.8deg); }
-            60% { transform: translate(6px, 5px) rotate(0.8deg); }
-        }
-
-        body.camera-shaking { animation: cameraShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
-
-        /* Scroll Reveal Animation */
+        /* Scroll Reveal */
         .reveal-item {
             opacity: 0;
-            transform: translateY(30px) scale(0.98);
-            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(20px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
         }
+        .reveal-item.in-view { opacity: 1; transform: translateY(0); }
 
-        .reveal-item.in-view { opacity: 1; transform: translateY(0) scale(1); }
-
-        .tilt-card {
-            transform-style: preserve-3d;
-            transition: transform 0.18s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
-        }
-
+        /* Destructible Panic Transitions */
         .destructible { will-change: transform, opacity; }
         .destructible.collapsing {
-            transition: transform 0.85s cubic-bezier(0.55, 0.055, 0.675, 0.19), opacity 0.7s ease-in !important;
+            transition: transform 0.8s cubic-bezier(0.55, 0.055, 0.675, 0.19), opacity 0.6s ease-in !important;
             pointer-events: none;
         }
         .destructible.rewinding {
-            transition: transform 1.05s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.6s ease-out !important;
+            transition: transform 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.2), opacity 0.5s ease-out !important;
         }
 
-        /* Floating Pill Header */
+        /* Sticky Bold Navbar */
         .nav-wrapper {
             position: sticky;
-            top: 12px;
+            top: 0;
             z-index: 100;
-            padding: 0 14px;
-            animation: slideDownNav 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        @keyframes slideDownNav {
-            from { opacity: 0; transform: translateY(-25px); }
-            to { opacity: 1; transform: translateY(0); }
+            background: rgba(247, 246, 242, 0.95);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 2px solid var(--border);
         }
 
         .floating-nav {
             max-width: 1120px;
             margin: 0 auto;
-            background: rgba(10, 20, 44, 0.88);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--glass-border);
-            border-radius: 100px;
-            padding: 10px 22px;
+            padding: 12px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            gap: 12px;
         }
 
-        .nav-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .nav-top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
         .brand-pill {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 9px;
-            font-size: 1.32rem;
-            color: var(--text-main);
+            gap: 8px;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text);
             text-decoration: none;
             white-space: nowrap;
         }
 
-        .pulse-orb {
-            width: 9px;
-            height: 9px;
+        .brand-dot {
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
-            background: var(--blue-cyan);
-            box-shadow: 0 0 10px var(--blue-cyan);
-            animation: pulseGlow 1.8s infinite ease-in-out;
+            background: var(--accent);
+            border: 1.5px solid var(--border);
             flex-shrink: 0;
         }
 
-        @keyframes pulseGlow {
-            0%, 100% { transform: scale(1); box-shadow: 0 0 8px var(--blue-cyan); }
-            50% { transform: scale(1.45); box-shadow: 0 0 18px var(--blue-cyan); }
-        }
-
-        .nav-actions { display: flex; align-items: center; gap: 8px; }
+        .nav-actions { display: flex; align-items: center; gap: 10px; }
         .nav-utility-mobile { display: none; }
 
-        .nav-quiz-pill {
-            background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(37, 99, 235, 0.28));
-            border: 1px solid rgba(34, 211, 238, 0.55);
-            color: #67E8F9;
-            padding: 6px 14px;
-            border-radius: 50px;
+        .nav-link {
+            color: var(--text);
             text-decoration: none;
-            font-weight: 700;
-            font-size: 0.8rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            font-weight: 600;
+            font-size: 0.86rem;
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
             white-space: nowrap;
-            transition: 0.25s;
+            transition: background 0.15s;
         }
-        .nav-quiz-pill:hover { background: var(--blue-cyan); color: #050B1A; transform: scale(1.04); box-shadow: 0 0 16px rgba(34, 211, 238, 0.45); }
-
-        .nav-video-pill {
-            background: rgba(56, 189, 248, 0.16);
-            border: 1px solid rgba(56, 189, 248, 0.5);
-            color: #BAE6FD;
-            padding: 6px 14px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.8rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
-            transition: 0.25s;
-        }
-        .nav-video-pill:hover { background: var(--blue-electric); color: #050B1A; transform: scale(1.04); }
-
-        .nav-link-pill {
-            background: rgba(245, 158, 11, 0.14);
-            border: 1px solid rgba(245, 158, 11, 0.45);
-            color: #FCD34D;
-            padding: 6px 14px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.8rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
-            transition: 0.25s;
-        }
-        .nav-link-pill:hover { background: var(--amber-warm); color: #050B1A; transform: scale(1.04); }
+        .nav-link:hover { background: var(--surface-soft); }
 
         .panic-pill {
-            background: rgba(239, 68, 68, 0.18);
-            border: 1px solid var(--red-panic);
-            color: #FCA5A5;
-            padding: 6px 13px;
-            border-radius: 50px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            box-shadow: 3px 3px 0 var(--border);
+            color: var(--danger);
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
             font-family: inherit;
             font-weight: 700;
             font-size: 0.8rem;
             cursor: pointer;
             white-space: nowrap;
-            transition: 0.25s;
+            transition: transform 0.12s, box-shadow 0.12s, background 0.15s, color 0.15s;
         }
-        .panic-pill:hover { background: var(--red-panic); color: white; transform: scale(1.05); }
+        .panic-pill:hover {
+            background: var(--danger);
+            color: #FFFFFF;
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--border);
+        }
 
         .lang-pill {
-            background: rgba(56, 189, 248, 0.15);
-            border: 1px solid var(--glass-border);
-            color: var(--blue-electric);
-            padding: 6px 13px;
-            border-radius: 50px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            box-shadow: 3px 3px 0 var(--border);
+            color: var(--text);
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
             cursor: pointer;
             font-weight: 700;
             font-family: inherit;
             font-size: 0.8rem;
             white-space: nowrap;
-            transition: 0.25s;
+            transition: transform 0.12s, box-shadow 0.12s;
         }
-        .lang-pill:hover { background: var(--blue-electric); color: var(--bg-dark); }
-
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 18px; }
+        .lang-pill:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--border); }
 
         /* Hero Section */
-        .hero { padding: 36px 0 28px; text-align: center; position: relative; }
+        .hero { padding: 48px 0 36px; }
+
+        .hero-card {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            box-shadow: 6px 6px 0 var(--border);
+            border-radius: var(--radius-lg);
+            padding: 48px 42px;
+        }
+
+        .hero-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+            padding-bottom: 22px;
+            border-bottom: 1.5px solid var(--border-subtle);
+        }
 
         .hook-capsule {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 10px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
-            padding: 7px 16px;
-            border-radius: 100px;
-            margin-bottom: 18px;
-            max-width: 100%;
-            animation: fadeUpHero 0.7s ease-out forwards;
-        }
-
-        @keyframes fadeUpHero {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            background: var(--bg);
+            border: 2px solid var(--border);
+            padding: 6px 14px;
+            border-radius: var(--radius-sm);
         }
 
         .switch-text { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+        .switch-text.highlight { color: var(--text); }
 
         .fluid-toggle {
-            width: 48px;
-            height: 24px;
-            background: #1E293B;
+            width: 44px;
+            height: 22px;
+            background: #D5D2C8;
+            border: 1.5px solid var(--border);
             border-radius: 50px;
             position: relative;
             cursor: pointer;
             flex-shrink: 0;
-            transition: 0.3s;
+            transition: 0.25s;
         }
-        .fluid-toggle.active { background: linear-gradient(135deg, var(--blue-royal), var(--blue-cyan)); }
+        .fluid-toggle.active { background: var(--accent); }
 
         .fluid-knob {
             position: absolute;
-            top: 3px;
-            right: 3px;
-            width: 18px;
-            height: 18px;
-            background: white;
+            top: 2px;
+            right: 2px;
+            width: 15px;
+            height: 15px;
+            background: #FFFFFF;
+            border: 1.5px solid var(--border);
             border-radius: 50%;
-            transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: 0.25s ease;
         }
-        .fluid-toggle.active .fluid-knob { right: 27px; }
+        .fluid-toggle.active .fluid-knob { right: 24px; }
 
-        .hero-card {
-            background: linear-gradient(145deg, rgba(15, 29, 61, 0.75), rgba(8, 17, 38, 0.86));
-            backdrop-filter: blur(18px);
-            border: 1px solid rgba(56, 189, 248, 0.32);
-            border-radius: 34px;
-            padding: 42px 28px;
-            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-            animation: fadeUpHero 0.9s ease-out forwards;
-            position: relative;
-            overflow: visible;
-        }
-
-        .social-notif-badge {
-            position: absolute;
-            background: rgba(10, 20, 44, 0.92);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(56, 189, 248, 0.45);
-            padding: 7px 14px;
-            border-radius: 50px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--text-main);
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-            pointer-events: none;
-            z-index: 5;
-        }
-        .notif-top-right { top: -16px; right: 26px; animation: bobNotif1 3.8s ease-in-out infinite; }
-        .notif-bottom-left { bottom: -16px; left: 26px; border-color: rgba(244, 63, 94, 0.5); animation: bobNotif2 4.2s ease-in-out infinite; }
-
-        @keyframes bobNotif1 { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
-        @keyframes bobNotif2 { 0%, 100% { transform: translateY(0) rotate(2deg); } 50% { transform: translateY(7px) rotate(-1deg); } }
-
-        .social-platforms-strip { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-
-        .platform-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(5, 11, 26, 0.72);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            padding: 5px 13px;
-            border-radius: 50px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: #CBD5E1;
-            transition: transform 0.25s, border-color 0.25s;
-        }
-        .platform-chip:hover { transform: translateY(-3px); border-color: var(--blue-cyan); }
-        .platform-chip i.fa-tiktok { color: #22D3EE; }
-        .platform-chip i.fa-instagram { color: #F43F5E; }
-        .platform-chip i.fa-youtube { color: #EF4444; }
-        .platform-chip i.fa-bullhorn { color: #F59E0B; }
+        .social-platforms-strip { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .platform-chip { font-size: 0.82rem; font-weight: 700; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
+        .platform-chip i { color: var(--accent); }
 
         .hero-title {
-            font-size: clamp(2rem, 5.2vw, 3.35rem);
-            line-height: 1.25;
-            max-width: 860px;
-            margin: 0 auto 16px;
-            transition: opacity 0.25s ease, transform 0.25s ease;
+            font-size: clamp(2.15rem, 4.9vw, 3.55rem);
+            line-height: 1.24;
+            max-width: 820px;
+            margin-bottom: 18px;
+            transition: opacity 0.2s ease;
         }
-        body.en .hero-title { font-size: clamp(1.75rem, 4.5vw, 2.75rem); }
+        .hero-title .accent-word { color: var(--accent); }
 
-        .gradient-text {
-            background: linear-gradient(120deg, var(--blue-electric), var(--blue-cyan), var(--amber-warm), var(--social-pink));
-            background-size: 220% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: textShimmer 4s linear infinite;
+        .hero-desc {
+            font-size: clamp(1rem, 2vw, 1.12rem);
+            color: var(--text-muted);
+            max-width: 650px;
+            margin-bottom: 32px;
+            line-height: 1.8;
         }
-        @keyframes textShimmer { to { background-position: 220% center; } }
 
-        .hero-desc { font-size: clamp(0.96rem, 2.5vw, 1.12rem); color: var(--text-muted); max-width: 680px; margin: 0 auto 28px; }
-        .hero-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .hero-buttons { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
-        .magnetic-btn {
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, box-shadow 0.3s ease;
-        }
-        .magnetic-btn::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
-            transform: skewX(-25deg);
-            animation: btnShine 4.5s infinite;
-        }
-        @keyframes btnShine { 0%, 75% { left: -100%; } 100% { left: 160%; } }
-
-        .btn-smooth-primary {
-            background: var(--amber-warm);
-            color: #050B1A;
+        .btn-primary {
+            background: var(--accent);
+            color: #FFFFFF;
             padding: 13px 26px;
-            border-radius: 100px;
+            border-radius: var(--radius-sm);
             text-decoration: none;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 9px;
-            border: none;
+            border: 2px solid var(--border);
+            box-shadow: 4px 4px 0 var(--border);
             cursor: pointer;
             font-family: inherit;
-            font-size: 0.95rem;
-            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.28);
+            font-size: 0.94rem;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
         }
-        .btn-smooth-primary:hover { background: #FBBF24; box-shadow: 0 12px 30px rgba(245, 158, 11, 0.45); }
+        .btn-primary:hover {
+            background: var(--text);
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--accent);
+        }
+        .btn-primary:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--border);
+        }
 
-        .btn-smooth-glass {
-            background: rgba(56, 189, 248, 0.14);
-            border: 1px solid var(--glass-border);
-            color: var(--text-main);
+        .btn-secondary {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            box-shadow: 4px 4px 0 var(--border);
+            color: var(--text);
             padding: 13px 24px;
-            border-radius: 100px;
+            border-radius: var(--radius-sm);
             text-decoration: none;
             font-weight: 700;
             display: inline-flex;
@@ -526,367 +352,331 @@
             gap: 9px;
             cursor: pointer;
             font-family: inherit;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
         }
-        .btn-smooth-glass:hover { border-color: var(--blue-cyan); background: rgba(34, 211, 238, 0.22); }
+        .btn-secondary:hover {
+            background: var(--surface-soft);
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--border);
+        }
 
-        /* Infinite Marquee Ticker */
+        /* Tilted Bold Marquee */
         .marquee-wrapper {
-            margin: 18px 0 28px;
-            padding: 12px 0;
-            background: linear-gradient(90deg, rgba(37, 99, 235, 0.24), rgba(34, 211, 238, 0.2), rgba(244, 63, 94, 0.14));
-            backdrop-filter: blur(8px);
-            border-top: 1px solid rgba(56, 189, 248, 0.28);
-            border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+            margin: 16px 0 40px;
+            padding: 14px 0;
+            background: #111111;
+            border-top: 2px solid #111111;
+            border-bottom: 2px solid #111111;
             transform: rotate(-1deg) scale(1.02);
             overflow: hidden;
             white-space: nowrap;
         }
-        .marquee-track { display: inline-flex; gap: 30px; animation: marqueeScroll 22s linear infinite; }
+        .marquee-track { display: inline-flex; gap: 36px; animation: marqueeScroll 24s linear infinite; }
         .marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
-        .marquee-item { font-size: clamp(1.15rem, 3.5vw, 1.45rem); color: var(--blue-cyan); display: inline-flex; align-items: center; gap: 12px; }
-        .marquee-dot { color: var(--amber-warm); font-size: 1rem; }
+        .marquee-item { font-size: 1.02rem; font-weight: 700; letter-spacing: 0.08em; color: #F7F6F2; display: inline-flex; align-items: center; gap: 18px; }
+        .marquee-dot { color: var(--accent); font-size: 0.85rem; }
 
         @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(50%); } }
-        html[dir="ltr"] .marquee-track { animation: marqueeScrollLtr 22s linear infinite; }
+        html[dir="ltr"] .marquee-track { animation: marqueeScrollLtr 24s linear infinite; }
         @keyframes marqueeScrollLtr { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
         /* Bento Grid */
-        .bento-section { padding: 14px 0 32px; }
-        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+        .bento-section { padding: 12px 0 48px; }
+        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
 
-        .glass-card { background: var(--glass-bg); backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: 28px; padding: 24px; }
-        .glass-card:hover { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4); }
+        .card {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            box-shadow: 5px 5px 0 var(--border);
+            border-radius: var(--radius-md);
+            padding: 26px;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+        .card-stat:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0 var(--accent);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: #111111;
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
 
         .card-story { grid-column: span 7; display: flex; flex-direction: column; justify-content: space-between; }
 
-        .soft-pill-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(56, 189, 248, 0.15);
-            color: var(--blue-electric);
-            padding: 5px 13px;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            width: fit-content;
-            margin-bottom: 10px;
-        }
-
         .caption-bubble {
-            background: rgba(5, 11, 26, 0.68);
-            border-radius: 18px;
-            padding: 14px 18px;
-            margin: 12px 0;
-            min-height: 60px;
+            background: var(--accent-soft);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            margin: 16px 0;
+            min-height: 74px;
             display: flex;
             align-items: center;
-            font-size: 1.04rem;
+            font-size: 1.05rem;
             font-weight: 700;
-            color: var(--amber-warm);
-            transition: transform 0.25s ease, opacity 0.25s ease;
+            color: var(--text);
+            transition: opacity 0.2s ease;
         }
 
         .fluid-player {
             display: flex;
             align-items: center;
-            gap: 12px;
-            background: rgba(5, 11, 26, 0.78);
-            padding: 9px 16px;
-            border-radius: 100px;
-            border: 1px solid var(--glass-border);
+            gap: 14px;
+            background: var(--bg);
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border);
         }
 
         .play-circle {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--blue-electric);
-            color: var(--bg-dark);
-            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            background: var(--accent);
+            color: #FFFFFF;
+            border: 2px solid var(--border);
             cursor: pointer;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: background 0.15s;
         }
-        .play-circle:hover { transform: scale(1.12); background: var(--blue-cyan); }
+        .play-circle:hover { background: var(--text); }
 
-        .wave-bars { display: flex; align-items: center; gap: 4px; height: 24px; flex-grow: 1; }
-        .bar { width: 4px; height: 8px; background: rgba(56, 189, 248, 0.35); border-radius: 10px; }
-        .wave-bars.playing .bar { background: var(--blue-cyan); animation: smoothWave 0.6s infinite alternate; }
-        .bar:nth-child(2n) { animation-delay: 0.15s; height: 16px; }
-        .bar:nth-child(3n) { animation-delay: 0.3s; height: 22px; }
-        @keyframes smoothWave { 0% { height: 6px; } 100% { height: 24px; } }
+        .wave-bars { display: flex; align-items: center; gap: 4px; height: 22px; flex-grow: 1; }
+        .bar { width: 3px; height: 6px; background: #C9C6BA; border-radius: 4px; }
+        .wave-bars.playing .bar { background: var(--accent); animation: smoothWave 0.6s infinite alternate; }
+        .bar:nth-child(2n) { animation-delay: 0.15s; height: 14px; }
+        .bar:nth-child(3n) { animation-delay: 0.3s; height: 20px; }
+        @keyframes smoothWave { 0% { height: 5px; } 100% { height: 22px; } }
 
-        /* Reels Viewfinder Portrait Card */
-        .card-photo { grid-column: span 5; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; }
-        .viewfinder-hud { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 10px; padding: 0 6px; }
-
-        .rec-indicator {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: #FCA5A5;
-            background: rgba(239, 68, 68, 0.15);
-            padding: 3px 10px;
-            border-radius: 50px;
-            border: 1px solid rgba(239, 68, 68, 0.35);
-        }
-        .rec-indicator .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red-panic); animation: blinkRec 1s infinite; }
+        /* Portrait Card */
+        .card-photo { grid-column: span 5; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 
         .portrait-wrapper {
-            width: 175px;
-            height: 175px;
+            width: 158px;
+            height: 158px;
             border-radius: 50%;
-            padding: 5px;
-            background: linear-gradient(135deg, var(--blue-electric), var(--blue-cyan), var(--amber-warm), var(--social-pink));
-            box-shadow: 0 12px 35px rgba(34, 211, 238, 0.35);
-            margin-bottom: 14px;
-            animation: floatAvatar 4.5s ease-in-out infinite;
-            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--border);
+            box-shadow: 5px 5px 0 var(--accent);
+            margin-bottom: 16px;
+            background: var(--surface-soft);
         }
-        .portrait-wrapper::before {
-            content: '';
-            position: absolute;
-            inset: -7px;
-            border-radius: 50%;
-            border: 1.5px dashed rgba(34, 211, 238, 0.45);
-            animation: spinSlowRing 14s linear infinite;
-            pointer-events: none;
-        }
-        @keyframes spinSlowRing { to { transform: rotate(360deg); } }
-        @keyframes floatAvatar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-
-        .portrait-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 50%; display: block; background: #0A1326; }
+        .portrait-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
 
         /* Stats Cards */
-        .card-stat { grid-column: span 4; text-align: center; position: relative; overflow: hidden; }
-        .card-stat::before {
-            content: '';
-            position: absolute;
-            top: -40%;
-            left: -20%;
-            width: 140%;
-            height: 80%;
-            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.08), transparent 70%);
-            pointer-events: none;
+        .card-stat { grid-column: span 4; text-align: start; }
+        .stat-value {
+            font-size: 2.35rem;
+            color: var(--text);
+            margin: 2px 0 6px;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
         }
-        .stat-value { font-size: 2.35rem; margin: 6px 0 8px; display: inline-block; position: relative; font-variant-numeric: tabular-nums; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
-        .card-stat:hover .stat-value { transform: scale(1.06); }
-        body.en .stat-value { font-size: 1.9rem; }
 
-        .metallic-cyan { background: linear-gradient(180deg, #FFFFFF 0%, #BAE6FD 32%, #38BDF8 62%, #0284C7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.42)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.25)); }
-        .metallic-gold { background: linear-gradient(180deg, #FFFBEB 0%, #FDE68A 32%, #F59E0B 64%, #B45309 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 14px rgba(245, 158, 11, 0.42)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.25)); }
-        .metallic-purple { background: linear-gradient(180deg, #FAF5FF 0%, #E9D5FF 32%, #C084FC 64%, #7E22CE 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 14px rgba(192, 132, 252, 0.42)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.25)); }
+        /* Section Header */
+        .section-title-area { text-align: start; margin-bottom: 26px; }
+        .section-title-area h2 { font-size: clamp(1.9rem, 3.8vw, 2.5rem); margin-bottom: 4px; }
+        .section-title-area p { color: var(--text-muted); font-size: 0.96rem; max-width: 600px; }
 
-        /* Clients & Agencies Logos Showcase */
-        .clients-section { padding: 20px 0 36px; }
+        /* Clients & Agencies */
+        .clients-section { padding: 24px 0 52px; }
         .clients-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 
         .agency-card {
-            background: linear-gradient(155deg, rgba(15, 29, 61, 0.78), rgba(7, 15, 34, 0.88));
-            backdrop-filter: blur(18px);
-            border: 1px solid var(--glass-border);
-            border-radius: 30px;
-            padding: 24px 20px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            box-shadow: 5px 5px 0 var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
         }
-        .agency-card:hover { border-color: var(--blue-cyan); box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45); }
+        .agency-card:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--accent); }
 
-        .agency-header { display: flex; align-items: center; gap: 14px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid rgba(56, 189, 248, 0.16); }
+        .agency-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+            border-bottom: 1.5px solid var(--border-subtle);
+        }
 
         .agency-logo-box {
-            width: 58px;
-            height: 58px;
-            border-radius: 18px;
-            background: rgba(5, 11, 26, 0.9);
-            border: 1.5px solid rgba(56, 189, 248, 0.38);
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            border: 2px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
             flex-shrink: 0;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
         }
         .agency-logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 6px; display: block; }
-        .agency-logo-fallback { font-size: 1.45rem; color: var(--blue-cyan); display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+        .agency-logo-fallback { font-size: 1.25rem; color: var(--text); }
 
-        .agency-title-wrap h3 { font-size: 1.15rem; color: var(--text-main); line-height: 1.3; }
-        .agency-subtitle { font-size: 0.78rem; font-weight: 700; color: var(--blue-electric); }
+        .agency-title-wrap h3 { font-size: 1.05rem; line-height: 1.3; }
+        .agency-subtitle { font-size: 0.78rem; color: var(--accent); font-weight: 700; }
 
-        .logos-wall { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: auto; }
+        .logos-wall { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: auto; }
 
         .brand-logo-tile {
-            height: 76px;
-            border-radius: 18px;
-            background: rgba(255, 255, 255, 0.96);
-            border: 1.5px solid rgba(56, 189, 248, 0.3);
-            padding: 10px 14px;
+            height: 70px;
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            padding: 10px 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+            transition: transform 0.15s ease;
         }
-        .brand-logo-tile:hover { transform: translateY(-4px) scale(1.04); border-color: var(--amber-warm); box-shadow: 0 12px 26px rgba(34, 211, 238, 0.3); }
-        .brand-logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; transition: transform 0.3s ease; }
-        .brand-logo-tile:hover img { transform: scale(1.06); }
+        .brand-logo-tile:hover { transform: scale(1.04); }
+        .brand-logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 
-        /* Instant Hook Generator Section */
-        .generator-section { padding: 14px 0 32px; }
+        /* Hook Generator */
+        .generator-section { padding: 12px 0 52px; }
         .generator-card {
-            background: linear-gradient(145deg, rgba(15, 29, 61, 0.8), rgba(8, 17, 38, 0.9));
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-radius: 32px;
-            padding: 34px 22px;
-            text-align: center;
-            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.4);
+            background: var(--surface);
+            border: 2px solid var(--border);
+            box-shadow: 6px 6px 0 var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px 32px;
         }
-        .generator-card h2, .section-title-area h2 { font-size: clamp(1.95rem, 4.5vw, 2.45rem); margin-bottom: 8px; }
-        body.en .generator-card h2, body.en .section-title-area h2 { font-size: clamp(1.65rem, 4vw, 2rem); }
 
-        .generator-controls { display: flex; justify-content: center; gap: 12px; margin: 22px auto; max-width: 680px; flex-wrap: wrap; }
+        .generator-controls { display: flex; gap: 12px; margin: 22px 0; flex-wrap: wrap; }
 
         .niche-select {
-            background: rgba(5, 11, 26, 0.85);
-            border: 1px solid var(--glass-border);
-            color: var(--text-main);
-            padding: 13px 20px;
-            border-radius: 100px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            color: var(--text);
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
             font-family: inherit;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             font-weight: 700;
-            min-width: 230px;
+            min-width: 240px;
             outline: none;
             cursor: pointer;
-            transition: border-color 0.25s;
         }
-        .niche-select:hover, .niche-select:focus { border-color: var(--blue-cyan); }
 
-        .generate-btn {
-            background: linear-gradient(135deg, var(--blue-royal), var(--blue-cyan));
-            color: #050B1A;
-            border: none;
-            padding: 13px 26px;
-            border-radius: 100px;
-            font-family: inherit;
-            font-weight: 700;
-            font-size: 0.95rem;
-            cursor: pointer;
-            display: inline-flex;
+        .hook-output-box {
+            background: var(--accent-soft);
+            border: 2px solid var(--border);
+            box-shadow: 4px 4px 0 var(--accent);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 8px;
-            box-shadow: 0 8px 25px rgba(34, 211, 238, 0.3);
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .generated-hook-text {
+            font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.5;
+            flex: 1;
+            min-width: 240px;
+            transition: opacity 0.2s ease;
         }
 
-        .hook-output-box { max-width: 740px; margin: 0 auto; background: rgba(5, 11, 26, 0.75); border: 1px dashed rgba(56, 189, 248, 0.4); border-radius: 24px; padding: 22px 18px; transition: 0.3s; }
-        .generated-hook-text { font-size: clamp(1.06rem, 3vw, 1.3rem); font-weight: 700; color: var(--text-main); margin-bottom: 16px; line-height: 1.55; transition: opacity 0.2s ease, transform 0.2s ease; }
-
-        /* Portfolio Infinite Rotating Carousel */
-        .portfolio-section { padding: 24px 0 42px; overflow: hidden; }
-        .section-title-area { text-align: center; margin-bottom: 28px; padding: 0 18px; }
+        /* Portfolio Carousel */
+        .portfolio-section { padding: 24px 0 52px; overflow: hidden; }
 
         .portfolio-carousel-outer {
             position: relative;
             width: 100%;
             overflow: hidden;
-            padding: 12px 0;
-            mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+            padding: 12px 0 18px;
+            mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
         }
 
-        .portfolio-track { display: flex; gap: 20px; width: max-content; animation: scrollPortfolioRtl 55s linear infinite; }
-        html[dir="ltr"] .portfolio-track { animation: scrollPortfolioLtr 55s linear infinite; }
+        .portfolio-track { display: flex; gap: 20px; width: max-content; animation: scrollPortfolioRtl 56s linear infinite; }
+        html[dir="ltr"] .portfolio-track { animation: scrollPortfolioLtr 56s linear infinite; }
         .portfolio-carousel-outer:hover .portfolio-track { animation-play-state: paused; }
 
         @keyframes scrollPortfolioRtl { 0% { transform: translateX(50%); } 100% { transform: translateX(0); } }
         @keyframes scrollPortfolioLtr { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
 
         .smooth-clip {
-            width: 325px;
+            width: 320px;
             flex-shrink: 0;
-            background: var(--glass-bg);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--glass-border);
-            border-radius: 26px;
-            padding: 18px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            box-shadow: 5px 5px 0 var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
             cursor: pointer;
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
-        .smooth-clip:hover { border-color: var(--blue-cyan); transform: translateY(-6px) scale(1.02); box-shadow: 0 18px 40px rgba(34, 211, 238, 0.18); }
+        .smooth-clip:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--accent); }
 
         .clip-visual {
             height: 210px;
-            border-radius: 18px;
-            background: rgba(5, 11, 26, 0.85);
-            border: 1px dashed rgba(56, 189, 248, 0.3);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            border-radius: var(--radius-sm);
+            background: var(--surface-soft);
+            border: 1.5px solid var(--border);
             margin-bottom: 14px;
-            font-size: 1.9rem;
-            position: relative;
             overflow: hidden;
         }
-        .clip-visual img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 0.4s ease; }
-        .smooth-clip:hover .clip-visual img { transform: scale(1.05); }
-        .clip-visual::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            height: 3px;
-            width: 35%;
-            background: linear-gradient(90deg, var(--blue-cyan), var(--amber-warm));
-            transition: width 0.5s ease;
-        }
-        .smooth-clip:hover .clip-visual::after { width: 100%; }
+        .clip-visual img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 0.35s ease; }
+        .smooth-clip:hover .clip-visual img { transform: scale(1.04); }
 
-        /* =========================================================
-           CLIENT CHAT REVIEWS LAYOUT
-           ========================================================= */
-        .reviews-section { padding: 28px 0 70px; overflow: hidden; scroll-margin-top: 110px; }
+        .clip-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        /* Client Reviews Split Layout */
+        .reviews-section { padding: 24px 0 72px; scroll-margin-top: 84px; }
 
         .reviews-split {
             display: grid;
             grid-template-columns: 1.15fr 0.85fr;
             gap: 20px;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 18px;
             align-items: start;
         }
 
         .chat-window {
-            background: rgba(8, 17, 38, 0.88);
-            backdrop-filter: blur(18px);
-            border: 1px solid var(--glass-border);
-            border-radius: 30px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            box-shadow: 6px 6px 0 var(--border);
+            border-radius: var(--radius-md);
             overflow: hidden;
-            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.42);
             display: flex;
             flex-direction: column;
             height: 490px;
         }
 
         .chat-header {
-            background: rgba(15, 29, 61, 0.92);
-            border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+            background: #111111;
+            color: #FFFFFF;
             padding: 14px 20px;
             display: flex;
             align-items: center;
@@ -897,314 +687,229 @@
         .chat-header-info { display: flex; align-items: center; gap: 12px; }
 
         .chat-avatar-badge {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--blue-electric), var(--blue-cyan));
-            color: #050B1A;
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            background: var(--accent);
+            color: #FFFFFF;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.1rem;
+            font-size: 0.95rem;
             flex-shrink: 0;
         }
 
         .chat-online-dot {
             display: inline-block;
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
-            background: #34D399;
+            background: #4ADE80;
             margin-inline-end: 5px;
-            box-shadow: 0 0 8px #34D399;
         }
 
         .chat-messages-area {
             flex: 1;
-            padding: 18px;
+            padding: 20px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
             gap: 14px;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(56, 189, 248, 0.35) transparent;
+            background: var(--bg);
         }
-
-        .chat-messages-area::-webkit-scrollbar { width: 5px; }
-        .chat-messages-area::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 10px; }
 
         .chat-bubble {
             max-width: 88%;
-            background: linear-gradient(145deg, rgba(19, 36, 74, 0.92), rgba(12, 24, 52, 0.95));
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            border-radius: 20px 20px 20px 6px;
-            padding: 13px 16px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            box-shadow: 3px 3px 0 var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
             align-self: flex-start;
-            animation: bubblePop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
         }
-
-        html[dir="ltr"] .chat-bubble { border-radius: 20px 20px 6px 20px; }
 
         .chat-bubble.reply-me {
             align-self: flex-end;
-            background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(34, 211, 238, 0.2));
-            border-color: rgba(34, 211, 238, 0.45);
-            border-radius: 20px 20px 6px 20px;
-            max-width: 78%;
+            background: var(--accent-soft);
+            border-color: var(--border);
+            box-shadow: 3px 3px 0 var(--accent);
+            max-width: 82%;
         }
 
-        html[dir="ltr"] .chat-bubble.reply-me { border-radius: 20px 20px 20px 6px; }
+        .chat-sender-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+        .chat-sender-name { font-weight: 700; font-size: 0.88rem; color: var(--text); }
+        .chat-sender-brand { font-size: 0.76rem; color: var(--accent); font-weight: 600; }
+        .chat-msg-text { font-size: 0.92rem; line-height: 1.65; color: var(--text); }
+        .chat-msg-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 0.75rem; color: var(--text-muted); }
+        .chat-stars { color: var(--accent); letter-spacing: 1px; }
 
-        @keyframes bubblePop {
-            from { opacity: 0; transform: translateY(14px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+        /* Review Form */
+        .review-form-card {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            box-shadow: 6px 6px 0 var(--border);
+            border-radius: var(--radius-md);
+            padding: 28px 24px;
         }
 
-        .chat-sender-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 5px; }
-        .chat-sender-name { font-weight: 700; font-size: 0.88rem; color: var(--blue-cyan); }
-        .chat-sender-brand { font-size: 0.74rem; color: var(--text-muted); }
-        .chat-msg-text { font-size: 0.92rem; color: var(--text-main); line-height: 1.6; }
-        .chat-msg-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 0.75rem; }
-        .chat-stars { color: var(--amber-warm); letter-spacing: 1px; }
-        .chat-ticks { color: #38BDF8; font-size: 0.78rem; }
-
-        /* Submit Review Form Card */
-        .submit-review-wrap { max-width: 100%; margin: 0; padding: 0; }
-        .review-form-card { background: var(--glass-bg); backdrop-filter: blur(18px); border: 1px solid var(--glass-border); border-radius: 30px; padding: 28px 20px; text-align: center; }
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; text-align: start; }
+        .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
 
         .form-input, .form-textarea {
             width: 100%;
-            background: rgba(5, 11, 26, 0.88);
-            border: 1px solid var(--glass-border);
-            color: var(--text-main);
-            padding: 12px 16px;
-            border-radius: 16px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            color: var(--text);
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
             font-family: inherit;
             font-size: 0.94rem;
             outline: none;
-            transition: border-color 0.25s;
         }
-        .form-input:focus, .form-textarea:focus { border-color: var(--blue-cyan); }
-        .form-full { grid-column: span 2; }
+        .form-input:focus, .form-textarea:focus { background: var(--surface); box-shadow: 3px 3px 0 var(--accent); }
 
-        .star-picker { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px 0; font-size: 1.5rem; cursor: pointer; }
-        .star-picker span { color: #475569; transition: transform 0.2s, color 0.2s; }
-        .star-picker span.active { color: var(--amber-warm); transform: scale(1.15); }
+        .star-picker { display: flex; align-items: center; gap: 6px; margin: 14px 0 4px; font-size: 1.45rem; cursor: pointer; }
+        .star-picker span { color: #D5D2C8; transition: color 0.15s; }
+        .star-picker span.active { color: var(--accent); }
 
-        .form-status-msg { margin-top: 14px; font-weight: 700; font-size: 0.92rem; color: var(--blue-cyan); display: none; }
+        .form-status-msg { margin-top: 12px; font-weight: 700; font-size: 0.88rem; color: var(--accent); display: none; }
 
         /* Lightbox */
-        .lightbox { position: fixed; inset: 0; background: rgba(5, 11, 26, 0.92); backdrop-filter: blur(12px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .lightbox { position: fixed; inset: 0; background: rgba(17, 17, 17, 0.92); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px; }
         .lightbox.open { display: flex; }
-        .lightbox img { max-width: 94%; max-height: 85vh; border-radius: 18px; border: 2px solid var(--blue-cyan); }
+        .lightbox img { max-width: 94%; max-height: 88vh; border-radius: var(--radius-sm); border: 2px solid #FFFFFF; background: #FFFFFF; }
 
-        /* Panic Overlay (Fixed for Mobile & Desktop) */
+        /* Panic Overlay (Fixed Mobile + Neo-Brutalist) */
         .panic-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            top: 0; left: 0; right: 0; bottom: 0;
             width: 100vw;
             height: 100vh;
             height: 100dvh;
-            background: radial-gradient(circle at center, rgba(15, 29, 61, 0.92), rgba(5, 11, 26, 0.98));
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background: rgba(17, 17, 17, 0.84);
             z-index: 99999;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 16px;
-            box-sizing: border-box;
             overflow: hidden;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.45s ease;
+            transition: opacity 0.35s ease;
         }
         .panic-overlay.visible { opacity: 1; pointer-events: all; }
 
-        body.destroyed {
-            overflow: hidden !important;
-            position: fixed;
-            width: 100%;
-            height: 100dvh;
-        }
+        body.destroyed { overflow: hidden !important; position: fixed; width: 100%; height: 100dvh; }
 
         .panic-modal {
             width: 100%;
-            max-width: 480px;
+            max-width: 460px;
             max-height: 90dvh;
             overflow-y: auto;
-            box-sizing: border-box;
-            background: rgba(15, 29, 61, 0.98);
-            border: 2px solid var(--blue-cyan);
-            border-radius: 26px;
-            padding: 28px 20px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            box-shadow: 8px 8px 0 var(--accent);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
             text-align: center;
-            box-shadow: 0 25px 80px rgba(34, 211, 238, 0.25);
-            transform: scale(0.88);
-            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-            margin: 0 auto;
+            transform: scale(0.92);
+            transition: transform 0.35s ease;
         }
         .panic-overlay.visible .panic-modal { transform: scale(1); }
 
         .timeline-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(239, 68, 68, 0.18);
-            border: 1px solid rgba(239, 68, 68, 0.5);
-            color: #FCA5A5;
-            padding: 5px 14px;
-            border-radius: 50px;
-            font-size: 0.76rem;
+            display: inline-block;
+            font-size: 0.72rem;
             font-weight: 700;
-            margin-bottom: 12px;
-            letter-spacing: 1px;
+            letter-spacing: 0.08em;
+            color: #FFFFFF;
+            background: var(--danger);
+            border: 1.5px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 14px;
         }
-        .rec-dot { width: 8px; height: 8px; background: var(--red-panic); border-radius: 50%; animation: blinkRec 0.8s infinite; }
-        @keyframes blinkRec { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
 
-        .panic-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; align-items: center; }
+        .panic-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; align-items: center; }
+        .panic-wa-link { color: var(--accent); font-size: 0.9rem; font-weight: 700; text-decoration: none; }
+        .panic-wa-link:hover { text-decoration: underline; }
 
-        .rewind-btn {
-            background: linear-gradient(135deg, var(--blue-electric), var(--blue-cyan));
-            color: #050B1A;
-            border: none;
-            padding: 13px 28px;
-            border-radius: 100px;
-            font-family: inherit;
-            font-weight: 700;
-            font-size: 0.96rem;
-            cursor: pointer;
-            display: inline-flex;
+        footer {
+            background: #111111;
+            color: #F7F6F2;
+            padding: 26px 20px;
+            font-size: 0.88rem;
+        }
+        .footer-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
             align-items: center;
-            gap: 9px;
-            box-shadow: 0 10px 28px rgba(34, 211, 238, 0.35);
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            flex-wrap: wrap;
+            gap: 12px;
         }
-        .rewind-btn:hover { transform: scale(1.05); }
+        .footer-links { display: flex; gap: 18px; }
+        .footer-links a { color: #F7F6F2; text-decoration: none; font-weight: 600; }
+        .footer-links a:hover { color: var(--accent); }
 
-        .panic-wa-link { color: var(--amber-warm); font-size: 0.88rem; font-weight: 700; text-decoration: none; margin-top: 4px; transition: 0.2s; }
-        .panic-wa-link:hover { color: #FCD34D; text-decoration: underline; }
-
-        footer { text-align: center; padding: 20px 16px 32px; color: var(--text-muted); font-size: 0.84rem; }
-
-        /* =========================================================
-           MOBILE OPTIMIZATION (Phones < 900px)
-           ========================================================= */
+        /* Mobile */
         @media (max-width: 900px) {
-            .nav-wrapper { top: 10px; padding: 0 10px; }
-            .floating-nav { border-radius: 24px; padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 8px; }
-            .nav-top-row { width: 100%; justify-content: space-between; }
-            .brand-pill { font-size: 1.18rem; }
+            .floating-nav { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 16px; }
+            .nav-top-row { width: 100%; }
             .nav-utility-mobile { display: flex; align-items: center; gap: 6px; }
             .nav-utility-desktop { display: none; }
-            .nav-actions { width: 100%; overflow-x: auto; justify-content: flex-start; flex-wrap: nowrap; padding-bottom: 2px; scrollbar-width: none; -ms-overflow-style: none; }
+            .nav-actions { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
             .nav-actions::-webkit-scrollbar { display: none; }
-            .nav-quiz-pill, .nav-video-pill, .nav-link-pill { padding: 6px 12px; font-size: 0.75rem; flex-shrink: 0; }
-            .panic-pill, .lang-pill { padding: 5px 11px; font-size: 0.74rem; }
 
-            .hero { padding: 28px 0 22px; }
-            .hook-capsule { padding: 6px 12px; gap: 8px; margin-bottom: 18px; }
-            .switch-text { font-size: 0.75rem; }
-            .fluid-toggle { width: 42px; height: 22px; }
-            .fluid-knob { width: 16px; height: 16px; }
-            .fluid-toggle.active .fluid-knob { right: 23px; }
-            .hero-card { border-radius: 26px; padding: 32px 16px 30px; }
-            .social-notif-badge { font-size: 0.7rem; padding: 5px 11px; }
-            .notif-top-right { right: 12px; top: -13px; }
-            .notif-bottom-left { left: 12px; bottom: -13px; }
-            .platform-chip { font-size: 0.72rem; padding: 4px 10px; }
-            .hero-buttons { flex-direction: column; width: 100%; gap: 10px; }
-            .hero-buttons a { width: 100%; padding: 13px 20px; font-size: 0.92rem; }
+            .hero { padding: 28px 0 24px; }
+            .hero-card { padding: 28px 20px; box-shadow: 5px 5px 0 var(--border); }
+            .hero-buttons { flex-direction: column; width: 100%; }
+            .hero-buttons a { width: 100%; }
 
             .card-story, .card-photo, .card-stat { grid-column: span 12; }
-            .glass-card { padding: 20px 18px; border-radius: 24px; }
-            .portrait-wrapper { width: 155px; height: 155px; }
+            .clients-grid { grid-template-columns: 1fr; }
+            .generator-card { padding: 26px 20px; }
+            .generator-controls { flex-direction: column; }
+            .niche-select, .generator-controls .btn-primary { width: 100%; min-width: unset; }
+            .hook-output-box { flex-direction: column; align-items: stretch; }
 
-            .clients-grid { grid-template-columns: 1fr; gap: 14px; }
-            .agency-card { padding: 20px 16px; border-radius: 24px; }
-            .agency-logo-box { width: 52px; height: 52px; }
-            .brand-logo-tile { height: 68px; }
-
-            .generator-card { padding: 28px 16px; border-radius: 26px; }
-            .generator-controls { flex-direction: column; gap: 10px; }
-            .niche-select, .generate-btn { width: 100%; min-width: unset; }
-            .hook-output-box { padding: 18px 14px; }
-            .hook-output-box .btn-smooth-primary { width: 100%; font-size: 0.88rem; padding: 12px 16px; }
-
-            .smooth-clip { width: 275px; padding: 15px; border-radius: 22px; }
-            .clip-visual { height: 185px; }
-
-            .reviews-split { grid-template-columns: 1fr; padding: 0 14px; }
-            .chat-window { height: 420px; }
-            .chat-bubble { max-width: 94%; }
-            .form-grid { grid-template-columns: 1fr; gap: 10px; }
-            .form-full { grid-column: span 1; }
-            .review-form-card { padding: 24px 16px; border-radius: 24px; }
-            #revSubmitBtn { width: 100%; }
-            .custom-cursor-pill { display: none !important; }
-
-            .panic-modal { padding: 24px 16px; border-radius: 22px; }
-            .panic-modal h2 { font-size: 1.55rem !important; line-height: 1.3; }
-            .panic-modal p { font-size: 0.9rem !important; line-height: 1.6; }
-            .rewind-btn { width: 100%; justify-content: center; padding: 12px 20px; font-size: 0.9rem; }
-            .panic-wa-link { font-size: 0.84rem; text-align: center; }
+            .smooth-clip { width: 275px; }
+            .reviews-split { grid-template-columns: 1fr; }
+            .chat-window { height: 400px; }
+            .panic-modal { padding: 24px 18px; }
+            .panic-modal h2 { font-size: 1.55rem !important; }
+            .footer-inner { flex-direction: column; text-align: center; }
         }
     </style>
 </head>
 <body>
 
-    <!-- 3D Neon Particle PLAY Intro (Plays once per session) -->
+    <!-- 3D Particle PLAY Intro (Plays once per session) -->
     <div id="particleIntroOverlay" onclick="triggerIntroExplosion()">
         <canvas id="introParticleCanvas"></canvas>
     </div>
 
-    <div class="ambient-glow"></div>
-    <canvas id="socialCanvas"></canvas>
-    <div class="custom-cursor-pill" id="cursorPill">WATCH ▶</div>
-
-    <!-- Header -->
+    <!-- Navbar -->
     <div class="nav-wrapper destructible">
         <nav class="floating-nav">
             <div class="nav-top-row">
                 <a href="#" class="brand-pill">
-                    <span class="pulse-orb"></span>
+                    <span class="brand-dot"></span>
                     <span data-ar="عبدالرحمن خالد" data-en="Abdelrahman Khaled">عبدالرحمن خالد</span>
                 </a>
 
                 <div class="nav-utility-mobile">
-                    <button class="panic-pill" onclick="triggerPanic()">
-                        ⚠️ <span data-ar="إياك تدوس" data-en="Don't Click">إياك تدوس</span>
-                    </button>
+                    <button class="panic-pill" onclick="triggerPanic()" data-ar="إياك تدوس" data-en="Don't Click">إياك تدوس</button>
                     <button class="lang-pill" onclick="toggleLanguage()" id="langBtnMobile">EN</button>
                 </div>
             </div>
 
             <div class="nav-actions">
-                <a href="quiz.html" target="_blank" class="nav-quiz-pill">
-                    <span>🎯</span>
-                    <span data-ar="اختبر نفسك" data-en="Marketing Quiz">اختبر نفسك</span>
-                </a>
+                <a href="quiz.html" target="_blank" class="nav-link" data-ar="اختبر نفسك" data-en="Quiz">اختبر نفسك</a>
+                <a href="https://drive.google.com/drive/folders/1RjQhaHIMNksbDKdtkSSdG3Oh7-be91IM?usp=drive_link" target="_blank" class="nav-link" data-ar="أعمال المونتاج" data-en="Video Work">أعمال المونتاج</a>
+                <a href="#reviews-section" class="nav-link" data-ar="آراء العملاء" data-en="Reviews">آراء العملاء</a>
 
-                <a href="https://drive.google.com/drive/folders/1RjQhaHIMNksbDKdtkSSdG3Oh7-be91IM?usp=drive_link" target="_blank" class="nav-video-pill">
-                    <span>🎬</span>
-                    <span data-ar="فيديوهات ومونتاج" data-en="Video Portfolio">فيديوهات ومونتاج</span>
-                </a>
-
-                <a href="#reviews-section" class="nav-link-pill">
-                    <span>💬</span>
-                    <span data-ar="كلام العملاء" data-en="Reviews">كلام العملاء</span>
-                </a>
-
-                <button class="panic-pill nav-utility-desktop" onclick="triggerPanic()">
-                    ⚠️ <span data-ar="إياك تدوس هنا" data-en="Don't Click">إياك تدوس هنا</span>
-                </button>
-
+                <button class="panic-pill nav-utility-desktop" onclick="triggerPanic()" data-ar="إياك تدوس هنا" data-en="Don't Click">إياك تدوس هنا</button>
                 <button class="lang-pill nav-utility-desktop" onclick="toggleLanguage()" id="langBtn">EN</button>
             </div>
         </nav>
@@ -1212,47 +917,40 @@
 
     <!-- Hero -->
     <section class="container hero">
-        <div class="hook-capsule destructible">
-            <span class="switch-text" data-ar="بوست عادي" data-en="Plain Ad">بوست عادي</span>
-            <div class="fluid-toggle active" id="hookToggle" onclick="toggleHookMode()">
-                <div class="fluid-knob"></div>
-            </div>
-            <span class="switch-text" style="color: var(--blue-cyan);" data-ar="كلام يوقف السكرول" data-en="Stops the Scroll">كلام يوقف السكرول</span>
-        </div>
+        <div class="hero-card destructible">
+            <div class="hero-top-bar">
+                <div class="hook-capsule">
+                    <span class="switch-text" data-ar="بوست عادي" data-en="Plain Ad">بوست عادي</span>
+                    <div class="fluid-toggle active" id="hookToggle" onclick="toggleHookMode()">
+                        <div class="fluid-knob"></div>
+                    </div>
+                    <span class="switch-text highlight" data-ar="كلام يوقف السكرول" data-en="Stops the Scroll">كلام يوقف السكرول</span>
+                </div>
 
-        <div class="hero-card tilt-card destructible">
-            <div class="social-notif-badge notif-top-right">
-                <span style="color: #F43F5E;">❤️</span>
-                <span id="liveNotif1">+48.5K Views • 3s Hook</span>
-            </div>
-            <div class="social-notif-badge notif-bottom-left">
-                <span>🔥</span>
-                <span id="liveNotif2">Retention 78%</span>
-            </div>
-
-            <div class="social-platforms-strip">
-                <span class="platform-chip"><i class="fa-brands fa-tiktok"></i> TikTok</span>
-                <span class="platform-chip"><i class="fa-brands fa-instagram"></i> Instagram Reels</span>
-                <span class="platform-chip"><i class="fa-brands fa-youtube"></i> Shorts</span>
-                <span class="platform-chip"><i class="fa-solid fa-bullhorn"></i> Ad Copy</span>
+                <div class="social-platforms-strip">
+                    <span class="platform-chip"><i class="fa-brands fa-tiktok"></i> TikTok</span>
+                    <span class="platform-chip"><i class="fa-brands fa-instagram"></i> Reels</span>
+                    <span class="platform-chip"><i class="fa-brands fa-youtube"></i> Shorts</span>
+                    <span class="platform-chip"><i class="fa-solid fa-pen-nib"></i> Copywriting</span>
+                </div>
             </div>
 
             <h1 class="hero-title" id="heroHeadline">
-                السر مش في المكونات.. <span class="gradient-text">السر في الحكاية</span> اللي بتوقف الناس من أول 3 ثواني!
+                السر مش في المكونات.. <span class="accent-word">السر في الحكاية</span> اللي بتوقف الناس من أول 3 ثواني!
             </h1>
             <p class="hero-desc" id="heroSubtext">
                 أنا عبدالرحمن خالد. بكتب كوبي وسكريبتات ريلز بالعامية المصرية والسعودية وبمنتج فيديوهات قصيرة بتشد عين المشاهد وتخليه يكمل للآخر ويطلب.
             </p>
             <div class="hero-buttons">
-                <a href="https://wa.me/201118184864" target="_blank" class="btn-smooth-primary magnetic-btn">
+                <a href="https://wa.me/201118184864" target="_blank" class="btn-primary">
                     <i class="fa-brands fa-whatsapp"></i>
-                    <span data-ar="كلمني نبدأ شغل" data-en="Let's Talk">كلمني نبدأ شغل</span>
+                    <span data-ar="كلمني نبدأ شغل" data-en="Start a Project">كلمني نبدأ شغل</span>
                 </a>
-                <a href="https://drive.google.com/drive/folders/1RjQhaHIMNksbDKdtkSSdG3Oh7-be91IM?usp=drive_link" target="_blank" class="btn-smooth-glass magnetic-btn" style="border-color: rgba(245, 158, 11, 0.45);">
-                    <i class="fa-solid fa-film" style="color: var(--amber-warm);"></i>
+                <a href="https://drive.google.com/drive/folders/1RjQhaHIMNksbDKdtkSSdG3Oh7-be91IM?usp=drive_link" target="_blank" class="btn-secondary">
+                    <i class="fa-solid fa-film"></i>
                     <span data-ar="شوف شغل المونتاج" data-en="Video Editing Folder">شوف شغل المونتاج</span>
                 </a>
-                <a href="https://www.tiktok.com/@abdalrahman.mkt?_r=1&_t=ZS-9BxOUyq5vbY" target="_blank" class="btn-smooth-glass magnetic-btn">
+                <a href="https://www.tiktok.com/@abdalrahman.mkt?_r=1&_t=ZS-9BxOUyq5vbY" target="_blank" class="btn-secondary">
                     <i class="fa-brands fa-tiktok"></i>
                     <span data-ar="حسابي على تيك توك" data-en="My TikTok">حسابي على تيك توك</span>
                 </a>
@@ -1260,7 +958,7 @@
         </div>
     </section>
 
-    <!-- Infinite Marquee Ticker -->
+    <!-- Tilted Bold Marquee -->
     <div class="marquee-wrapper destructible">
         <div class="marquee-track">
             <span class="marquee-item">REELS & TIKTOK <span class="marquee-dot">✦</span></span>
@@ -1279,9 +977,9 @@
     <!-- Bento Grid -->
     <section class="container bento-section">
         <div class="bento-grid">
-            <div class="glass-card card-story tilt-card reveal-item destructible">
+            <div class="card card-story reveal-item destructible">
                 <div>
-                    <span class="soft-pill-tag" data-ar="في 15 ثانية" data-en="In 15 Seconds">في 15 ثانية</span>
+                    <span class="eyebrow" data-ar="في 15 ثانية" data-en="In 15 Seconds">في 15 ثانية</span>
                     <h3 data-ar="إزاي بشتغل؟ اضغط Play وشوف" data-en="How I Work? Hit Play">إزاي بشتغل؟ اضغط Play وشوف</h3>
                 </div>
 
@@ -1290,7 +988,7 @@
                 </div>
 
                 <div class="fluid-player">
-                    <button class="play-circle" onclick="playBioCaptions()" id="playBioBtn">
+                    <button class="play-circle" onclick="playBioCaptions()" id="playBioBtn" aria-label="Play story">
                         <i class="fa-solid fa-play"></i>
                     </button>
                     <div class="wave-bars" id="waveform">
@@ -1299,52 +997,47 @@
                         <div class="bar"></div><div class="bar"></div><div class="bar"></div>
                         <div class="bar"></div><div class="bar"></div><div class="bar"></div>
                     </div>
-                    <span style="font-size: 0.85rem; color: var(--blue-electric); font-weight: 700;">00:15</span>
+                    <span style="font-size: 0.82rem; color: var(--text); font-weight: 700;">00:15</span>
                 </div>
             </div>
 
-            <div class="glass-card card-photo tilt-card reveal-item destructible">
-                <div class="viewfinder-hud">
-                    <span class="rec-indicator"><span class="dot"></span> REC • 9:16</span>
-                    <span id="recTimer" style="color: var(--blue-cyan); font-family: monospace;">00:00:03</span>
-                </div>
+            <div class="card card-photo reveal-item destructible">
                 <div class="portrait-wrapper">
                     <img src="profile.jpg" alt="عبدالرحمن خالد" class="portrait-img" id="profileImg">
                 </div>
-                <h2 style="font-size: 1.85rem;" data-ar="عبدالرحمن خالد" data-en="Abdelrahman Khaled">عبدالرحمن خالد</h2>
-                <p style="color: var(--text-muted); font-size: 0.86rem; margin-top: 2px;" data-ar="كتابة محتوى • مونتاج ريلز • تدريب" data-en="Copywriting • Reels Editing • Training">كتابة محتوى • مونتاج ريلز • تدريب</p>
+                <h2 style="font-size: 1.55rem;" data-ar="عبدالرحمن خالد" data-en="Abdelrahman Khaled">عبدالرحمن خالد</h2>
+                <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 2px;" data-ar="كتابة محتوى · مونتاج ريلز · تدريب" data-en="Copywriting · Reels Editing · Training">كتابة محتوى · مونتاج ريلز · تدريب</p>
             </div>
 
-            <div class="glass-card card-stat tilt-card reveal-item destructible">
-                <span class="soft-pill-tag" data-ar="التسويق والمحتوى" data-en="Content & Copy">التسويق والمحتوى</span>
-                <div class="stat-value metallic-cyan stat-counter" data-type="year" data-target="2023" data-ar="من نوفمبر 2023" data-en="Since Nov 2023">من نوفمبر 2023</div>
+            <div class="card card-stat reveal-item destructible">
+                <span class="eyebrow" data-ar="التسويق والمحتوى" data-en="Content & Copy">التسويق والمحتوى</span>
+                <div class="stat-value stat-counter" data-type="year" data-target="2023" data-ar="من نوفمبر 2023" data-en="Since Nov 2023">من نوفمبر 2023</div>
                 <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="كتابة بوستات وسكريبتات بلغة الناس الحقيقية عشان يقتنعوا ويطلبوا." data-en="Posts and scripts written the way real people talk, so they actually buy.">كتابة بوستات وسكريبتات بلغة الناس الحقيقية عشان يقتنعوا ويطلبوا.</p>
             </div>
 
-            <div class="glass-card card-stat tilt-card reveal-item destructible">
-                <span class="soft-pill-tag" style="color: var(--amber-warm); background: rgba(245,158,11,0.15);" data-ar="المونتاج والريلز" data-en="Reels Editing">المونتاج والريلز</span>
-                <div class="stat-value metallic-gold stat-counter" data-type="number" data-target="8" data-ar="+8 شهور خبرة" data-en="8+ Months">+8 شهور خبرة</div>
+            <div class="card card-stat reveal-item destructible">
+                <span class="eyebrow" data-ar="المونتاج والريلز" data-en="Reels Editing">المونتاج والريلز</span>
+                <div class="stat-value stat-counter" data-type="number" data-target="8" data-ar="+8 شهور خبرة" data-en="8+ Months">+8 شهور خبرة</div>
                 <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="تقطيع سريع وصوت نضيف وألوان مظبوطة تليق بهوية البراند." data-en="Tight cuts, clean sound design, and color grading that fits the brand.">تقطيع سريع وصوت نضيف وألوان مظبوطة تليق بهوية البراند.</p>
             </div>
 
-            <div class="glass-card card-stat tilt-card reveal-item destructible">
-                <span class="soft-pill-tag" style="color: #C084FC; background: rgba(192,132,252,0.15);" data-ar="التدريب والورش" data-en="Workshops & Training">التدريب والورش</span>
-                <div class="stat-value metallic-purple stat-counter" data-type="number" data-target="30" data-ar="+30 ساعة تدريبية" data-en="30+ Hours">+30 ساعة تدريبية</div>
+            <div class="card card-stat reveal-item destructible">
+                <span class="eyebrow" data-ar="التدريب والورش" data-en="Workshops & Training">التدريب والورش</span>
+                <div class="stat-value stat-counter" data-type="number" data-target="30" data-ar="+30 ساعة تدريبية" data-en="30+ Hours">+30 ساعة تدريبية</div>
                 <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="أكتر من 30 ساعة تدريب عملي على الماركتينج والمهارات الحياتية." data-en="Over 30 hours leading practical marketing and soft-skills workshops.">أكتر من 30 ساعة تدريب عملي على الماركتينج والمهارات الحياتية.</p>
             </div>
         </div>
     </section>
 
-    <!-- Clients & Agencies Section (Logos Only - 4 slots each) -->
+    <!-- Clients & Agencies -->
     <section class="container clients-section destructible">
         <div class="section-title-area reveal-item">
-            <span class="soft-pill-tag">🤝 <span data-ar="العملاء والوكالات" data-en="Clients & Agencies">العملاء والوكالات</span></span>
+            <span class="eyebrow" data-ar="العملاء والوكالات" data-en="Clients & Agencies">العملاء والوكالات</span>
             <h2 data-ar="براندات وشركات اشتغلت معاها" data-en="Brands & Agencies I Worked With">براندات وشركات اشتغلت معاها</h2>
         </div>
 
         <div class="clients-grid">
-            <!-- 1. Al-Shater Agency -->
-            <div class="agency-card tilt-card reveal-item">
+            <div class="agency-card reveal-item">
                 <div class="agency-header">
                     <div class="agency-logo-box">
                         <img src="shater-logo.png" loading="lazy" alt="الشاطر إيجنسي" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -1355,7 +1048,6 @@
                         <span class="agency-subtitle" data-ar="من خلال الوكالة" data-en="Via Agency">من خلال الوكالة</span>
                     </div>
                 </div>
-
                 <div class="logos-wall">
                     <div class="brand-logo-tile"><img src="shater-brand1.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
                     <div class="brand-logo-tile"><img src="shater-brand2.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
@@ -1364,19 +1056,17 @@
                 </div>
             </div>
 
-            <!-- 2. Al-Helm For Media -->
-            <div class="agency-card tilt-card reveal-item">
+            <div class="agency-card reveal-item">
                 <div class="agency-header">
-                    <div class="agency-logo-box" style="border-color: rgba(245, 158, 11, 0.45);">
+                    <div class="agency-logo-box">
                         <img src="helm-logo.png" loading="lazy" alt="الحلم فور ميديا" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="agency-logo-fallback" style="display: none; color: var(--amber-warm);"><i class="fa-solid fa-clapperboard"></i></div>
+                        <div class="agency-logo-fallback" style="display: none;"><i class="fa-solid fa-clapperboard"></i></div>
                     </div>
                     <div class="agency-title-wrap">
                         <h3 data-ar="الحلم فور ميديا" data-en="Al-Helm For Media">الحلم فور ميديا</h3>
-                        <span class="agency-subtitle" style="color: var(--amber-warm);" data-ar="من خلال الوكالة" data-en="Via Media Agency">من خلال الوكالة</span>
+                        <span class="agency-subtitle" data-ar="من خلال الوكالة" data-en="Via Media Agency">من خلال الوكالة</span>
                     </div>
                 </div>
-
                 <div class="logos-wall">
                     <div class="brand-logo-tile"><img src="helm-brand1.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
                     <div class="brand-logo-tile"><img src="helm-brand2.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
@@ -1385,18 +1075,16 @@
                 </div>
             </div>
 
-            <!-- 3. Freelance Direct Clients -->
-            <div class="agency-card tilt-card reveal-item">
+            <div class="agency-card reveal-item">
                 <div class="agency-header">
-                    <div class="agency-logo-box" style="border-color: rgba(192, 132, 252, 0.45);">
-                        <div class="agency-logo-fallback" style="color: #C084FC;"><i class="fa-solid fa-rocket"></i></div>
+                    <div class="agency-logo-box">
+                        <div class="agency-logo-fallback"><i class="fa-solid fa-briefcase"></i></div>
                     </div>
                     <div class="agency-title-wrap">
                         <h3 data-ar="فري لانسر" data-en="Freelance">فري لانسر</h3>
-                        <span class="agency-subtitle" style="color: #C084FC;" data-ar="شغل مباشر" data-en="Direct Clients">شغل مباشر</span>
+                        <span class="agency-subtitle" data-ar="شغل مباشر" data-en="Direct Clients">شغل مباشر</span>
                     </div>
                 </div>
-
                 <div class="logos-wall">
                     <div class="brand-logo-tile"><img src="free-brand1.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
                     <div class="brand-logo-tile"><img src="free-brand2.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
@@ -1407,26 +1095,26 @@
         </div>
     </section>
 
-    <!-- Instant Hook Generator Section -->
+    <!-- Hook Generator -->
     <section class="container generator-section">
-        <div class="generator-card tilt-card reveal-item destructible">
-            <span class="soft-pill-tag">⚡ <span data-ar="جرب أسلوبي بنفسك" data-en="Try My Style Live">جرب أسلوبي بنفسك</span></span>
-            <h2 data-ar="مولّد الهُوكات" data-en="Hook Generator">مولّد الهُوكات</h2>
-            <p style="color: var(--text-muted); max-width: 580px; margin: 0 auto; font-size: 0.94rem;" data-ar="اختار مجالك وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية." data-en="Pick your niche and see real hooks I've written for brands in Egypt and Saudi Arabia.">
+        <div class="generator-card reveal-item destructible">
+            <span class="eyebrow" data-ar="جرب أسلوبي بنفسك" data-en="Try My Style Live">جرب أسلوبي بنفسك</span>
+            <h2 style="font-family: 'Lalezar', cursive; font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 2.4rem); margin-bottom: 4px;" data-ar="مولّد الهُوكات" data-en="Hook Generator">مولّد الهُوكات</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem;" data-ar="اختار مجالك وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية." data-en="Pick your niche and see real hooks I've written for brands in Egypt and Saudi Arabia.">
                 اختار مجالك وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية.
             </p>
 
             <div class="generator-controls">
                 <select id="nicheSelect" class="niche-select">
-                    <option value="bakery" data-ar="🥐 مخبوزات وحلويات (مصري)" data-en="🥐 Bakery & Sweets">🥐 مخبوزات وحلويات (مصري)</option>
-                    <option value="food" data-ar="🍲 أكل ومطاعم وورق عنب" data-en="🍲 Restaurants & Comfort Food">🍲 أكل ومطاعم وورق عنب</option>
-                    <option value="cafes" data-ar="🥤 كافيهات ومشروبات باردة" data-en="🥤 Cafes & Cold Drinks">🥤 كافيهات ومشروبات باردة</option>
-                    <option value="perfumes" data-ar="✨ عطور وبرفيوم (سعودي)" data-en="✨ Perfumes (Saudi Tone)">✨ عطور وبرفيوم (سعودي)</option>
-                    <option value="snacks" data-ar="🍿 نقنقة وسناكس وسهرات" data-en="🍿 Snacks & Late-Night Hangouts">🍿 نقنقة وسناكس وسهرات</option>
+                    <option value="bakery" data-ar="مخبوزات وحلويات (مصري)" data-en="Bakery & Sweets">مخبوزات وحلويات (مصري)</option>
+                    <option value="food" data-ar="أكل ومطاعم وورق عنب" data-en="Restaurants & Comfort Food">أكل ومطاعم وورق عنب</option>
+                    <option value="cafes" data-ar="كافيهات ومشروبات باردة" data-en="Cafes & Cold Drinks">كافيهات ومشروبات باردة</option>
+                    <option value="perfumes" data-ar="عطور وبرفيوم (سعودي)" data-en="Perfumes (Saudi Tone)">عطور وبرفيوم (سعودي)</option>
+                    <option value="snacks" data-ar="نقنقة وسناكس وسهرات" data-en="Snacks & Late-Night Hangouts">نقنقة وسناكس وسهرات</option>
                 </select>
 
-                <button class="generate-btn magnetic-btn" onclick="generateHook()">
-                    <span>⚡</span>
+                <button class="btn-primary" onclick="generateHook()">
+                    <i class="fa-solid fa-rotate-right"></i>
                     <span data-ar="هات هوك تاني" data-en="Another Hook">هات هوك تاني</span>
                 </button>
             </div>
@@ -1435,120 +1123,122 @@
                 <div class="generated-hook-text" id="hookOutput">
                     "15 نوع دانش متغرقين عسل في أفينا"
                 </div>
-                <a href="#" id="sendHookWa" target="_blank" class="btn-smooth-primary magnetic-btn">
+                <a href="#" id="sendHookWa" target="_blank" class="btn-primary">
                     <i class="fa-brands fa-whatsapp"></i>
-                    <span data-ar="عجبني الستايل.. يلا نشتغل سوا" data-en="Like This Vibe? Let's Work">عجبني الستايل.. يلا نشتغل سوا</span>
+                    <span data-ar="عجبني الستايل.. يلا نشتغل" data-en="Like This Vibe? Let's Work">عجبني الستايل.. يلا نشتغل</span>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Portfolio Infinite Rotating Carousel (10 Works) -->
+    <!-- Portfolio Carousel (10 Works) -->
     <section class="portfolio-section destructible">
-        <div class="section-title-area reveal-item">
-            <span class="soft-pill-tag" data-ar="معرض الأعمال" data-en="Selected Works">معرض الأعمال</span>
-            <h2 data-ar="حاجات من شغلي" data-en="My Work">حاجات من شغلي</h2>
-            <p style="color: var(--text-muted); font-size: 0.94rem;" data-ar="قف بالماوس على أي تصميم عشان يثبت، واضغط عليه لو عايز تقرأه بحجم كبير" data-en="Hover to pause, tap any card to open full size">قف بالماوس على أي تصميم عشان يثبت، واضغط عليه لو عايز تقرأه بحجم كبير</p>
+        <div class="container">
+            <div class="section-title-area reveal-item">
+                <span class="eyebrow" data-ar="معرض الأعمال" data-en="Selected Works">معرض الأعمال</span>
+                <h2 data-ar="حاجات من شغلي" data-en="My Work">حاجات من شغلي</h2>
+                <p data-ar="قف بالماوس على أي تصميم عشان يثبت، واضغط عليه لو عايز تشوفه بحجم كبير." data-en="Hover to pause, tap any card to open full size.">قف بالماوس على أي تصميم عشان يثبت، واضغط عليه لو عايز تشوفه بحجم كبير.</p>
+            </div>
         </div>
 
         <div class="portfolio-carousel-outer">
             <div class="portfolio-track" id="portfolioTrack">
-                <!-- Work #1: Gezor Mona Lisa -->
-                <div class="smooth-clip cursor-zoom" onclick="openLightbox('work1.jpg')">
-                    <div class="clip-visual" style="border: none;"><img src="work1.jpg" loading="lazy" alt="حملة براند جذور - Gezor"></div>
+                <!-- Work #1 -->
+                <div class="smooth-clip" onclick="openLightbox('work1.jpg')">
+                    <div class="clip-visual"><img src="work1.jpg" loading="lazy" alt="حملة براند جذور - Gezor"></div>
                     <div>
-                        <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem;" data-ar="براند جذور • Gezor" data-en="Gezor Cosmetics">براند جذور • Gezor</span>
-                        <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="بشرة أصفى من الموناليزا 🎨" data-en="Clearer Skin Than Mona Lisa 🎨">بشرة أصفى من الموناليزا 🎨</h3>
+                        <span class="clip-tag" data-ar="براند جذور · Gezor" data-en="Gezor Cosmetics">براند جذور · Gezor</span>
+                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="بشرة أصفى من الموناليزا" data-en="Clearer Skin Than Mona Lisa">بشرة أصفى من الموناليزا</h3>
                         <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="فكرة وكوبي ربطنا فيهم لوحة الموناليزا بمنتجات العناية بالبشرة عشان البوست يوقف أي حد." data-en="Concept and copy tying the Mona Lisa to skincare so people stop scrolling.">فكرة وكوبي ربطنا فيهم لوحة الموناليزا بمنتجات العناية بالبشرة عشان البوست يوقف أي حد.</p>
                     </div>
                 </div>
 
-                <!-- Work #2: Bent El Balad -->
-                <div class="smooth-clip cursor-zoom" onclick="openLightbox('work2.jpg')">
-                    <div class="clip-visual" style="border: none;"><img src="work2.jpg" loading="lazy" alt="حملة مطعم بنت البلد"></div>
+                <!-- Work #2 -->
+                <div class="smooth-clip" onclick="openLightbox('work2.jpg')">
+                    <div class="clip-visual"><img src="work2.jpg" loading="lazy" alt="حملة مطعم بنت البلد"></div>
                     <div>
-                        <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: var(--amber-warm); background: rgba(245,158,11,0.15);" data-ar="مطعم بنت البلد • Bent El Balad" data-en="Bent El Balad Restaurant">مطعم بنت البلد • Bent El Balad</span>
-                        <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="خطوط بنت البلد للطيران ✈️" data-en="Bent El Balad Airlines ✈️">خطوط بنت البلد للطيران ✈️</h3>
+                        <span class="clip-tag" data-ar="مطعم بنت البلد · Bent El Balad" data-en="Bent El Balad Restaurant">مطعم بنت البلد · Bent El Balad</span>
+                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="خطوط بنت البلد للطيران" data-en="Bent El Balad Airlines">خطوط بنت البلد للطيران</h3>
                         <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="إعلان دليفري بدم خفيف على شكل بيان شركة طيران، عشان الناس تضحك وتطلب في نفس الوقت." data-en="A lighthearted delivery ad written like an airline announcement so people laugh and order.">إعلان دليفري بدم خفيف على شكل بيان شركة طيران، عشان الناس تضحك وتطلب في نفس الوقت.</p>
                     </div>
                 </div>
 
-                <!-- Work #3: Rawnaq Alnanaa Cafe -->
-                <div class="smooth-clip cursor-zoom" onclick="openLightbox('work3.jpg')">
-                    <div class="clip-visual" style="border: none;"><img src="work3.jpg" loading="lazy" alt="حملة كافيه رونق النعناع - Oreo Milkshake"></div>
+                <!-- Work #3 -->
+                <div class="smooth-clip" onclick="openLightbox('work3.jpg')">
+                    <div class="clip-visual"><img src="work3.jpg" loading="lazy" alt="حملة كافيه رونق النعناع"></div>
                     <div>
-                        <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: #34D399; background: rgba(52, 211, 153, 0.15);" data-ar="كافيه رونق النعناع • Rawnaq Alnanaa" data-en="Rawnaq Alnanaa Cafe">كافيه رونق النعناع • Rawnaq Alnanaa</span>
-                        <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="مو مجرد ميلك شيك.. رحلة أوريو 🥤" data-en="Not Just a Milkshake.. An Oreo Journey 🥤">مو مجرد ميلك شيك.. رحلة أوريو 🥤</h3>
+                        <span class="clip-tag" data-ar="كافيه رونق النعناع · Rawnaq Alnanaa" data-en="Rawnaq Alnanaa Cafe">كافيه رونق النعناع · Rawnaq Alnanaa</span>
+                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="مو مجرد ميلك شيك.. رحلة أوريو" data-en="Not Just a Milkshake.. An Oreo Journey">مو مجرد ميلك شيك.. رحلة أوريو</h3>
                         <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="كوبي باللهجة السعودية لميلك شيك الأوريو راكب على تصميم مشغل موسيقى يفتح النفس." data-en="Saudi-dialect copy for an Oreo milkshake paired with a clean music-player layout.">كوبي باللهجة السعودية لميلك شيك الأوريو راكب على تصميم مشغل موسيقى يفتح النفس.</p>
                     </div>
                 </div>
 
-                <!-- Work #4: RAAQ Perfume -->
-                <div class="smooth-clip cursor-zoom" onclick="openLightbox('work4.jpg')">
-                    <div class="clip-visual" style="border: none;"><img src="work4.jpg" loading="lazy" alt="حملة عطر راق - RAAQ Hero"></div>
+                <!-- Work #4 -->
+                <div class="smooth-clip" onclick="openLightbox('work4.jpg')">
+                    <div class="clip-visual"><img src="work4.jpg" loading="lazy" alt="حملة عطر راق"></div>
                     <div>
-                        <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: var(--amber-warm); background: rgba(245,158,11,0.15);" data-ar="راق للعطور • RAAQ" data-en="RAAQ Perfumes">راق للعطور • RAAQ</span>
-                        <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="عطر Hero.. الثقة ما تحتاج تبرير ✨" data-en="Hero Perfume.. Confidence Needs No Explaining ✨">عطر Hero.. الثقة ما تحتاج تبرير ✨</h3>
+                        <span class="clip-tag" data-ar="راق للعطور · RAAQ" data-en="RAAQ Perfumes">راق للعطور · RAAQ</span>
+                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="عطر Hero.. الثقة ما تحتاج تبرير" data-en="Hero Perfume.. Confidence Needs No Explaining">عطر Hero.. الثقة ما تحتاج تبرير</h3>
                         <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="كلام قصير وواثق بلهجة سعودية بيضاء بيعبر عن ثبات العطر وحضوره." data-en="Short, confident copy in white Saudi dialect capturing the scent's lasting presence.">كلام قصير وواثق بلهجة سعودية بيضاء بيعبر عن ثبات العطر وحضوره.</p>
                     </div>
                 </div>
 
-                <!-- Work #5: Gezor Rapunzel Hair Care -->
-                <div class="smooth-clip cursor-zoom" onclick="openLightbox('work5.jpg')">
-                    <div class="clip-visual" style="border: none;"><img src="work5.jpg" loading="lazy" alt="حملة براند جذور - سر شعر روبانزل"></div>
+                <!-- Work #5 -->
+                <div class="smooth-clip" onclick="openLightbox('work5.jpg')">
+                    <div class="clip-visual"><img src="work5.jpg" loading="lazy" alt="حملة براند جذور - روبانزل"></div>
                     <div>
-                        <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: #C084FC; background: rgba(192, 132, 252, 0.15);" data-ar="براند جذور • Gezor" data-en="Gezor Cosmetics">براند جذور • Gezor</span>
-                        <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="سر شعر روبانزل مش الوردة السحرية ✨" data-en="Rapunzel’s Hair Secret Isn't the Magic Flower ✨">سر شعر روبانزل مش الوردة السحرية ✨</h3>
+                        <span class="clip-tag" data-ar="براند جذور · Gezor" data-en="Gezor Cosmetics">براند جذور · Gezor</span>
+                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="سر شعر روبانزل مش الوردة السحرية" data-en="Rapunzel’s Hair Secret Isn't the Magic Flower">سر شعر روبانزل مش الوردة السحرية</h3>
                         <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="استعارة قريبة من البنات ربطنا بيها شخصية روبانزل بمجموعة العناية بالشعر من جذور." data-en="A relatable Rapunzel reference linking the fairytale directly to Gezor's hair care trio.">استعارة قريبة من البنات ربطنا بيها شخصية روبانزل بمجموعة العناية بالشعر من جذور.</p>
                     </div>
                 </div>
 
-                <!-- Work #6: Social Media Insights -->
-                <div class="smooth-clip cursor-zoom" onclick="openLightbox('work6.jpg')">
-                    <div class="clip-visual" style="border: none;"><img src="work6.jpg" loading="lazy" alt="نتائج ومشاهدات سوشيال ميديا"></div>
+                <!-- Work #6 -->
+                <div class="smooth-clip" onclick="openLightbox('work6.jpg')">
+                    <div class="clip-visual"><img src="work6.jpg" loading="lazy" alt="نتائج ومشاهدات سوشيال ميديا"></div>
                     <div>
-                        <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: #34D399; background: rgba(52,211,153,0.15);" data-ar="نتائج وأرقام • Insights" data-en="Results & Insights">نتائج وأرقام • Insights</span>
-                        <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="أكتر من 239 ألف مشاهدة 📈" data-en="239K+ Views Delivered 📈">أكتر من 239 ألف مشاهدة 📈</h3>
+                        <span class="clip-tag" data-ar="نتائج وأرقام · Insights" data-en="Results & Insights">نتائج وأرقام · Insights</span>
+                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="أكتر من 239 ألف مشاهدة" data-en="239K+ Views Delivered">أكتر من 239 ألف مشاهدة</h3>
                         <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="أرقام حقيقية لمحتوى اشتغلت عليه: 44 ألف مشاهدة 3 ثواني و1,784 مشاهدة دقيقة كاملة." data-en="Real results from my content: 44K+ 3-second views and 1,784 one-minute views.">أرقام حقيقية لمحتوى اشتغلت عليه: 44 ألف مشاهدة 3 ثواني و1,784 مشاهدة دقيقة كاملة.</p>
                     </div>
                 </div>
 
-                <!-- Work #7: Avina Mille-Feuille -->
-                <div class="smooth-clip cursor-zoom" onclick="openLightbox('work7.jpg')">
-                    <div class="clip-visual" style="border: none;"><img src="work7.jpg" loading="lazy" alt="حملة ميلفيه أفينا"></div>
+                <!-- Work #7 -->
+                <div class="smooth-clip" onclick="openLightbox('work7.jpg')">
+                    <div class="clip-visual"><img src="work7.jpg" loading="lazy" alt="حملة ميلفيه أفينا"></div>
                     <div>
-                        <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: var(--amber-warm); background: rgba(245,158,11,0.15);" data-ar="حلويات أفينا • Avina" data-en="Avina Bakery">حلويات أفينا • Avina</span>
-                        <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="ميلفيه بالحجم ده بـ 50 جنيه بس؟ 👀" data-en="Mille-Feuille This Big for 50 EGP? 👀">ميلفيه بالحجم ده بـ 50 جنيه بس؟ 👀</h3>
+                        <span class="clip-tag" data-ar="حلويات أفينا · Avina" data-en="Avina Bakery">حلويات أفينا · Avina</span>
+                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="ميلفيه بالحجم ده بـ 50 جنيه بس؟" data-en="Mille-Feuille This Big for 50 EGP?">ميلفيه بالحجم ده بـ 50 جنيه بس؟</h3>
                         <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="هوك مباشر بيلعب على القيمة والسعر ويربط الفيديو بالطلب من الفروع أو الخط الساخن 16705." data-en="Direct value-driven hook linking the Reel straight to branches and hotline 16705.">هوك مباشر بيلعب على القيمة والسعر ويربط الفيديو بالطلب من الفروع أو الخط الساخن 16705.</p>
                     </div>
                 </div>
 
-                <!-- Work #8: Uphero Armor Scrubs -->
-                <div class="smooth-clip cursor-zoom" onclick="openLightbox('work8.jpg')">
-                    <div class="clip-visual" style="border: none;"><img src="work8.jpg" loading="lazy" alt="حملة براند Uphero - Armor Scrubs"></div>
+                <!-- Work #8 -->
+                <div class="smooth-clip" onclick="openLightbox('work8.jpg')">
+                    <div class="clip-visual"><img src="work8.jpg" loading="lazy" alt="حملة Uphero - Armor Scrubs"></div>
                     <div>
-                        <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: #34D399; background: rgba(52,211,153,0.15);" data-ar="أب هيرو • Uphero" data-en="Uphero Medical Wear">أب هيرو • Uphero</span>
-                        <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="مش مجرد قماش.. ده درع يحميك 🩺" data-en="It's Not Just Fabric, It's Armor 🩺">مش مجرد قماش.. ده درع يحميك 🩺</h3>
+                        <span class="clip-tag" data-ar="أب هيرو · Uphero" data-en="Uphero Medical Wear">أب هيرو · Uphero</span>
+                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="مش مجرد قماش.. ده درع يحميك" data-en="It's Not Just Fabric, It's Armor">مش مجرد قماش.. ده درع يحميك</h3>
                         <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="كوبي إنجليزي لملابس طبية بيوازن بين الفخامة والمتانة والراحة في الشفتات الطويلة." data-en="English ad copy for medical scrubs highlighting durability, softness, and presence.">كوبي إنجليزي لملابس طبية بيوازن بين الفخامة والمتانة والراحة في الشفتات الطويلة.</p>
                     </div>
                 </div>
 
-                <!-- Work #9: Uphero Contemporary Style -->
-                <div class="smooth-clip cursor-zoom" onclick="openLightbox('work9.jpg')">
-                    <div class="clip-visual" style="border: none;"><img src="work9.jpg" loading="lazy" alt="حملة براند Uphero - Contemporary Style"></div>
+                <!-- Work #9 -->
+                <div class="smooth-clip" onclick="openLightbox('work9.jpg')">
+                    <div class="clip-visual"><img src="work9.jpg" loading="lazy" alt="حملة Uphero - Contemporary Style"></div>
                     <div>
-                        <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: #C084FC; background: rgba(192,132,252,0.15);" data-ar="أب هيرو • Uphero" data-en="Uphero Medical Wear">أب هيرو • Uphero</span>
-                        <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="ستايل عصري وخامات راقية ✨" data-en="Contemporary Style & Premium Fit ✨">ستايل عصري وخامات راقية ✨</h3>
+                        <span class="clip-tag" data-ar="أب هيرو · Uphero" data-en="Uphero Medical Wear">أب هيرو · Uphero</span>
+                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="ستايل عصري وخامات راقية" data-en="Contemporary Style & Premium Fit">ستايل عصري وخامات راقية</h3>
                         <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="بوست سوشيال ميديا بالإنجليزي بيركز على القَصّات الأنيقة والراحة لكل مقاس." data-en="English social copy focusing on tailored cuts, comfort, and modern medical elegance.">بوست سوشيال ميديا بالإنجليزي بيركز على القَصّات الأنيقة والراحة لكل مقاس.</p>
                     </div>
                 </div>
 
-                <!-- Work #10: Koshary Hekaya -->
-                <div class="smooth-clip cursor-zoom" onclick="openLightbox('work10.jpg')">
-                    <div class="clip-visual" style="border: none;"><img src="work10.jpg" loading="lazy" alt="حملة كشري حكاية - سابت الساحل وجاتلك"></div>
+                <!-- Work #10 -->
+                <div class="smooth-clip" onclick="openLightbox('work10.jpg')">
+                    <div class="clip-visual"><img src="work10.jpg" loading="lazy" alt="حملة كشري حكاية"></div>
                     <div>
-                        <span class="soft-pill-tag" style="margin-bottom: 8px; font-size: 0.74rem; color: #FB923C; background: rgba(251,146,60,0.15);" data-ar="كشري حكاية • Koshary Hekaya" data-en="Koshary Hekaya">كشري حكاية • Koshary Hekaya</span>
-                        <h3 style="font-size: 1.15rem; margin-bottom: 4px;" data-ar="سابت الساحل وجاتلك 🔥" data-en="Left the Coast Just for You 🔥">سابت الساحل وجاتلك 🔥</h3>
+                        <span class="clip-tag" data-ar="كشري حكاية · Koshary Hekaya" data-en="Koshary Hekaya">كشري حكاية · Koshary Hekaya</span>
+                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="سابت الساحل وجاتلك" data-en="Left the Coast Just for You">سابت الساحل وجاتلك</h3>
                         <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="كوبي خفيف بيلعب على زحمة الصيف ومصاريف الساحل عشان يربط الجو بعلبة كشري سخنة." data-en="Playful summer copy trading North Coast traffic and prices for a hot bowl of koshary.">كوبي خفيف بيلعب على زحمة الصيف ومصاريف الساحل عشان يربط الجو بعلبة كشري سخنة.</p>
                     </div>
                 </div>
@@ -1556,117 +1246,115 @@
         </div>
     </section>
 
-    <!-- Client Reviews as Live Chat + Form -->
-    <section id="reviews-section" class="reviews-section destructible">
+    <!-- Client Reviews (Chat + Form) -->
+    <section id="reviews-section" class="container reviews-section destructible">
         <div class="section-title-area reveal-item">
-            <span class="soft-pill-tag">💬 <span data-ar="آراء العملاء" data-en="Client Feedback">آراء العملاء</span></span>
+            <span class="eyebrow" data-ar="آراء العملاء" data-en="Client Feedback">آراء العملاء</span>
             <h2 data-ar="الناس قالت إيه بعد الشغل؟" data-en="What Clients Said">الناس قالت إيه بعد الشغل؟</h2>
-            <p style="color: var(--text-muted); font-size: 0.92rem;" data-ar="رسايل حقيقية من عملاء اشتغلنا سوا" data-en="Real messages from people I worked with">رسايل حقيقية من عملاء اشتغلنا سوا</p>
+            <p data-ar="رسايل حقيقية من عملاء اشتغلنا سوا." data-en="Real messages from people I worked with.">رسايل حقيقية من عملاء اشتغلنا سوا.</p>
         </div>
 
         <div class="reviews-split">
-            <!-- Live Chat Window -->
             <div class="chat-window reveal-item">
                 <div class="chat-header">
                     <div class="chat-header-info">
-                        <div class="chat-avatar-badge">
-                            <i class="fa-solid fa-comments"></i>
-                        </div>
+                        <div class="chat-avatar-badge"><i class="fa-solid fa-comments"></i></div>
                         <div>
-                            <strong style="display: block; font-size: 0.95rem; line-height: 1.2;" data-ar="رسايل العملاء" data-en="Client Messages">رسايل العملاء</strong>
-                            <span style="font-size: 0.74rem; color: #34D399;">
+                            <strong style="display: block; font-size: 0.92rem; line-height: 1.2;" data-ar="رسايل العملاء" data-en="Client Messages">رسايل العملاء</strong>
+                            <span style="font-size: 0.75rem; color: #4ADE80; font-weight: 600;">
                                 <span class="chat-online-dot"></span>
-                                <span data-ar="تقييمات حقيقية موثّقة" data-en="Verified feedback">تقييمات حقيقية موثّقة</span>
+                                <span data-ar="تقييمات موثّقة" data-en="Verified feedback">تقييمات موثّقة</span>
                             </span>
                         </div>
                     </div>
-                    <span class="soft-pill-tag" style="margin: 0; font-size: 0.72rem;" id="reviewsCountBadge">Live Chat</span>
+                    <span style="font-size: 0.78rem; color: #F7F6F2; font-weight: 700;" id="reviewsCountBadge">Live</span>
                 </div>
 
                 <div class="chat-messages-area" id="chatMessagesArea">
                     <div class="chat-bubble reply-me">
-                        <div class="chat-msg-text" data-ar="دي شوية من الرسايل اللي وصلتني بعد الشغل.. ولو اشتغلنا سوا سيبلي رأيك في المربع اللي جنبي 👇" data-en="Here are some messages from clients after we worked together. Drop yours in the box next to me 👇">
-                            دي شوية من الرسايل اللي وصلتني بعد الشغل.. ولو اشتغلنا سوا سيبلي رأيك في المربع اللي جنبي 👇
+                        <div class="chat-msg-text" data-ar="دي شوية من الرسايل اللي وصلتني بعد الشغل.. ولو اشتغلنا سوا سيبلي رأيك في الفورم اللي جنبي." data-en="Here are some messages from clients after we worked together. Drop yours in the box next to me.">
+                            دي شوية من الرسايل اللي وصلتني بعد الشغل.. ولو اشتغلنا سوا سيبلي رأيك في الفورم اللي جنبي.
                         </div>
                         <div class="chat-msg-footer">
-                            <span style="color: var(--text-muted);" data-ar="عبدالرحمن خالد" data-en="Abdelrahman">عبدالرحمن خالد</span>
-                            <span class="chat-ticks"><i class="fa-solid fa-check-double"></i></span>
+                            <span data-ar="عبدالرحمن خالد" data-en="Abdelrahman">عبدالرحمن خالد</span>
+                            <i class="fa-solid fa-check-double"></i>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Form Card -->
-            <div class="submit-review-wrap reveal-item">
-                <div class="review-form-card">
-                    <span class="soft-pill-tag">✍️ <span data-ar="اشتغلنا سوا؟" data-en="Worked Together?">اشتغلنا سوا؟</span></span>
-                    <h2 style="font-size: 1.75rem;" data-ar="قول رأيك بصراحة" data-en="Drop Your Honest Review">قول رأيك بصراحة</h2>
-                    <p style="color: var(--text-muted); font-size: 0.88rem;" data-ar="رسالتك بتوصلني وتظهر في الشات بعد المراجعة" data-en="Your message comes straight to me and shows up in the chat once approved">رسالتك بتوصلني وتظهر في الشات بعد المراجعة</p>
+            <div class="review-form-card reveal-item">
+                <span class="eyebrow" data-ar="اشتغلنا سوا؟" data-en="Worked Together?">اشتغلنا سوا؟</span>
+                <h3 style="font-size: 1.35rem; margin-bottom: 4px;" data-ar="قول رأيك بصراحة" data-en="Drop Your Honest Review">قول رأيك بصراحة</h3>
+                <p style="color: var(--text-muted); font-size: 0.88rem;" data-ar="رسالتك بتوصلني وتظهر في الشات بعد المراجعة." data-en="Your message comes straight to me and shows up in the chat once approved.">رسالتك بتوصلني وتظهر في الشات بعد المراجعة.</p>
 
-                    <form id="clientReviewForm" onsubmit="submitClientReview(event)">
-                        <!-- Honeypot field against bots (keep hidden) -->
-                        <input type="text" id="revWebsite" name="website" autocomplete="off" tabindex="-1" style="position:absolute; left:-9999px; opacity:0;" aria-hidden="true">
+                <form id="clientReviewForm" onsubmit="submitClientReview(event)">
+                    <!-- Honeypot against bots -->
+                    <input type="text" id="revWebsite" name="website" autocomplete="off" tabindex="-1" style="position:absolute; left:-9999px; opacity:0;" aria-hidden="true">
 
-                        <div class="star-picker" id="starPicker">
-                            <span class="active" data-val="1">★</span>
-                            <span class="active" data-val="2">★</span>
-                            <span class="active" data-val="3">★</span>
-                            <span class="active" data-val="4">★</span>
-                            <span class="active" data-val="5">★</span>
-                        </div>
+                    <div class="star-picker" id="starPicker">
+                        <span class="active" data-val="1">★</span>
+                        <span class="active" data-val="2">★</span>
+                        <span class="active" data-val="3">★</span>
+                        <span class="active" data-val="4">★</span>
+                        <span class="active" data-val="5">★</span>
+                    </div>
 
-                        <div class="form-grid">
-                            <input type="text" id="revName" class="form-input form-full" required minlength="2" maxlength="60" placeholder="اسمك / Your Name">
-                            <input type="text" id="revBrand" class="form-input form-full" required minlength="2" maxlength="60" placeholder="اسم البراند أو المجال / Brand">
-                            <textarea id="revText" class="form-textarea form-full" rows="4" required minlength="10" maxlength="500" placeholder="احكيلي تجربتك في الشغل معايا كانت عاملة إزاي..."></textarea>
-                        </div>
+                    <div class="form-grid">
+                        <input type="text" id="revName" class="form-input" required minlength="2" maxlength="60" placeholder="اسمك / Your Name">
+                        <input type="text" id="revBrand" class="form-input" required minlength="2" maxlength="60" placeholder="اسم البراند أو المجال / Brand">
+                        <textarea id="revText" class="form-textarea" rows="4" required minlength="10" maxlength="500" placeholder="احكيلي تجربتك في الشغل معايا كانت عاملة إزاي..."></textarea>
+                    </div>
 
-                        <button type="submit" id="revSubmitBtn" class="btn-smooth-primary magnetic-btn" style="margin-top: 16px; width: 100%;">
-                            <span>📨</span>
-                            <span data-ar="ابعت رسالتك في الشات" data-en="Send to Chat">ابعت رسالتك في الشات</span>
-                        </button>
+                    <button type="submit" id="revSubmitBtn" class="btn-primary" style="margin-top: 14px; width: 100%;">
+                        <i class="fa-regular fa-paper-plane"></i>
+                        <span data-ar="ابعت رسالتك" data-en="Send Message">ابعت رسالتك</span>
+                    </button>
 
-                        <div class="form-status-msg" id="formStatusMsg"></div>
-                    </form>
-                </div>
+                    <div class="form-status-msg" id="formStatusMsg"></div>
+                </form>
             </div>
         </div>
     </section>
 
     <footer class="destructible">
-        <p data-ar="عبدالرحمن خالد عبدالحكيم © 2026" data-en="Abdelrahman Khaled Abdelhakim © 2026">عبدالرحمن خالد عبدالحكيم © 2026</p>
+        <div class="footer-inner">
+            <p data-ar="عبدالرحمن خالد عبدالحكيم © 2026" data-en="Abdelrahman Khaled Abdelhakim © 2026">عبدالرحمن خالد عبدالحكيم © 2026</p>
+            <div class="footer-links">
+                <a href="https://wa.me/201118184864" target="_blank">WhatsApp</a>
+                <a href="https://www.tiktok.com/@abdalrahman.mkt?_r=1&_t=ZS-9BxOUyq5vbY" target="_blank">TikTok</a>
+                <a href="https://drive.google.com/drive/folders/1RjQhaHIMNksbDKdtkSSdG3Oh7-be91IM?usp=drive_link" target="_blank">Video Drive</a>
+            </div>
+        </div>
     </footer>
 
-    <!-- Lightbox Modal -->
+    <!-- Lightbox -->
     <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-        <img id="lightboxImg" src="" alt="Screenshot Zoom">
+        <img id="lightboxImg" src="" alt="Project Preview">
     </div>
 
-    <!-- Cinematic Panic Overlay -->
+    <!-- Panic Overlay -->
     <div class="panic-overlay" id="panicOverlay">
         <div class="panic-modal">
-            <div class="timeline-badge">
-                <span class="rec-dot"></span>
-                <span>TIMELINE BREAK • 00:03:00</span>
-            </div>
-            <h2 style="font-size: 1.95rem; margin-bottom: 10px; color: var(--blue-cyan);" data-ar="شوفت؟ الفضول كسب!" data-en="See? Curiosity Won!">شوفت؟ الفضول كسب!</h2>
-            <p style="color: var(--text-muted); font-size: 0.96rem;" data-ar="رغم إني قولتلك إياك تدوس، برضه دوست عشان تعرف فيه إيه. دي نفس اللعبة اللي بعملها مع جمهورك في أول 3 ثواني من أي فيديو." data-en="I told you not to click and you still did. That same curiosity is what keeps people watching your videos past the first 3 seconds.">
+            <div class="timeline-badge">TIMELINE BREAK · 00:03</div>
+            <h2 style="font-family: 'Lalezar', cursive; font-weight: 400; font-size: 2rem; margin-bottom: 8px;" data-ar="شوفت؟ الفضول كسب!" data-en="See? Curiosity Won!">شوفت؟ الفضول كسب!</h2>
+            <p style="color: var(--text-muted); font-size: 0.94rem;" data-ar="رغم إني قولتلك إياك تدوس، برضه دوست عشان تعرف فيه إيه. دي نفس اللعبة اللي بعملها مع جمهورك في أول 3 ثواني من أي فيديو." data-en="I told you not to click and you still did. That same curiosity is what keeps people watching your videos past the first 3 seconds.">
                 رغم إني قولتلك إياك تدوس، برضه دوست عشان تعرف فيه إيه. دي نفس اللعبة اللي بعملها مع جمهورك في أول 3 ثواني من أي فيديو.
             </p>
             <div class="panic-actions">
-                <button class="rewind-btn" onclick="rewindPage()">
+                <button class="btn-primary" style="width: 100%;" onclick="rewindPage()">
                     <i class="fa-solid fa-backward-fast"></i>
                     <span data-ar="رجّع الموقع زي ما كان" data-en="Rewind Page">رجّع الموقع زي ما كان</span>
                 </button>
-                <a href="https://wa.me/201118184864?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D8%A7%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%D8%8C%20%D8%AF%D8%B3%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%B2%D8%B1%D8%A7%D8%B1%20%D8%A7%D9%84%D9%81%D8%B6%D9%88%D9%84%20%D9%81%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%B9%D8%AC%D8%A8%D8%AA%D9%86%D9%8A%20%D8%A7%D9%84%D9%81%D9%83%D8%B1%D8%A9%20%D8%AC%D8%AF%D8%A7%D9%8B!" target="_blank" class="panic-wa-link" data-ar="عايز أعمل نفس الفكرة دي لبراند بتاعي 🚀" data-en="Want this hook vibe for my brand 🚀">
-                    عايز أعمل نفس الفكرة دي لبراند بتاعي 🚀
+                <a href="https://wa.me/201118184864?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D8%A7%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%D8%8C%20%D8%AF%D8%B3%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%B2%D8%B1%D8%A7%D8%B1%20%D8%A7%D9%84%D9%81%D8%B6%D9%88%D9%84%20%D9%81%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%B9%D8%AC%D8%A8%D8%AA%D9%86%D9%8A%20%D8%A7%D9%84%D9%81%D9%83%D8%B1%D8%A9%20%D8%AC%D8%AF%D8%A7%D9%8B!" target="_blank" class="panic-wa-link" data-ar="عايز أعمل نفس الفكرة دي لبراند بتاعي" data-en="Want this hook vibe for my brand">
+                    عايز أعمل نفس الفكرة دي لبراند بتاعي
                 </a>
             </div>
         </div>
     </div>
 
     <script>
-        /* 0. 3D NEON PARTICLE PLAY INTRO (Runs once per session via sessionStorage) */
+        /* 0. 3D PARTICLE PLAY INTRO (Once per session, matching #111111 / #D9480F / #F7F6F2) */
         const introOverlay = document.getElementById('particleIntroOverlay');
         const introCanvas = document.getElementById('introParticleCanvas');
         let introExploded = false;
@@ -1678,7 +1366,7 @@
             introOverlay.classList.add('intro-done');
             setTimeout(() => {
                 if (introOverlay && introOverlay.parentNode) introOverlay.parentNode.removeChild(introOverlay);
-            }, 800);
+            }, 700);
         }
 
         if (sessionStorage.getItem('introPlayed') === '1') {
@@ -1692,25 +1380,25 @@
             const iconRadius = Math.min(introCanvas.width, introCanvas.height) * 0.16;
 
             const targets = [];
-            for (let i = 0; i < 95; i++) {
-                const angle = (i / 95) * Math.PI * 2;
-                targets.push({ x: cx + Math.cos(angle) * iconRadius, y: cy + Math.sin(angle) * iconRadius, color: i % 2 === 0 ? '#38BDF8' : '#22D3EE' });
+            for (let i = 0; i < 85; i++) {
+                const angle = (i / 85) * Math.PI * 2;
+                targets.push({ x: cx + Math.cos(angle) * iconRadius, y: cy + Math.sin(angle) * iconRadius, color: i % 2 === 0 ? '#D9480F' : '#F7F6F2' });
             }
             const triR = iconRadius * 0.48;
             const v1 = { x: cx - triR * 0.55, y: cy - triR * 0.85 };
             const v2 = { x: cx - triR * 0.55, y: cy + triR * 0.85 };
             const v3 = { x: cx + triR * 0.95, y: cy };
             [[v1, v2], [v2, v3], [v3, v1]].forEach(([a, b]) => {
-                for (let s = 0; s <= 24; s++) {
-                    const t = s / 24;
-                    targets.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, color: s % 3 === 0 ? '#F59E0B' : '#F8FAFC' });
+                for (let s = 0; s <= 22; s++) {
+                    const t = s / 22;
+                    targets.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, color: s % 3 === 0 ? '#D9480F' : '#F7F6F2' });
                 }
             });
 
             const introParticles = targets.map(t => {
                 const randAngle = Math.random() * Math.PI * 2;
-                const randDist = Math.max(introCanvas.width, introCanvas.height) * (0.45 + Math.random() * 0.4);
-                return { x: cx + Math.cos(randAngle) * randDist, y: cy + Math.sin(randAngle) * randDist, tx: t.x, ty: t.y, vx: 0, vy: 0, color: t.color, size: Math.random() * 2.2 + 1.6 };
+                const randDist = Math.max(introCanvas.width, introCanvas.height) * (0.42 + Math.random() * 0.35);
+                return { x: cx + Math.cos(randAngle) * randDist, y: cy + Math.sin(randAngle) * randDist, tx: t.x, ty: t.y, vx: 0, vy: 0, color: t.color, size: Math.random() * 2.2 + 1.8 };
             });
 
             const startIntroTime = performance.now();
@@ -1719,10 +1407,10 @@
             function renderIntro(now) {
                 if (!document.body.contains(introOverlay)) return;
                 const elapsed = now - startIntroTime;
-                ictx.fillStyle = 'rgba(3, 7, 18, 0.28)';
+                ictx.fillStyle = 'rgba(17, 17, 17, 0.32)';
                 ictx.fillRect(0, 0, introCanvas.width, introCanvas.height);
 
-                const isBursting = elapsed > 1450 || introExploded;
+                const isBursting = elapsed > 1250 || introExploded;
                 if (isBursting && !introExploded) {
                     introParticles.forEach(p => {
                         const dx = p.x - cx, dy = p.y - cy, dist = Math.hypot(dx, dy) || 1;
@@ -1730,26 +1418,23 @@
                         p.vx = (dx / dist) * blastSpeed;
                         p.vy = (dy / dist) * blastSpeed;
                     });
-                    setTimeout(triggerIntroExplosion, 320);
+                    setTimeout(triggerIntroExplosion, 300);
                 }
 
                 introParticles.forEach(p => {
-                    if (!isBursting) { p.x += (p.tx - p.x) * 0.11; p.y += (p.ty - p.y) * 0.11; }
+                    if (!isBursting) { p.x += (p.tx - p.x) * 0.12; p.y += (p.ty - p.y) * 0.12; }
                     else { p.x += p.vx; p.y += p.vy; }
                     ictx.beginPath();
                     ictx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
                     ictx.fillStyle = p.color;
-                    ictx.shadowBlur = 12;
-                    ictx.shadowColor = p.color;
                     ictx.fill();
-                    ictx.shadowBlur = 0;
                 });
 
                 if (isBursting) {
-                    shockwaveR += 26;
+                    shockwaveR += 28;
                     ictx.beginPath();
                     ictx.arc(cx, cy, shockwaveR, 0, Math.PI * 2);
-                    ictx.strokeStyle = 'rgba(34, 211, 238, 0.55)';
+                    ictx.strokeStyle = 'rgba(217, 72, 15, 0.7)';
                     ictx.lineWidth = 3;
                     ictx.stroke();
                 }
@@ -1758,8 +1443,12 @@
             requestAnimationFrame(renderIntro);
         }
 
-        /* 1. ODOMETER COUNTERS */
         let currentLang = 'ar';
+        let isHookMode = true;
+        let selectedRating = 5;
+        const GOOGLE_SHEET_API = "https://script.google.com/macros/s/AKfycbwy2ya2a2Ey7dqGpV-RVUQzeDjrNTLUuzNn4cfo3N91_5qem-Ihz9inkR-pHaDnaoo/exec";
+
+        /* Odometer Counters */
         function formatStatText(el, val) {
             const type = el.getAttribute('data-type'), target = parseInt(el.getAttribute('data-target'));
             if (type === 'year') return currentLang === 'ar' ? `من نوفمبر ${val}` : `Since Nov ${val}`;
@@ -1769,7 +1458,7 @@
         }
         function animateStatCounter(el) {
             const type = el.getAttribute('data-type'), target = parseInt(el.getAttribute('data-target'));
-            const start = type === 'year' ? 2015 : 0, duration = 1350, startTime = performance.now();
+            const start = type === 'year' ? 2015 : 0, duration = 1100, startTime = performance.now();
             function step(now) {
                 const progress = Math.min((now - startTime) / duration, 1), eased = 1 - Math.pow(1 - progress, 3);
                 el.textContent = formatStatText(el, Math.floor(start + (target - start) * eased));
@@ -1783,192 +1472,64 @@
         }, { threshold: 0.35 });
         document.querySelectorAll('.stat-counter').forEach(el => counterObserver.observe(el));
 
-        /* 2. FLOATING REACTIONS */
-        const reactionEmojis = ['❤️', '🔥', '🚀', '⚡', '🎬', '💬'];
-        let lastReactionTime = 0;
-        window.addEventListener('click', (e) => {
-            if (e.target.closest('input, textarea, select, button, a, #particleIntroOverlay')) return;
-            const now = Date.now();
-            if (now - lastReactionTime < 140) return;
-            lastReactionTime = now;
-            for (let i = 0; i < 2; i++) {
-                const el = document.createElement('span');
-                el.className = 'floating-reaction';
-                el.textContent = reactionEmojis[Math.floor(Math.random() * reactionEmojis.length)];
-                el.style.left = (e.clientX + (Math.random() - 0.5) * 36) + 'px';
-                el.style.top = e.clientY + 'px';
-                el.style.setProperty('--sway', ((Math.random() > 0.5 ? 1 : -1) * (14 + Math.random() * 20)) + 'px');
-                document.body.appendChild(el);
-                setTimeout(() => el.remove(), 1400);
-            }
-        });
-
-        /* 3. LIVE NOTIFICATIONS & REC TIMER */
-        const notifPairs = [['+48.5K Views • 3s Hook', 'Retention 78%'], ['+1,240 Saves on Reel', 'Sound Sync 🎵'], ['CTR +4.2% Ad Copy', 'Scroll Stopped 🛑']];
-        let notifIdx = 0;
-        setInterval(() => {
-            notifIdx = (notifIdx + 1) % notifPairs.length;
-            const n1 = document.getElementById('liveNotif1'), n2 = document.getElementById('liveNotif2');
-            if (n1 && n2) { n1.textContent = notifPairs[notifIdx][0]; n2.textContent = notifPairs[notifIdx][1]; }
-        }, 3600);
-        let recSec = 3;
-        setInterval(() => {
-            recSec = (recSec % 59) + 1;
-            const timerEl = document.getElementById('recTimer');
-            if (timerEl) timerEl.textContent = '00:00:' + String(recSec).padStart(2, '0');
-        }, 1000);
-
-        /* 4. INTERACTIVE CONSTELLATION CANVAS */
-        const canvas = document.getElementById('socialCanvas'), ctx = canvas.getContext('2d');
-        let particles = [], shockwaves = [], isPanicChaos = false;
-        const pointer = { x: null, y: null, radius: 165 };
-        const socialGlyphs = ['▶', '♥', '⚡', '🎬', '🔥', '✦', '💬', '📈'];
-
-        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; initParticles(); }
-        window.addEventListener('resize', resizeCanvas);
-        window.addEventListener('mousemove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; });
-        window.addEventListener('mouseleave', () => { pointer.x = null; pointer.y = null; });
-        window.addEventListener('touchmove', (e) => { if (e.touches.length > 0) { pointer.x = e.touches[0].clientX; pointer.y = e.touches[0].clientY; } }, { passive: true });
-        window.addEventListener('touchend', () => { pointer.x = null; pointer.y = null; });
-        window.addEventListener('click', (e) => {
-            shockwaves.push({ x: e.clientX, y: e.clientY, radius: 5, alpha: 0.75 });
-            particles.forEach(p => {
-                const dx = p.x - e.clientX, dy = p.y - e.clientY, dist = Math.hypot(dx, dy);
-                if (dist < 175 && dist > 0) { const f = (175 - dist) / 175; p.vx += (dx / dist) * f * 5; p.vy += (dy / dist) * f * 5; }
-            });
-        });
-
-        class SocialParticle {
-            constructor() {
-                this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
-                this.baseVx = (Math.random() - 0.5) * 0.8; this.baseVy = (Math.random() - 0.5) * 0.8;
-                this.vx = this.baseVx; this.vy = this.baseVy;
-                this.isGlyph = Math.random() > 0.62;
-                this.glyph = socialGlyphs[Math.floor(Math.random() * socialGlyphs.length)];
-                this.size = this.isGlyph ? (Math.random() * 6 + 11) : (Math.random() * 2.3 + 1.2);
-                const palette = ['#38BDF8', '#22D3EE', '#F59E0B', '#F43F5E'];
-                this.color = palette[Math.floor(Math.random() * palette.length)];
-            }
-            update() {
-                const m = isPanicChaos ? 4.5 : 1;
-                this.x += this.vx * m; this.y += this.vy * m;
-                this.vx += (this.baseVx - this.vx) * 0.04; this.vy += (this.baseVy - this.vy) * 0.04;
-                if (this.x < 0) this.x = canvas.width; if (this.x > canvas.width) this.x = 0;
-                if (this.y < 0) this.y = canvas.height; if (this.y > canvas.height) this.y = 0;
-                if (pointer.x !== null && pointer.y !== null) {
-                    const dx = pointer.x - this.x, dy = pointer.y - this.y, dist = Math.hypot(dx, dy);
-                    if (dist < pointer.radius && dist > 18) { this.x += (dx / dist) * 1.15; this.y += (dy / dist) * 1.15; }
-                }
-            }
-            draw() {
-                const activeColor = isPanicChaos ? '#EF4444' : this.color;
-                if (this.isGlyph) { ctx.font = `${this.size}px sans-serif`; ctx.fillStyle = activeColor; ctx.globalAlpha = 0.55; ctx.fillText(this.glyph, this.x, this.y); ctx.globalAlpha = 1; }
-                else { ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fillStyle = activeColor; ctx.shadowBlur = 9; ctx.shadowColor = activeColor; ctx.fill(); ctx.shadowBlur = 0; }
-            }
-        }
-        function initParticles() {
-            particles = [];
-            const isMobile = window.innerWidth < 768;
-            const count = isMobile ? 24 : Math.min(80, Math.max(30, Math.floor((canvas.width * canvas.height) / 17000)));
-            for (let i = 0; i < count; i++) particles.push(new SocialParticle());
-        }
-        function animateSocialConstellation() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let s = shockwaves.length - 1; s >= 0; s--) {
-                const sw = shockwaves[s]; sw.radius += 7; sw.alpha -= 0.022;
-                if (sw.alpha <= 0) { shockwaves.splice(s, 1); continue; }
-                ctx.beginPath(); ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2); ctx.strokeStyle = `rgba(34, 211, 238, ${sw.alpha})`; ctx.lineWidth = 1.6; ctx.stroke();
-            }
-            for (let i = 0; i < particles.length; i++) {
-                const p1 = particles[i]; p1.update(); p1.draw();
-                for (let j = i + 1; j < particles.length; j++) {
-                    const p2 = particles[j], dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
-                    if (dist < 135) {
-                        const op = (1 - dist / 135) * 0.36;
-                        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = isPanicChaos ? `rgba(239, 68, 68, ${op})` : `rgba(56, 189, 248, ${op})`; ctx.lineWidth = 0.85; ctx.stroke();
-                    }
-                }
-                if (pointer.x !== null && pointer.y !== null) {
-                    const mDist = Math.hypot(p1.x - pointer.x, p1.y - pointer.y);
-                    if (mDist < pointer.radius) {
-                        const mOp = (1 - mDist / pointer.radius) * 0.72;
-                        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(pointer.x, pointer.y);
-                        ctx.strokeStyle = `rgba(34, 211, 238, ${mOp})`; ctx.lineWidth = 1.15; ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(animateSocialConstellation);
-        }
-        resizeCanvas();
-        animateSocialConstellation();
-
-        /* 5. SAFE PORTFOLIO CAROUSEL CLONING */
+        /* Safe Portfolio Carousel Cloning */
         const pTrack = document.getElementById('portfolioTrack');
         if (pTrack) {
-            const items = Array.from(pTrack.children);
-            items.forEach(item => {
+            Array.from(pTrack.children).forEach(item => {
                 const clone = item.cloneNode(true);
                 clone.setAttribute('aria-hidden', 'true');
                 pTrack.appendChild(clone);
             });
         }
 
-        const GOOGLE_SHEET_API = "https://script.google.com/macros/s/AKfycbwy2ya2a2Ey7dqGpV-RVUQzeDjrNTLUuzNn4cfo3N91_5qem-Ihz9inkR-pHaDnaoo/exec";
-        let isHookMode = true;
-        let selectedRating = 5;
-
+        /* Panic Mode */
         function playEditorSound(type) {
             try {
                 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
                 const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
                 osc.connect(gain); gain.connect(audioCtx.destination);
                 if (type === 'crash') {
-                    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(32, audioCtx.currentTime + 0.55);
-                    gain.gain.setValueAtTime(0.14, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55);
-                    osc.start(); osc.stop(audioCtx.currentTime + 0.55);
+                    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(32, audioCtx.currentTime + 0.5);
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.5);
                 } else {
-                    osc.type = 'triangle'; osc.frequency.setValueAtTime(140, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(680, audioCtx.currentTime + 0.45);
-                    gain.gain.setValueAtTime(0.12, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
-                    osc.start(); osc.stop(audioCtx.currentTime + 0.45);
+                    osc.type = 'triangle'; osc.frequency.setValueAtTime(140, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(640, audioCtx.currentTime + 0.4);
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.4);
                 }
             } catch (e) {}
         }
 
         function triggerPanic() {
-            isPanicChaos = true;
-            document.body.classList.add('camera-shaking', 'destroyed');
+            document.body.classList.add('destroyed');
             playEditorSound('crash');
             const elements = Array.from(document.querySelectorAll('.destructible'));
-            setTimeout(() => {
-                document.body.classList.remove('camera-shaking');
-                elements.forEach((el, index) => {
-                    el.classList.remove('rewinding'); el.classList.add('collapsing');
-                    el.style.transitionDelay = (index * 45) + 'ms';
-                    const d = index % 2 === 0 ? 1 : -1;
-                    el.style.transform = `translate3d(${d * (60 + Math.random() * 140)}px, ${window.innerHeight + 250}px, 0) rotate(${d * (12 + Math.random() * 25)}deg) scale(0.88)`;
-                    el.style.opacity = '0';
-                });
-                setTimeout(() => document.getElementById('panicOverlay').classList.add('visible'), 550);
-            }, 320);
+            elements.forEach((el, index) => {
+                el.classList.remove('rewinding'); el.classList.add('collapsing');
+                el.style.transitionDelay = (index * 35) + 'ms';
+                const d = index % 2 === 0 ? 1 : -1;
+                el.style.transform = `translate3d(${d * (40 + Math.random() * 90)}px, ${window.innerHeight + 200}px, 0) rotate(${d * (8 + Math.random() * 18)}deg)`;
+                el.style.opacity = '0';
+            });
+            setTimeout(() => document.getElementById('panicOverlay').classList.add('visible'), 450);
         }
 
         function rewindPage() {
-            isPanicChaos = false;
             document.getElementById('panicOverlay').classList.remove('visible');
             playEditorSound('rewind');
             const elements = Array.from(document.querySelectorAll('.destructible')).reverse();
             elements.forEach((el, index) => {
                 el.classList.remove('collapsing'); el.classList.add('rewinding');
-                el.style.transitionDelay = (index * 40) + 'ms';
-                el.style.transform = 'translate3d(0, 0, 0) rotate(0deg) scale(1)'; el.style.opacity = '1';
+                el.style.transitionDelay = (index * 30) + 'ms';
+                el.style.transform = 'translate3d(0, 0, 0) rotate(0deg)'; el.style.opacity = '1';
             });
             setTimeout(() => {
                 document.body.classList.remove('destroyed');
                 elements.forEach(el => { el.classList.remove('rewinding'); el.style.transitionDelay = '0ms'; });
-            }, 1200);
+            }, 950);
         }
 
+        /* Star Picker & Reviews */
         document.querySelectorAll('#starPicker span').forEach(star => {
             star.addEventListener('click', () => {
                 selectedRating = parseInt(star.getAttribute('data-val'));
@@ -1998,7 +1559,7 @@
                             <div class="chat-msg-text">${escapeHtml(item.review)}</div>
                             <div class="chat-msg-footer">
                                 <span class="chat-stars">${starsStr}</span>
-                                <span class="chat-ticks"><i class="fa-solid fa-check-double"></i></span>
+                                <i class="fa-solid fa-check-double"></i>
                             </div>
                         `;
                         chatArea.appendChild(bubble);
@@ -2006,13 +1567,10 @@
                     if (badge) badge.textContent = approvedList.length + (currentLang === 'ar' ? ' رسالة' : ' msgs');
                     chatArea.scrollTop = chatArea.scrollHeight;
                 }
-            } catch (err) {
-                console.log('Chat waiting for approved reviews');
-            }
+            } catch (err) {}
         }
         loadApprovedReviews();
 
-        /* SECURED REVIEW SUBMISSION */
         async function submitClientReview(e) {
             e.preventDefault();
             const btn = document.getElementById('revSubmitBtn');
@@ -2024,7 +1582,7 @@
             const lastSubmit = Number(localStorage.getItem('lastReviewSubmit') || 0);
             if (Date.now() - lastSubmit < 60000) {
                 statusMsg.style.display = 'block';
-                statusMsg.style.color = '#FCD34D';
+                statusMsg.style.color = '#B45309';
                 statusMsg.textContent = currentLang === 'ar'
                     ? 'استنى دقيقة قبل ما تبعت تقييم تاني.'
                     : 'Please wait a minute before sending another review.';
@@ -2038,7 +1596,7 @@
 
             if (name.length < 2 || brand.length < 2 || review.length < 10) {
                 statusMsg.style.display = 'block';
-                statusMsg.style.color = '#FCA5A5';
+                statusMsg.style.color = 'var(--danger)';
                 statusMsg.textContent = currentLang === 'ar'
                     ? 'تأكد إنك كاتب الاسم والبراند ورأيك بشكل واضح (على الأقل 10 حروف).'
                     : 'Please fill in your name, brand, and a review of at least 10 characters.';
@@ -2054,74 +1612,37 @@
                 });
                 localStorage.setItem('lastReviewSubmit', String(Date.now()));
                 statusMsg.style.display = 'block';
-                statusMsg.style.color = 'var(--blue-cyan)';
+                statusMsg.style.color = '#15803D';
                 statusMsg.textContent = currentLang === 'ar'
                     ? 'رسالتك اتبعتت وهتنزل في الشات بعد المراجعة.'
                     : 'Your message was sent and will appear in the chat after review.';
                 document.getElementById('clientReviewForm').reset();
             } catch (err) {
-                statusMsg.style.display = 'block'; statusMsg.style.color = '#FCA5A5';
+                statusMsg.style.display = 'block'; statusMsg.style.color = 'var(--danger)';
                 statusMsg.textContent = currentLang === 'ar' ? 'حصلت مشكلة في الإرسال، جرب تاني.' : 'Something went wrong, please try again.';
             } finally {
                 btn.disabled = false; btn.style.opacity = '1';
             }
         }
 
+        /* Scroll Reveal */
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry, i) => {
-                if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('in-view'), i * 80); revealObserver.unobserve(entry.target); }
+                if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('in-view'), i * 60); revealObserver.unobserve(entry.target); }
             });
-        }, { threshold: 0.1 });
+        }, { threshold: 0.08 });
         document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
 
-        if (window.matchMedia('(pointer: fine)').matches) {
-            const cursorPill = document.getElementById('cursorPill');
-            window.addEventListener('mousemove', (e) => {
-                cursorPill.style.left = e.clientX + 'px'; cursorPill.style.top = (e.clientY - 22) + 'px';
-                if (e.target.closest('.cursor-watch')) { cursorPill.textContent = 'REEL ▶'; cursorPill.classList.add('active'); }
-                else if (e.target.closest('.cursor-zoom')) { cursorPill.textContent = 'ZOOM 🔍'; cursorPill.classList.add('active'); }
-                else cursorPill.classList.remove('active');
-            });
-
-            document.querySelectorAll('.tilt-card').forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    if (document.body.classList.contains('destroyed')) return;
-                    const rect = card.getBoundingClientRect();
-                    const rotateX = (((e.clientY - rect.top) - rect.height / 2) / (rect.height / 2)) * -4.5;
-                    const rotateY = (((e.clientX - rect.left) - rect.width / 2) / (rect.width / 2)) * 4.5;
-                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-                });
-                card.addEventListener('mouseleave', () => {
-                    if (document.body.classList.contains('destroyed')) return;
-                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-                });
-            });
-
-            document.querySelectorAll('.magnetic-btn').forEach(btn => {
-                btn.addEventListener('mousemove', (e) => {
-                    const rect = btn.getBoundingClientRect();
-                    btn.style.transform = `translate(${(e.clientX - rect.left - rect.width / 2) * 0.22}px, ${(e.clientY - rect.top - rect.height / 2) * 0.22}px)`;
-                });
-                btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0px, 0px)'; });
-            });
-        }
-
-        /* SAFE LIGHTBOX */
+        /* Safe Lightbox */
         function openLightbox(src) {
             const lb = document.getElementById('lightbox');
             const img = document.getElementById('lightboxImg');
             const probe = new Image();
-            probe.onload = () => {
-                img.src = src;
-                lb.classList.add('open');
-            };
-            probe.onerror = () => {
-                console.warn('Image failed to load:', src);
-            };
+            probe.onload = () => { img.src = src; lb.classList.add('open'); };
             probe.src = src;
         }
 
-        /* REAL HOOKS DB */
+        /* Real Hooks DB */
         const hooksDB = {
             bakery: {
                 ar: [
@@ -2149,7 +1670,7 @@
             },
             food: {
                 ar: [
-                    "الدفا عفا، وورق العنب هو اللي يضبط مزاجك في هالبرد 🔥",
+                    "الدفا عفا، وورق العنب هو اللي يضبط مزاجك في هالبرد",
                     "السر مش في المكونات.. السر في الحكاية",
                     "مش أي أكل يملى العين قبل البطن!",
                     "الطاجن ده مش بيتاكل، بيتسكت قدامه شوية الأول",
@@ -2157,7 +1678,7 @@
                     "الجوع مش محتاج تفكير كتير.. محتاج طلب واحد يوصلك سخن"
                 ],
                 en: [
-                    "Warmth is a cure, and stuffed grape leaves fix this cold mood 🔥",
+                    "Warmth is a cure, and stuffed grape leaves fix this cold mood.",
                     "The secret isn't the ingredients. It's the story.",
                     "Not every plate wins you over from the first glance.",
                     "You don't just eat this casserole. You pause and stare first.",
@@ -2167,16 +1688,16 @@
             },
             cafes: {
                 ar: [
-                    "ودّع الاستريس مع الأيس سبانش لاتيه ✨",
-                    "انت على بُعد ضغطة واحدة من الروقان ✨",
+                    "ودّع الاستريس مع الأيس سبانش لاتيه",
+                    "انت على بُعد ضغطة واحدة من الروقان",
                     "مو مجرد ميلك شيك.. رحلة أوريو وكريمة تعدي حر الصيف",
                     "القهوة دي بتظبط المود قبل ما تخلص أول رشفة",
                     "مو كل برد يحتاج دفا.. أحياناً آيس كوفي يعدّل اليوم",
                     "لو يومك طويل، الكوباية دي هي الفاصل اللي تحتاجه"
                 ],
                 en: [
-                    "Say goodbye to stress with an iced Spanish latte ✨",
-                    "You're one tap away from pure chill ✨",
+                    "Say goodbye to stress with an iced Spanish latte.",
+                    "You're one tap away from pure chill.",
                     "More than a milkshake — Oreo layers built for summer heat.",
                     "This coffee fixes your mood before the first sip is gone.",
                     "Not every mood needs warmth. Sometimes an iced coffee resets the day.",
@@ -2185,7 +1706,7 @@
             },
             perfumes: {
                 ar: [
-                    "الثقة ما تحتاج تبرير.. عطر واحد يكفي ✨",
+                    "الثقة ما تحتاج تبرير.. عطر واحد يكفي",
                     "ليش تختار عطر واحد إذا يمديك تاخذهم كلهم؟",
                     "تنوع يعكس ذوقك وثبات يليق بهيبتك",
                     "لأنكم تستاهلون الأجود دائماً.. هديتكم علينا",
@@ -2194,7 +1715,7 @@
                     "رشة واحدة تكفي تخلي المكان يعرف إنك جيت"
                 ],
                 en: [
-                    "Confidence needs no explaining. One perfume is enough ✨",
+                    "Confidence needs no explaining. One perfume is enough.",
                     "Why pick one scent when you can have them all?",
                     "Variety that matches your taste, longevity that fits your presence.",
                     "Because you deserve the best, your gift is on us.",
@@ -2205,16 +1726,16 @@
             },
             snacks: {
                 ar: [
-                    "وش أحلى من سهرة حلوة ونقنقة ألذ؟ 😍",
-                    "الدفا عفا، وورق العنب هو اللي يضبط مزاجك في هالبرد 🔥",
+                    "وش أحلى من سهرة حلوة ونقنقة ألذ؟",
+                    "الدفا عفا، وورق العنب هو اللي يضبط مزاجك في هالبرد",
                     "لو كوباية الشاي بلبن من غير نواعم جنبها يبقى أكيد في حاجة ناقصة",
                     "الكيس ده لو انفتح في القعدة، ما يطوّل خمس دقايق",
                     "سهرة الخميس ما تكمل بدون نقنقة صح",
                     "مو لازم تجوع عشان تطلب.. أحياناً المزاج هو اللي يطلب"
                 ],
                 en: [
-                    "What's better than a good hangout with even better snacks? 😍",
-                    "Warmth is a cure, and stuffed grape leaves fix this cold mood 🔥",
+                    "What's better than a good hangout with even better snacks?",
+                    "Warmth is a cure, and stuffed grape leaves fix this cold mood.",
                     "Tea without something crunchy next to it just feels incomplete.",
                     "Open that bag in a hangout and it's gone in five minutes.",
                     "Thursday night doesn't count without the right snacks.",
@@ -2230,12 +1751,12 @@
             hookIndex = (hookIndex + 1) % list.length;
             const chosenHook = list[hookIndex];
             const outputEl = document.getElementById('hookOutput');
-            outputEl.style.opacity = '0'; outputEl.style.transform = 'translateY(8px)';
+            outputEl.style.opacity = '0';
             setTimeout(() => {
                 outputEl.textContent = `"${chosenHook}"`;
-                outputEl.style.opacity = '1'; outputEl.style.transform = 'translateY(0)';
+                outputEl.style.opacity = '1';
                 updateWhatsappLink(chosenHook);
-            }, 180);
+            }, 150);
         }
 
         function updateWhatsappLink(hookText) {
@@ -2250,12 +1771,12 @@
             isHookMode = !isHookMode;
             document.getElementById('hookToggle').classList.toggle('active');
             const headline = document.getElementById('heroHeadline'), subtext = document.getElementById('heroSubtext');
-            headline.style.opacity = '0'; headline.style.transform = 'scale(0.96)';
+            headline.style.opacity = '0';
             setTimeout(() => {
                 if (isHookMode) {
                     headline.innerHTML = currentLang === 'ar'
-                        ? 'السر مش في المكونات.. <span class="gradient-text">السر في الحكاية</span> اللي بتوقف الناس من أول 3 ثواني!'
-                        : 'The secret isn’t the ingredients.. <span class="gradient-text">it’s the story</span> that stops people in 3 seconds!';
+                        ? 'السر مش في المكونات.. <span class="accent-word">السر في الحكاية</span> اللي بتوقف الناس من أول 3 ثواني!'
+                        : 'The secret isn’t the ingredients.. <span class="accent-word">it’s the story</span> that stops people in 3 seconds!';
                     subtext.textContent = currentLang === 'ar'
                         ? 'أنا عبدالرحمن خالد. بكتب كوبي وسكريبتات ريلز بالعامية المصرية والسعودية وبمنتج فيديوهات قصيرة بتشد عين المشاهد وتخليه يكمل للآخر ويطلب.'
                         : 'I’m Abdelrahman Khaled. I write Egyptian and Saudi ad copy and Reels scripts, and edit short-form videos people actually finish watching.';
@@ -2265,8 +1786,8 @@
                         ? 'شغل محتوى سوشيال ميديا وإعلانات ومونتاج فيديوهات للبراندات في مصر والسعودية.'
                         : 'Social media copywriting, ad scripts, and short-form video editing for brands in Egypt and Saudi Arabia.';
                 }
-                headline.style.opacity = '1'; headline.style.transform = 'scale(1)';
-            }, 180);
+                headline.style.opacity = '1';
+            }, 150);
         }
 
         let captionInterval;
@@ -2294,7 +1815,7 @@
                 idx++;
                 if (idx < lines.length) {
                     display.style.opacity = '0';
-                    setTimeout(() => { display.textContent = lines[idx]; display.style.opacity = '1'; }, 150);
+                    setTimeout(() => { display.textContent = lines[idx]; display.style.opacity = '1'; }, 140);
                 } else { clearInterval(captionInterval); wave.classList.remove('playing'); btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i>'; }
             }, 2400);
         }
