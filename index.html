@@ -1,2164 +1,565 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>عبدالرحمن خالد | كاتب محتوى سوشيال ميديا ومونتير</title>
-
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="أنا عبدالرحمن خالد. بكتب كوبي وسكريبتات ريلز بالعامية المصرية والسعودية وبمنتج فيديوهات قصيرة بتشد عين المشاهد وتخليه يكمل للآخر ويطلب.">
-    <meta name="keywords" content="عبدالرحمن خالد, كاتب محتوى, سوشيال ميديا, مونتير ريلز, copywriter, reels editor, كتابة اعلانات, هوكات تسويقية">
-    <meta name="author" content="عبدالرحمن خالد عبدالحكيم">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://abdalrahmanportofolio.vercel.app/">
-
-    <!-- Open Graph / Social Sharing -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://abdalrahmanportofolio.vercel.app/">
-    <meta property="og:title" content="عبدالرحمن خالد | كاتب محتوى سوشيال ميديا ومونتير">
-    <meta property="og:description" content="السر مش في المكونات.. السر في الحكاية اللي بتوقف الناس من أول 3 ثواني! شوف شغلي، جرب مولد الهوكات، وكلمني نبدأ مشروعك.">
-    <meta property="og:image" content="https://abdalrahmanportofolio.vercel.app/profile.jpg">
-    <meta property="og:locale" content="ar_EG">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://abdalrahmanportofolio.vercel.app/">
-    <meta name="twitter:title" content="عبدالرحمن خالد | كاتب محتوى سوشيال ميديا ومونتير">
-    <meta name="twitter:description" content="كتابة محتوى وسكريبتات ريلز ومونتاج فيديوهات قصيرة للبراندات في مصر والسعودية.">
-    <meta name="twitter:image" content="https://abdalrahmanportofolio.vercel.app/profile.jpg">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lalezar&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --bg: #F7F6F2;
-            --surface: #FFFFFF;
-            --surface-soft: #EFECE6;
-            --text: #111111;
-            --text-muted: #55544E;
-            --accent: #D9480F;
-            --accent-soft: #FFF4EE;
-            --border: #111111;
-            --border-subtle: #DFDDD4;
-            --danger: #B91C1C;
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 16px;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-        html {
-            scroll-behavior: smooth;
-            overflow-x: clip;
-            max-width: 100%;
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: 'IBM Plex Sans Arabic', sans-serif;
-            overflow-x: clip;
-            max-width: 100%;
-            width: 100%;
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
-            position: relative;
-        }
-
-        /* Subtle Animated Dot-Grid Background */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            background-image: radial-gradient(rgba(17, 17, 17, 0.11) 1.25px, transparent 1.25px);
-            background-size: 28px 28px;
-            animation: bgDotDrift 22s linear infinite;
-            opacity: 0.7;
-        }
-
-        @keyframes bgDotDrift {
-            from { background-position: 0 0; }
-            to { background-position: 56px 56px; }
-        }
-
-        body.en { font-family: 'Space Grotesk', sans-serif; }
-
-        h1, .section-title-area h2, .stat-value {
-            font-family: 'Lalezar', cursive;
-            font-weight: 400;
-            letter-spacing: 0.3px;
-            color: var(--text);
-        }
-
-        body.en h1, body.en .section-title-area h2, body.en .stat-value {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-        }
-
-        h3 { font-weight: 700; color: var(--text); }
-
-        .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-
-        /* Scroll Progress Bar */
-        .scroll-progress-track {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: transparent;
-            z-index: 1000;
-            pointer-events: none;
-        }
-
-        .scroll-progress-bar {
-            height: 100%;
-            width: 0%;
-            background: var(--accent);
-            transition: width 0.08s linear;
-        }
-
-        /* Editorial Section Numbering Divider */
-        .section-divider {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 18px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            color: var(--text);
-        }
-
-        .section-divider::after {
-            content: '';
-            flex: 1;
-            height: 2px;
-            background: var(--border);
-        }
-
-        .section-num {
-            background: var(--text);
-            color: #FFFFFF;
-            padding: 2px 9px;
-            border-radius: 5px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .section-divider.light { color: #FFFFFF; }
-        .section-divider.light::after { background: rgba(255, 255, 255, 0.55); }
-        .section-divider.light .section-num { background: #111111; color: #FFFFFF; }
-
-        /* 3D Particle Intro Overlay */
-        #particleIntroOverlay {
-            position: fixed;
-            inset: 0;
-            background: #111111;
-            z-index: 99999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        #particleIntroOverlay.intro-done {
-            opacity: 0;
-            transform: scale(1.06);
-            pointer-events: none;
-        }
-        #introParticleCanvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        /* Scroll Reveal */
-        .reveal-item {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.55s ease, transform 0.55s ease;
-        }
-        .reveal-item.in-view { opacity: 1; transform: translateY(0); }
-
-        /* Destructible Panic Transitions */
-        .destructible { will-change: transform, opacity; }
-        .destructible.collapsing {
-            transition: transform 0.8s cubic-bezier(0.55, 0.055, 0.675, 0.19), opacity 0.6s ease-in !important;
-            pointer-events: none;
-        }
-        .destructible.rewinding {
-            transition: transform 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.2), opacity 0.5s ease-out !important;
-        }
-
-        /* Sticky Bold Navbar */
-        .nav-wrapper {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(247, 246, 242, 0.94);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-bottom: 2px solid var(--border);
-        }
-
-        .floating-nav {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 12px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .nav-top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-
-        .brand-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 1.12rem;
-            font-weight: 700;
-            color: var(--text);
-            text-decoration: none;
-            white-space: nowrap;
-        }
-
-        .brand-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--accent);
-            border: 1.5px solid var(--border);
-            flex-shrink: 0;
-            animation: statusPulse 2.2s infinite;
-        }
-
-        .nav-actions { display: flex; align-items: center; gap: 10px; }
-        .nav-utility-mobile { display: none; }
-
-        .nav-link {
-            color: var(--text);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.86rem;
-            padding: 6px 10px;
-            border-radius: var(--radius-sm);
-            white-space: nowrap;
-            transition: background 0.15s;
-        }
-        .nav-link:hover { background: var(--surface-soft); }
-
-        .panic-pill {
-            background: var(--surface);
-            border: 2px solid var(--border);
-            box-shadow: 3px 3px 0 var(--border);
-            color: var(--danger);
-            padding: 6px 12px;
-            border-radius: var(--radius-sm);
-            font-family: inherit;
-            font-weight: 700;
-            font-size: 0.8rem;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: transform 0.12s, box-shadow 0.12s, background 0.15s, color 0.15s;
-        }
-        .panic-pill:hover {
-            background: var(--danger);
-            color: #FFFFFF;
-            transform: translate(-1px, -1px);
-            box-shadow: 4px 4px 0 var(--border);
-        }
-
-        .lang-pill {
-            background: var(--surface);
-            border: 2px solid var(--border);
-            box-shadow: 3px 3px 0 var(--border);
-            color: var(--text);
-            padding: 6px 12px;
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            font-weight: 700;
-            font-family: inherit;
-            font-size: 0.8rem;
-            white-space: nowrap;
-            transition: transform 0.12s, box-shadow 0.12s;
-        }
-        .lang-pill:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--border); }
-
-        /* Hero Section + Decorations */
-        .hero { padding: 56px 0 38px; }
-
-        .hero-card {
-            position: relative;
-            background-color: var(--surface);
-            background-image: radial-gradient(#E3E0D6 1px, transparent 1px);
-            background-size: 20px 20px;
-            border: 2px solid var(--border);
-            box-shadow: 6px 6px 0 var(--border);
-            border-radius: var(--radius-lg);
-            padding: 50px 42px;
-            overflow: visible;
-        }
-
-        .hero-sticker {
-            position: absolute;
-            background: #111111;
-            color: #F7F6F2;
-            border: 2px solid #111111;
-            box-shadow: 3px 3px 0 var(--accent);
-            font-size: 0.74rem;
-            font-weight: 700;
-            padding: 5px 13px;
-            border-radius: 6px;
-            z-index: 4;
-            pointer-events: none;
-            user-select: none;
-        }
-
-        .sticker-status {
-            top: -16px;
-            inset-inline-end: 28px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            animation: stickerFloat 3.6s ease-in-out infinite;
-        }
-
-        .sticker-status::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #4ADE80;
-            animation: statusPulse 1.8s infinite;
-        }
-
-        .sticker-tag {
-            bottom: -15px;
-            inset-inline-end: 34px;
-            background: var(--surface);
-            color: var(--text);
-            box-shadow: 3px 3px 0 #111111;
-            animation: stickerFloatAlt 4.2s ease-in-out infinite;
-        }
-
-        .sticker-star {
-            bottom: -18px;
-            inset-inline-start: 28px;
-            background: var(--accent);
-            color: #FFFFFF;
-            box-shadow: 3px 3px 0 #111111;
-            font-size: 1.05rem;
-            padding: 4px 10px;
-            animation: starSpinSlow 9s linear infinite;
-        }
-
-        @keyframes stickerFloat {
-            0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-            50% { transform: translateY(-6px) rotate(1.5deg); }
-        }
-
-        @keyframes stickerFloatAlt {
-            0%, 100% { transform: translateY(0) rotate(1.5deg); }
-            50% { transform: translateY(5px) rotate(-1deg); }
-        }
-
-        @keyframes statusPulse {
-            0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
-            70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
-        }
-
-        @keyframes starSpinSlow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        /* Hero staggered entrance */
-        .hero-card .hero-top-bar,
-        .hero-card .hero-title,
-        .hero-card .hero-desc,
-        .hero-card .hero-buttons {
-            animation: heroSlideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-        .hero-card .hero-title { animation-delay: 0.08s; }
-        .hero-card .hero-desc { animation-delay: 0.16s; }
-        .hero-card .hero-buttons { animation-delay: 0.24s; }
-
-        @keyframes heroSlideIn {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .hero-top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 28px;
-            padding-bottom: 22px;
-            border-bottom: 1.5px solid var(--border-subtle);
-        }
-
-        .hook-capsule {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--bg);
-            border: 2px solid var(--border);
-            padding: 6px 14px;
-            border-radius: var(--radius-sm);
-        }
-
-        .switch-text { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
-        .switch-text.highlight { color: var(--text); }
-
-        .fluid-toggle {
-            width: 44px;
-            height: 22px;
-            background: #D5D2C8;
-            border: 1.5px solid var(--border);
-            border-radius: 50px;
-            position: relative;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: 0.25s;
-        }
-        .fluid-toggle.active { background: var(--accent); }
-
-        .fluid-knob {
-            position: absolute;
-            top: 2px;
-            right: 2px;
-            width: 15px;
-            height: 15px;
-            background: #FFFFFF;
-            border: 1.5px solid var(--border);
-            border-radius: 50%;
-            transition: 0.25s ease;
-        }
-        .fluid-toggle.active .fluid-knob { right: 24px; }
-
-        .social-platforms-strip { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-        .platform-chip { font-size: 0.82rem; font-weight: 700; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
-        .platform-chip i { color: var(--accent); }
-
-        .hero-title {
-            font-size: clamp(2.15rem, 4.9vw, 3.55rem);
-            line-height: 1.24;
-            max-width: 820px;
-            margin-bottom: 18px;
-            transition: opacity 0.2s ease;
-        }
-        .hero-title .accent-word { color: var(--accent); }
-
-        .hero-desc {
-            font-size: clamp(1rem, 2vw, 1.12rem);
-            color: var(--text-muted);
-            max-width: 650px;
-            margin-bottom: 32px;
-            line-height: 1.8;
-        }
-
-        .hero-buttons { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-
-        .btn-primary {
-            background: var(--accent);
-            color: #FFFFFF;
-            padding: 13px 26px;
-            border-radius: var(--radius-sm);
-            text-decoration: none;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            border: 2px solid var(--border);
-            box-shadow: 4px 4px 0 var(--border);
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 0.94rem;
-            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
-        }
-        .btn-primary:hover {
-            background: var(--text);
-            transform: translate(-2px, -2px);
-            box-shadow: 6px 6px 0 var(--accent);
-        }
-        .btn-primary:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0 var(--border);
-        }
-
-        .btn-secondary {
-            background: var(--surface);
-            border: 2px solid var(--border);
-            box-shadow: 4px 4px 0 var(--border);
-            color: var(--text);
-            padding: 13px 24px;
-            border-radius: var(--radius-sm);
-            text-decoration: none;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 0.94rem;
-            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
-        }
-        .btn-secondary:hover {
-            background: var(--surface-soft);
-            transform: translate(-2px, -2px);
-            box-shadow: 6px 6px 0 var(--border);
-        }
-
-        /* Tilted Bold Marquee */
-        .marquee-wrapper {
-            margin: 18px 0 44px;
-            padding: 14px 0;
-            background: #111111;
-            border-top: 2px solid #111111;
-            border-bottom: 2px solid #111111;
-            transform: rotate(-1deg) scale(1.02);
-            overflow: hidden;
-            white-space: nowrap;
-        }
-        .marquee-track { display: inline-flex; gap: 36px; animation: marqueeScroll 24s linear infinite; }
-        .marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
-        .marquee-item { font-size: 1.02rem; font-weight: 700; letter-spacing: 0.08em; color: #F7F6F2; display: inline-flex; align-items: center; gap: 18px; }
-        .marquee-dot { color: var(--accent); font-size: 0.85rem; }
-
-        @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(50%); } }
-        html[dir="ltr"] .marquee-track { animation: marqueeScrollLtr 24s linear infinite; }
-        @keyframes marqueeScrollLtr { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-        /* Bento Grid */
-        .bento-section { padding: 16px 0 54px; }
-        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
-
-        .card {
-            background: var(--surface);
-            border: 2px solid var(--border);
-            box-shadow: 5px 5px 0 var(--border);
-            border-radius: var(--radius-md);
-            padding: 26px;
-            transition: transform 0.16s ease, box-shadow 0.16s ease;
-        }
-        .card-stat:hover {
-            transform: translate(-3px, -3px);
-            box-shadow: 8px 8px 0 var(--accent);
-        }
-
-        .eyebrow {
-            display: inline-block;
-            background: #111111;
-            color: #FFFFFF;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            padding: 3px 10px;
-            border-radius: 6px;
-            margin-bottom: 12px;
-        }
-
-        .card-story { grid-column: span 7; display: flex; flex-direction: column; justify-content: space-between; }
-
-        .caption-bubble {
-            background: var(--accent-soft);
-            border: 2px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 16px 20px;
-            margin: 16px 0;
-            min-height: 74px;
-            display: flex;
-            align-items: center;
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--text);
-            transition: opacity 0.2s ease;
-        }
-
-        .fluid-player {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            background: var(--bg);
-            padding: 10px 14px;
-            border-radius: var(--radius-sm);
-            border: 2px solid var(--border);
-        }
-
-        .play-circle {
-            width: 38px;
-            height: 38px;
-            border-radius: var(--radius-sm);
-            background: var(--accent);
-            color: #FFFFFF;
-            border: 2px solid var(--border);
-            cursor: pointer;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            transition: background 0.15s;
-        }
-        .play-circle:hover { background: var(--text); }
-
-        .wave-bars { display: flex; align-items: center; gap: 4px; height: 22px; flex-grow: 1; }
-        .bar { width: 3px; height: 6px; background: #C9C6BA; border-radius: 4px; }
-        .wave-bars.playing .bar { background: var(--accent); animation: smoothWave 0.6s infinite alternate; }
-        .bar:nth-child(2n) { animation-delay: 0.15s; height: 14px; }
-        .bar:nth-child(3n) { animation-delay: 0.3s; height: 20px; }
-        @keyframes smoothWave { 0% { height: 5px; } 100% { height: 22px; } }
-
-        /* Animated Multi-Photo Portrait Stack */
-        .card-photo { grid-column: span 5; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-
-        .portrait-wrapper {
-            position: relative;
-            width: 168px;
-            height: 168px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 3px solid var(--border);
-            box-shadow: 5px 5px 0 var(--accent);
-            margin-bottom: 12px;
-            background: var(--surface-soft);
-            cursor: pointer;
-        }
-
-        .portrait-slide {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
-            opacity: 0;
-            transform: scale(1.08);
-            transition: opacity 0.65s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-            pointer-events: none;
-        }
-
-        .portrait-slide.active {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        .portrait-dots {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            margin-bottom: 10px;
-        }
-
-        .portrait-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #D5D2C8;
-            border: 1px solid var(--border);
-            cursor: pointer;
-            transition: width 0.25s ease, background 0.25s ease;
-        }
-
-        .portrait-dot.active {
-            width: 20px;
-            border-radius: 10px;
-            background: var(--accent);
-        }
-
-        /* Stats Cards */
-        .card-stat { grid-column: span 4; text-align: start; }
-        .stat-value {
-            font-size: 2.35rem;
-            color: var(--text);
-            margin: 2px 0 6px;
-            font-variant-numeric: tabular-nums;
-            line-height: 1.2;
-        }
-
-        /* Section Header */
-        .section-title-area { text-align: start; margin-bottom: 26px; }
-        .section-title-area h2 { font-size: clamp(1.9rem, 3.8vw, 2.5rem); margin-bottom: 4px; }
-        .section-title-area p { color: var(--text-muted); font-size: 0.96rem; max-width: 600px; }
-
-        /* Clients & Agencies */
-        .clients-section { padding: 24px 0 58px; }
-        .clients-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-
-        .agency-card {
-            background: var(--surface);
-            border: 2px solid var(--border);
-            box-shadow: 5px 5px 0 var(--border);
-            border-radius: var(--radius-md);
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.16s ease, box-shadow 0.16s ease;
-        }
-        .agency-card:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--accent); }
-
-        .agency-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding-bottom: 16px;
-            margin-bottom: 18px;
-            border-bottom: 1.5px solid var(--border-subtle);
-        }
-
-        .agency-logo-box {
-            width: 50px;
-            height: 50px;
-            border-radius: var(--radius-sm);
-            background: var(--bg);
-            border: 2px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
-        .agency-logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 6px; display: block; }
-        .agency-logo-fallback { font-size: 1.25rem; color: var(--text); }
-
-        .agency-title-wrap h3 { font-size: 1.05rem; line-height: 1.3; }
-        .agency-subtitle { font-size: 0.78rem; color: var(--accent); font-weight: 700; }
-
-        .logos-wall { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: auto; }
-
-        .brand-logo-tile {
-            height: 70px;
-            border-radius: var(--radius-sm);
-            background: var(--bg);
-            border: 1.5px solid var(--border);
-            padding: 10px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.15s ease;
-        }
-        .brand-logo-tile:hover { transform: scale(1.04); }
-        .brand-logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
-
-        /* Full-Width Color Block: Hook Generator */
-        .generator-band {
-            background: var(--accent);
-            border-top: 2px solid var(--border);
-            border-bottom: 2px solid var(--border);
-            padding: 58px 0;
-            margin: 12px 0 42px;
-        }
-
-        .generator-card {
-            background: var(--surface);
-            border: 2px solid var(--border);
-            box-shadow: 8px 8px 0 #111111;
-            border-radius: var(--radius-lg);
-            padding: 36px 32px;
-        }
-
-        .generator-controls { display: flex; align-items: center; gap: 12px; margin: 22px 0; flex-wrap: wrap; }
-
-        .dialect-switch {
-            display: inline-flex;
-            background: var(--bg);
-            border: 2px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 4px;
-            gap: 4px;
-            box-shadow: 3px 3px 0 var(--border);
-        }
-
-        .dialect-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            font-family: inherit;
-            font-weight: 700;
-            font-size: 0.9rem;
-            padding: 8px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background 0.15s, color 0.15s;
-            white-space: nowrap;
-        }
-
-        .dialect-btn.active {
-            background: var(--text);
-            color: #FFFFFF;
-        }
-
-        .hook-output-box {
-            background: var(--accent-soft);
-            border: 2px solid var(--border);
-            box-shadow: 4px 4px 0 #111111;
-            border-radius: var(--radius-md);
-            padding: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        .generated-hook-text {
-            font-size: clamp(1.1rem, 2.6vw, 1.35rem);
-            font-weight: 700;
-            color: var(--text);
-            line-height: 1.5;
-            flex: 1;
-            min-width: 240px;
-            transition: opacity 0.2s ease;
-        }
-
-        /* Portfolio Carousel */
-        .portfolio-section { padding: 24px 0 54px; overflow: hidden; }
-
-        .portfolio-carousel-outer {
-            position: relative;
-            width: 100%;
-            overflow: hidden;
-            padding: 12px 0 18px;
-            mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
-        }
-
-        .portfolio-track { display: flex; gap: 20px; width: max-content; animation: scrollPortfolioRtl 56s linear infinite; }
-        html[dir="ltr"] .portfolio-track { animation: scrollPortfolioLtr 56s linear infinite; }
-        .portfolio-carousel-outer:hover .portfolio-track { animation-play-state: paused; }
-
-        @keyframes scrollPortfolioRtl { 0% { transform: translateX(50%); } 100% { transform: translateX(0); } }
-        @keyframes scrollPortfolioLtr { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
-
-        .smooth-clip {
-            width: 320px;
-            flex-shrink: 0;
-            background: var(--surface);
-            border: 2px solid var(--border);
-            box-shadow: 5px 5px 0 var(--border);
-            border-radius: var(--radius-md);
-            padding: 16px;
-            cursor: pointer;
-            transition: transform 0.16s ease, box-shadow 0.16s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .smooth-clip:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--accent); }
-
-        .clip-visual {
-            height: 210px;
-            border-radius: var(--radius-sm);
-            background: var(--surface-soft);
-            border: 1.5px solid var(--border);
-            margin-bottom: 14px;
-            overflow: hidden;
-        }
-        .clip-visual img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 0.35s ease; }
-        .smooth-clip:hover .clip-visual img { transform: scale(1.04); }
-
-        .clip-tag {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--accent);
-            margin-bottom: 6px;
-        }
-
-        /* Client Reviews Split Layout */
-        .reviews-section { padding: 24px 0 72px; scroll-margin-top: 84px; }
-
-        .reviews-split {
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 20px;
-            align-items: start;
-        }
-
-        .chat-window {
-            background: var(--surface);
-            border: 2px solid var(--border);
-            box-shadow: 6px 6px 0 var(--border);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            height: 490px;
-        }
-
-        .chat-header {
-            background: #111111;
-            color: #FFFFFF;
-            padding: 14px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .chat-header-info { display: flex; align-items: center; gap: 12px; }
-
-        .chat-avatar-badge {
-            width: 38px;
-            height: 38px;
-            border-radius: var(--radius-sm);
-            background: var(--accent);
-            color: #FFFFFF;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.95rem;
-            flex-shrink: 0;
-        }
-
-        .chat-online-dot {
-            display: inline-block;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #4ADE80;
-            margin-inline-end: 5px;
-        }
-
-        .chat-messages-area {
-            flex: 1;
-            padding: 20px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            background: var(--bg);
-        }
-
-        .chat-bubble {
-            max-width: 88%;
-            background: var(--surface);
-            border: 2px solid var(--border);
-            box-shadow: 3px 3px 0 var(--border);
-            border-radius: var(--radius-md);
-            padding: 14px 16px;
-            align-self: flex-start;
-        }
-
-        .chat-bubble.reply-me {
-            align-self: flex-end;
-            background: var(--accent-soft);
-            border-color: var(--border);
-            box-shadow: 3px 3px 0 var(--accent);
-            max-width: 82%;
-        }
-
-        .chat-sender-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
-        .chat-sender-name { font-weight: 700; font-size: 0.88rem; color: var(--text); }
-        .chat-sender-brand { font-size: 0.76rem; color: var(--accent); font-weight: 600; }
-        .chat-msg-text { font-size: 0.92rem; line-height: 1.65; color: var(--text); }
-        .chat-msg-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 0.75rem; color: var(--text-muted); }
-        .chat-stars { color: var(--accent); letter-spacing: 1px; }
-
-        /* Review Form */
-        .review-form-card {
-            background: var(--surface);
-            border: 2px solid var(--border);
-            box-shadow: 6px 6px 0 var(--border);
-            border-radius: var(--radius-md);
-            padding: 28px 24px;
-        }
-
-        .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
-
-        .form-input, .form-textarea {
-            width: 100%;
-            background: var(--bg);
-            border: 2px solid var(--border);
-            color: var(--text);
-            padding: 12px 14px;
-            border-radius: var(--radius-sm);
-            font-family: inherit;
-            font-size: 0.94rem;
-            outline: none;
-        }
-        .form-input:focus, .form-textarea:focus { background: var(--surface); box-shadow: 3px 3px 0 var(--accent); }
-
-        .star-picker { display: flex; align-items: center; gap: 6px; margin: 14px 0 4px; font-size: 1.45rem; cursor: pointer; }
-        .star-picker span { color: #D5D2C8; transition: color 0.15s; }
-        .star-picker span.active { color: var(--accent); }
-
-        .form-status-msg { margin-top: 12px; font-weight: 700; font-size: 0.88rem; color: var(--accent); display: none; }
-
-        /* Lightbox */
-        .lightbox { position: fixed; inset: 0; background: rgba(17, 17, 17, 0.92); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px; }
-        .lightbox.open { display: flex; }
-        .lightbox img { max-width: 94%; max-height: 88vh; border-radius: var(--radius-sm); border: 2px solid #FFFFFF; background: #FFFFFF; }
-
-        /* Panic Overlay */
-        .panic-overlay {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            width: 100vw;
-            height: 100vh;
-            height: 100dvh;
-            background: rgba(17, 17, 17, 0.84);
-            z-index: 99999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            overflow: hidden;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.35s ease;
-        }
-        .panic-overlay.visible { opacity: 1; pointer-events: all; }
-
-        body.destroyed { overflow: hidden !important; position: fixed; width: 100%; height: 100dvh; }
-
-        .panic-modal {
-            width: 100%;
-            max-width: 460px;
-            max-height: 90dvh;
-            overflow-y: auto;
-            background: var(--surface);
-            border: 2px solid var(--border);
-            box-shadow: 8px 8px 0 var(--accent);
-            border-radius: var(--radius-lg);
-            padding: 32px 24px;
-            text-align: center;
-            transform: scale(0.92);
-            transition: transform 0.35s ease;
-        }
-        .panic-overlay.visible .panic-modal { transform: scale(1); }
-
-        .timeline-badge {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            color: #FFFFFF;
-            background: var(--danger);
-            border: 1.5px solid var(--border);
-            padding: 4px 10px;
-            border-radius: 6px;
-            margin-bottom: 14px;
-        }
-
-        .panic-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; align-items: center; }
-        .panic-wa-link { color: var(--accent); font-size: 0.9rem; font-weight: 700; text-decoration: none; }
-        .panic-wa-link:hover { text-decoration: underline; }
-
-        footer {
-            background: #111111;
-            color: #F7F6F2;
-            padding: 26px 20px;
-            font-size: 0.88rem;
-        }
-        .footer-inner {
-            max-width: 1120px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .footer-links { display: flex; gap: 18px; }
-        .footer-links a { color: #F7F6F2; text-decoration: none; font-weight: 600; }
-        .footer-links a:hover { color: var(--accent); }
-
-        /* Mobile */
-        @media (max-width: 900px) {
-            .floating-nav { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 16px; }
-            .nav-top-row { width: 100%; }
-            .nav-utility-mobile { display: flex; align-items: center; gap: 6px; }
-            .nav-utility-desktop { display: none; }
-            .nav-actions { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
-            .nav-actions::-webkit-scrollbar { display: none; }
-
-            .hero { padding: 36px 0 28px; }
-            .hero-card { padding: 32px 20px; box-shadow: 5px 5px 0 var(--border); }
-            .sticker-status { inset-inline-end: 14px; font-size: 0.66rem; }
-            .sticker-tag { display: none; }
-            .sticker-star { inset-inline-start: 14px; bottom: -14px; }
-            .hero-buttons { flex-direction: column; width: 100%; }
-            .hero-buttons a { width: 100%; }
-
-            .card-story, .card-photo, .card-stat { grid-column: span 12; }
-            .clients-grid { grid-template-columns: 1fr; }
-            .generator-band { padding: 40px 0; }
-            .generator-card { padding: 26px 20px; }
-            .generator-controls { flex-direction: column; align-items: stretch; }
-            .dialect-switch { width: 100%; }
-            .dialect-btn { flex: 1; text-align: center; }
-            .generator-controls .btn-primary { width: 100%; }
-            .hook-output-box { flex-direction: column; align-items: stretch; }
-
-            .smooth-clip { width: 275px; }
-            .reviews-split { grid-template-columns: 1fr; }
-            .chat-window { height: 400px; }
-            .panic-modal { padding: 24px 18px; }
-            .panic-modal h2 { font-size: 1.55rem !important; }
-            .footer-inner { flex-direction: column; text-align: center; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>عبدالرحمن خالد | كاتب محتوى سوشيال ميديا ومونتير</title>
+<meta name="description" content="أنا عبدالرحمن خالد. بكتب كوبي وسكريبتات ريلز بالعامية المصرية والسعودية وبمنتج فيديوهات قصيرة بتشد عين المشاهد وتخليه يكمل للآخر ويطلب.">
+<meta name="author" content="عبدالرحمن خالد عبدالحكيم">
+<link rel="canonical" href="https://abdalrahmanportofolio.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="عبدالرحمن خالد | كاتب محتوى سوشيال ميديا ومونتير">
+<meta property="og:description" content="السر مش في المكونات.. السر في الحكاية اللي بتوقف الناس من أول 3 ثواني!">
+<meta property="og:image" content="https://abdalrahmanportofolio.vercel.app/profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lalezar&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--bg:#F7F6F2;--surface:#FFFFFF;--surface-soft:#EFECE6;--text:#111111;--text-muted:#55544E;--accent:#D9480F;--accent-soft:#FFF4EE;--border:#111111;--border-subtle:#DFDDD4;--danger:#B91C1C;--radius-sm:8px;--radius-md:12px;--radius-lg:16px}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;overflow-x:clip;max-width:100%}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;overflow-x:clip;max-width:100%;width:100%;line-height:1.7;-webkit-font-smoothing:antialiased;position:relative}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(17,17,17,.11) 1.25px,transparent 1.25px);background-size:28px 28px;animation:bgDotDrift 22s linear infinite;opacity:.7}
+@keyframes bgDotDrift{from{background-position:0 0}to{background-position:56px 56px}}
+body.en{font-family:'Space Grotesk',sans-serif}
+h1,.section-title-area h2,.stat-value{font-family:'Lalezar',cursive;font-weight:400;letter-spacing:.3px;color:var(--text)}
+body.en h1,body.en .section-title-area h2,body.en .stat-value{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.03em}
+h3{font-weight:700;color:var(--text)}
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+.scroll-progress-track{position:fixed;top:0;left:0;right:0;height:4px;background:transparent;z-index:1000;pointer-events:none}
+.scroll-progress-bar{height:100%;width:0%;background:var(--accent);transition:width .08s linear}
+.section-divider{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:.82rem;font-weight:700;letter-spacing:.05em;color:var(--text)}
+.section-divider::after{content:'';flex:1;height:2px;background:var(--border)}
+.section-num{background:var(--text);color:#fff;padding:2px 9px;border-radius:5px;font-variant-numeric:tabular-nums}
+.section-divider.light{color:#fff}
+.section-divider.light::after{background:rgba(255,255,255,.55)}
+.section-divider.light .section-num{background:#111}
+#particleIntroOverlay{position:fixed;inset:0;background:#111;z-index:99999;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+#particleIntroOverlay.intro-done{opacity:0;transform:scale(1.06);pointer-events:none}
+#introParticleCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.reveal-item{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.reveal-item.in-view{opacity:1;transform:translateY(0)}
+.destructible{will-change:transform,opacity}
+.destructible.collapsing{transition:transform .8s cubic-bezier(.55,.055,.675,.19),opacity .6s ease-in!important;pointer-events:none}
+.destructible.rewinding{transition:transform .9s cubic-bezier(.175,.885,.32,1.2),opacity .5s ease-out!important}
+.nav-wrapper{position:sticky;top:0;z-index:100;background:rgba(247,246,242,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:2px solid var(--border)}
+.floating-nav{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.nav-top-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand-pill{display:inline-flex;align-items:center;gap:8px;font-size:1.12rem;font-weight:700;color:var(--text);text-decoration:none;white-space:nowrap}
+.brand-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);border:1.5px solid var(--border);flex-shrink:0;animation:statusPulse 2.2s infinite}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-utility-mobile{display:none}
+.nav-link{color:var(--text);text-decoration:none;font-weight:600;font-size:.86rem;padding:6px 10px;border-radius:var(--radius-sm);white-space:nowrap;transition:background .15s}
+.nav-link:hover{background:var(--surface-soft)}
+.panic-pill,.lang-pill{background:var(--surface);border:2px solid var(--border);box-shadow:3px 3px 0 var(--border);padding:6px 12px;border-radius:var(--radius-sm);font-family:inherit;font-weight:700;font-size:.8rem;cursor:pointer;white-space:nowrap;transition:transform .12s,box-shadow .12s,background .15s,color .15s}
+.panic-pill{color:var(--danger)}
+.panic-pill:hover{background:var(--danger);color:#fff;transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--border)}
+.lang-pill{color:var(--text)}
+.lang-pill:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--border)}
+.hero{padding:56px 0 38px}
+.hero-card{position:relative;background-color:var(--surface);background-image:radial-gradient(#E3E0D6 1px,transparent 1px);background-size:20px 20px;border:2px solid var(--border);box-shadow:6px 6px 0 var(--border);border-radius:var(--radius-lg);padding:50px 42px;overflow:visible}
+.hero-sticker{position:absolute;background:#111;color:#F7F6F2;border:2px solid #111;box-shadow:3px 3px 0 var(--accent);font-size:.74rem;font-weight:700;padding:5px 13px;border-radius:6px;z-index:4;pointer-events:none;user-select:none}
+.sticker-status{top:-16px;inset-inline-end:28px;display:inline-flex;align-items:center;gap:6px;animation:stickerFloat 3.6s ease-in-out infinite}
+.sticker-status::before{content:'';width:8px;height:8px;border-radius:50%;background:#4ADE80;animation:statusPulse 1.8s infinite}
+.sticker-star{bottom:-18px;inset-inline-start:28px;background:var(--accent);color:#fff;box-shadow:3px 3px 0 #111;font-size:1.05rem;padding:4px 10px;animation:starSpinSlow 9s linear infinite}
+@keyframes stickerFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+@keyframes statusPulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+@keyframes starSpinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.hero-card .hero-top-bar,.hero-card .hero-title,.hero-card .hero-desc,.hero-card .hero-buttons{animation:heroSlideIn .6s cubic-bezier(.22,1,.36,1) both}
+.hero-card .hero-title{animation-delay:.08s}.hero-card .hero-desc{animation-delay:.16s}.hero-card .hero-buttons{animation-delay:.24s}
+@keyframes heroSlideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hero-top-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:28px;padding-bottom:22px;border-bottom:1.5px solid var(--border-subtle)}
+.hook-capsule{display:inline-flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--border);padding:6px 14px;border-radius:var(--radius-sm)}
+.switch-text{font-size:.82rem;font-weight:700;color:var(--text-muted);white-space:nowrap}
+.switch-text.highlight{color:var(--text)}
+.fluid-toggle{width:44px;height:22px;background:#D5D2C8;border:1.5px solid var(--border);border-radius:50px;position:relative;cursor:pointer;flex-shrink:0;transition:.25s}
+.fluid-toggle.active{background:var(--accent)}
+.fluid-knob{position:absolute;top:2px;right:2px;width:15px;height:15px;background:#fff;border:1.5px solid var(--border);border-radius:50%;transition:.25s ease}
+.fluid-toggle.active .fluid-knob{right:24px}
+.social-platforms-strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.platform-chip{font-size:.82rem;font-weight:700;color:var(--text);display:inline-flex;align-items:center;gap:6px}
+.platform-chip i{color:var(--accent)}
+.hero-title{font-size:clamp(2.15rem,4.9vw,3.55rem);line-height:1.24;max-width:820px;margin-bottom:18px;transition:opacity .2s ease}
+.hero-title .accent-word{color:var(--accent)}
+.hero-desc{font-size:clamp(1rem,2vw,1.12rem);color:var(--text-muted);max-width:650px;margin-bottom:32px;line-height:1.8}
+.hero-buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-primary,.btn-secondary{padding:13px 26px;border-radius:var(--radius-sm);text-decoration:none;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:2px solid var(--border);box-shadow:4px 4px 0 var(--border);cursor:pointer;font-family:inherit;font-size:.94rem;transition:transform .12s ease,box-shadow .12s ease,background .15s ease}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--text);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--accent)}
+.btn-primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--border)}
+.btn-secondary{background:var(--surface);color:var(--text)}
+.btn-secondary:hover{background:var(--surface-soft);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--border)}
+.marquee-wrapper{margin:18px 0 44px;padding:14px 0;background:#111;border-top:2px solid #111;border-bottom:2px solid #111;transform:rotate(-1deg) scale(1.02);overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:36px;animation:marqueeScroll 24s linear infinite}
+.marquee-wrapper:hover .marquee-track{animation-play-state:paused}
+.marquee-item{font-size:1.02rem;font-weight:700;letter-spacing:.08em;color:#F7F6F2;display:inline-flex;align-items:center;gap:18px}
+.marquee-dot{color:var(--accent);font-size:.85rem}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(50%)}}
+html[dir="ltr"] .marquee-track{animation:marqueeScrollLtr 24s linear infinite}
+@keyframes marqueeScrollLtr{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.bento-section{padding:16px 0 54px}
+.bento-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{background:var(--surface);border:2px solid var(--border);box-shadow:5px 5px 0 var(--border);border-radius:var(--radius-md);padding:26px;transition:transform .16s ease,box-shadow .16s ease}
+.card-stat:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
+.eyebrow{display:inline-block;background:#111;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:6px;margin-bottom:12px}
+.card-story{grid-column:span 7;display:flex;flex-direction:column;justify-content:space-between}
+.caption-bubble{background:var(--accent-soft);border:2px solid var(--border);border-radius:var(--radius-sm);padding:16px 20px;margin:16px 0;min-height:74px;display:flex;align-items:center;font-size:1.05rem;font-weight:700;color:var(--text);transition:opacity .2s ease}
+.fluid-player{display:flex;align-items:center;gap:14px;background:var(--bg);padding:10px 14px;border-radius:var(--radius-sm);border:2px solid var(--border)}
+.play-circle{width:38px;height:38px;border-radius:var(--radius-sm);background:var(--accent);color:#fff;border:2px solid var(--border);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}
+.play-circle:hover{background:var(--text)}
+.wave-bars{display:flex;align-items:center;gap:4px;height:22px;flex-grow:1}
+.bar{width:3px;height:6px;background:#C9C6BA;border-radius:4px}
+.wave-bars.playing .bar{background:var(--accent);animation:smoothWave .6s infinite alternate}
+.bar:nth-child(2n){animation-delay:.15s;height:14px}.bar:nth-child(3n){animation-delay:.3s;height:20px}
+@keyframes smoothWave{0%{height:5px}100%{height:22px}}
+.card-photo{grid-column:span 5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.portrait-wrapper{position:relative;width:168px;height:168px;border-radius:50%;overflow:hidden;border:3px solid var(--border);box-shadow:5px 5px 0 var(--accent);margin-bottom:12px;background:var(--surface-soft);cursor:pointer}
+.portrait-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transform:scale(1.08);transition:opacity .65s ease,transform .8s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.portrait-slide.active{opacity:1;transform:scale(1)}
+.portrait-dots{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px}
+.portrait-dot{width:7px;height:7px;border-radius:50%;background:#D5D2C8;border:1px solid var(--border);cursor:pointer;transition:width .25s ease,background .25s ease}
+.portrait-dot.active{width:20px;border-radius:10px;background:var(--accent)}
+.card-stat{grid-column:span 4;text-align:start}
+.stat-value{font-size:2.35rem;color:var(--text);margin:2px 0 6px;font-variant-numeric:tabular-nums;line-height:1.2}
+.section-title-area{text-align:start;margin-bottom:26px}
+.section-title-area h2{font-size:clamp(1.9rem,3.8vw,2.5rem);margin-bottom:4px}
+.section-title-area p{color:var(--text-muted);font-size:.96rem;max-width:600px}
+.clients-section{padding:24px 0 58px}
+.clients-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.agency-card{background:var(--surface);border:2px solid var(--border);box-shadow:5px 5px 0 var(--border);border-radius:var(--radius-md);padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .16s ease,box-shadow .16s ease}
+.agency-card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
+.agency-header{display:flex;align-items:center;gap:14px;padding-bottom:16px;margin-bottom:18px;border-bottom:1.5px solid var(--border-subtle)}
+.agency-logo-box{width:50px;height:50px;border-radius:var(--radius-sm);background:var(--bg);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.agency-logo-box img{width:100%;height:100%;object-fit:contain;padding:6px;display:block}
+.agency-logo-fallback{font-size:1.25rem;color:var(--text)}
+.agency-title-wrap h3{font-size:1.05rem;line-height:1.3}
+.agency-subtitle{font-size:.78rem;color:var(--accent);font-weight:700}
+.logos-wall{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:auto}
+.brand-logo-tile{height:70px;border-radius:var(--radius-sm);background:var(--bg);border:1.5px solid var(--border);padding:10px 12px;display:flex;align-items:center;justify-content:center;transition:transform .15s ease}
+.brand-logo-tile:hover{transform:scale(1.04)}
+.brand-logo-tile img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.generator-band{background:var(--accent);border-top:2px solid var(--border);border-bottom:2px solid var(--border);padding:58px 0;margin:12px 0 42px}
+.generator-card{background:var(--surface);border:2px solid var(--border);box-shadow:8px 8px 0 #111;border-radius:var(--radius-lg);padding:36px 32px}
+.generator-controls{display:flex;align-items:center;gap:12px;margin:22px 0;flex-wrap:wrap}
+.dialect-switch{display:inline-flex;background:var(--bg);border:2px solid var(--border);border-radius:var(--radius-sm);padding:4px;gap:4px;box-shadow:3px 3px 0 var(--border)}
+.dialect-btn{background:transparent;border:none;color:var(--text-muted);font-family:inherit;font-weight:700;font-size:.9rem;padding:8px 20px;border-radius:5px;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}
+.dialect-btn.active{background:var(--text);color:#fff}
+.hook-output-box{background:var(--accent-soft);border:2px solid var(--border);box-shadow:4px 4px 0 #111;border-radius:var(--radius-md);padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.generated-hook-text{font-size:clamp(1.1rem,2.6vw,1.35rem);font-weight:700;color:var(--text);line-height:1.5;flex:1;min-width:240px;transition:opacity .2s ease}
+.portfolio-section{padding:24px 0 54px;overflow:hidden;scroll-margin-top:84px}
+.portfolio-carousel-outer{position:relative;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 20px 22px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.portfolio-track{display:flex;gap:18px;width:max-content;padding-inline:10px}
+.smooth-clip{width:320px;flex-shrink:0;scroll-snap-align:start;background:var(--surface);border:2px solid var(--border);box-shadow:5px 5px 0 var(--border);border-radius:var(--radius-md);padding:16px;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease;display:flex;flex-direction:column;justify-content:space-between}
+.smooth-clip:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
+.clip-visual{height:210px;border-radius:var(--radius-sm);background:var(--surface-soft);border:1.5px solid var(--border);margin-bottom:14px;overflow:hidden}
+.clip-visual img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .35s ease}
+.smooth-clip:hover .clip-visual img{transform:scale(1.04)}
+.clip-tag{display:inline-block;font-size:.72rem;font-weight:700;color:var(--accent);margin-bottom:6px}
+.services-section{padding:24px 0 58px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:24px}
+.service-card{background:var(--surface);border:2px solid var(--border);box-shadow:5px 5px 0 var(--border);border-radius:var(--radius-md);padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .16s ease,box-shadow .16s ease}
+.service-card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--accent)}
+.service-num{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:8px;display:block}
+.service-card h3{font-size:1.15rem;margin-bottom:8px}
+.service-card p{color:var(--text-muted);font-size:.9rem;line-height:1.7;margin-bottom:16px}
+.service-cta{color:var(--text);font-weight:700;font-size:.86rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px;border-bottom:2px solid var(--accent);width:fit-content;padding-bottom:2px;transition:color .15s}
+.service-cta:hover{color:var(--accent)}
+.process-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:#111;color:#F7F6F2;border:2px solid var(--border);box-shadow:6px 6px 0 var(--accent);border-radius:var(--radius-md);padding:24px}
+.process-step strong{color:#fff;font-size:.98rem;display:block;margin-bottom:4px}
+.process-step span{color:#D4D4D0;font-size:.85rem;line-height:1.5}
+.process-badge{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.reviews-section{padding:24px 0 72px;scroll-margin-top:84px}
+.reviews-split{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+.chat-window{background:var(--surface);border:2px solid var(--border);box-shadow:6px 6px 0 var(--border);border-radius:var(--radius-md);overflow:hidden;display:flex;flex-direction:column;height:490px}
+.chat-header{background:#111;color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chat-header-info{display:flex;align-items:center;gap:12px}
+.chat-avatar-badge{width:38px;height:38px;border-radius:var(--radius-sm);background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.chat-online-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ADE80;margin-inline-end:5px}
+.chat-messages-area{flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.chat-bubble{max-width:88%;background:var(--surface);border:2px solid var(--border);box-shadow:3px 3px 0 var(--border);border-radius:var(--radius-md);padding:14px 16px;align-self:flex-start}
+.chat-bubble.reply-me{align-self:flex-end;background:var(--accent-soft);box-shadow:3px 3px 0 var(--accent);max-width:82%}
+.chat-sender-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.chat-sender-name{font-weight:700;font-size:.88rem;color:var(--text)}
+.chat-sender-brand{font-size:.76rem;color:var(--accent);font-weight:600}
+.chat-msg-text{font-size:.92rem;line-height:1.65;color:var(--text)}
+.chat-msg-footer{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:.75rem;color:var(--text-muted)}
+.chat-stars{color:var(--accent);letter-spacing:1px}
+.review-form-card{background:var(--surface);border:2px solid var(--border);box-shadow:6px 6px 0 var(--border);border-radius:var(--radius-md);padding:28px 24px}
+.form-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.form-input,.form-textarea{width:100%;background:var(--bg);border:2px solid var(--border);color:var(--text);padding:12px 14px;border-radius:var(--radius-sm);font-family:inherit;font-size:.94rem;outline:none}
+.form-input:focus,.form-textarea:focus{background:var(--surface);box-shadow:3px 3px 0 var(--accent)}
+.star-picker{display:flex;align-items:center;gap:6px;margin:14px 0 4px;font-size:1.45rem;cursor:pointer}
+.star-picker span{color:#D5D2C8;transition:color .15s}.star-picker span.active{color:var(--accent)}
+.form-status-msg{margin-top:12px;font-weight:700;font-size:.88rem;color:var(--accent);display:none}
+.lightbox{position:fixed;inset:0;background:rgba(17,17,17,.92);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}.lightbox img{max-width:94%;max-height:88vh;border-radius:var(--radius-sm);border:2px solid #fff;background:#fff}
+.panic-overlay{position:fixed;inset:0;width:100vw;height:100dvh;background:rgba(17,17,17,.84);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.panic-overlay.visible{opacity:1;pointer-events:all}
+body.destroyed{overflow:hidden!important;position:fixed;width:100%;height:100dvh}
+.panic-modal{width:100%;max-width:460px;max-height:90dvh;overflow-y:auto;background:var(--surface);border:2px solid var(--border);box-shadow:8px 8px 0 var(--accent);border-radius:var(--radius-lg);padding:32px 24px;text-align:center;transform:scale(.92);transition:transform .35s ease}
+.panic-overlay.visible .panic-modal{transform:scale(1)}
+.timeline-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--danger);border:1.5px solid var(--border);padding:4px 10px;border-radius:6px;margin-bottom:14px}
+.panic-actions{display:flex;flex-direction:column;gap:12px;margin-top:24px;align-items:center}
+.panic-wa-link{color:var(--accent);font-size:.9rem;font-weight:700;text-decoration:none}
+.panic-wa-link:hover{text-decoration:underline}
+footer{background:#111;color:#F7F6F2;padding:26px 20px;font-size:.88rem}
+.footer-inner{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.footer-links a{color:#F7F6F2;text-decoration:none;font-weight:600}
+.footer-links a:hover{color:var(--accent)}
+@media (max-width:900px){
+.floating-nav{flex-direction:column;align-items:stretch;gap:10px;padding:12px 16px}
+.nav-top-row{width:100%}.nav-utility-mobile{display:flex;align-items:center;gap:6px}.nav-utility-desktop{display:none}
+.nav-actions{width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.nav-actions::-webkit-scrollbar{display:none}
+.hero{padding:36px 0 28px}.hero-card{padding:32px 20px;box-shadow:5px 5px 0 var(--border)}
+.sticker-status{inset-inline-end:14px;font-size:.66rem}.sticker-star{inset-inline-start:14px;bottom:-14px}
+.hero-buttons{flex-direction:column;width:100%}.hero-buttons a{width:100%}
+.card-story,.card-photo,.card-stat{grid-column:span 12}
+.clients-grid,.services-grid,.process-strip{grid-template-columns:1fr}
+.generator-band{padding:40px 0}.generator-card{padding:26px 20px}
+.generator-controls{flex-direction:column;align-items:stretch}.dialect-switch{width:100%}.dialect-btn{flex:1;text-align:center}.generator-controls .btn-primary{width:100%}
+.hook-output-box{flex-direction:column;align-items:stretch}
+.smooth-clip{width:275px}.reviews-split{grid-template-columns:1fr}.chat-window{height:400px}
+.panic-modal{padding:24px 18px}.panic-modal h2{font-size:1.55rem!important}
+.footer-inner{flex-direction:column;text-align:center}
+}
+</style>
 </head>
 <body>
-
-    <!-- Scroll Progress Bar -->
-    <div class="scroll-progress-track" aria-hidden="true">
-        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
-    </div>
-
-    <!-- 3D Particle PLAY Intro (Plays once per session) -->
-    <div id="particleIntroOverlay" onclick="triggerIntroExplosion()">
-        <canvas id="introParticleCanvas"></canvas>
-    </div>
-
-    <!-- Navbar -->
-    <div class="nav-wrapper destructible">
-        <nav class="floating-nav">
-            <div class="nav-top-row">
-                <a href="#" class="brand-pill">
-                    <span class="brand-dot"></span>
-                    <span data-ar="عبدالرحمن خالد" data-en="Abdelrahman Khaled">عبدالرحمن خالد</span>
-                </a>
-
-                <div class="nav-utility-mobile">
-                    <button class="panic-pill" onclick="triggerPanic()" data-ar="إياك تدوس" data-en="Don't Click">إياك تدوس</button>
-                    <button class="lang-pill" onclick="toggleLanguage()" id="langBtnMobile">EN</button>
-                </div>
-            </div>
-
-            <div class="nav-actions">
-                <a href="https://drive.google.com/drive/folders/1RjQhaHIMNksbDKdtkSSdG3Oh7-be91IM?usp=drive_link" target="_blank" class="nav-link" data-ar="أعمال المونتاج" data-en="Video Work">أعمال المونتاج</a>
-                <a href="#reviews-section" class="nav-link" data-ar="آراء العملاء" data-en="Reviews">آراء العملاء</a>
-
-                <button class="panic-pill nav-utility-desktop" onclick="triggerPanic()" data-ar="إياك تدوس هنا" data-en="Don't Click">إياك تدوس هنا</button>
-                <button class="lang-pill nav-utility-desktop" onclick="toggleLanguage()" id="langBtn">EN</button>
-            </div>
-        </nav>
-    </div>
-
-    <!-- Hero -->
-    <section class="container hero">
-        <div class="hero-card destructible">
-            <div class="hero-sticker sticker-status" data-ar="متاح لمشاريع جديدة" data-en="Available for Work">متاح لمشاريع جديدة</div>
-            <div class="hero-sticker sticker-tag" data-ar="مصري • سعودي" data-en="EG • SA Copy">مصري • سعودي</div>
-            <div class="hero-sticker sticker-star" aria-hidden="true">✦</div>
-
-            <div class="hero-top-bar">
-                <div class="hook-capsule">
-                    <span class="switch-text" data-ar="بوست عادي" data-en="Plain Ad">بوست عادي</span>
-                    <div class="fluid-toggle active" id="hookToggle" onclick="toggleHookMode()">
-                        <div class="fluid-knob"></div>
-                    </div>
-                    <span class="switch-text highlight" data-ar="كلام يوقف السكرول" data-en="Stops the Scroll">كلام يوقف السكرول</span>
-                </div>
-
-                <div class="social-platforms-strip">
-                    <span class="platform-chip"><i class="fa-brands fa-tiktok"></i> TikTok</span>
-                    <span class="platform-chip"><i class="fa-brands fa-instagram"></i> Reels</span>
-                    <span class="platform-chip"><i class="fa-brands fa-youtube"></i> Shorts</span>
-                    <span class="platform-chip"><i class="fa-solid fa-pen-nib"></i> Copywriting</span>
-                </div>
-            </div>
-
-            <h1 class="hero-title" id="heroHeadline">
-                السر مش في المكونات.. <span class="accent-word">السر في الحكاية</span> اللي بتوقف الناس من أول 3 ثواني!
-            </h1>
-            <p class="hero-desc" id="heroSubtext">
-                أنا عبدالرحمن خالد. بكتب كوبي وسكريبتات ريلز بالعامية المصرية والسعودية وبمنتج فيديوهات قصيرة بتشد عين المشاهد وتخليه يكمل للآخر ويطلب.
-            </p>
-            <div class="hero-buttons">
-                <a href="https://wa.me/201118184864" target="_blank" class="btn-primary">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span data-ar="كلمني نبدأ شغل" data-en="Start a Project">كلمني نبدأ شغل</span>
-                </a>
-                <a href="https://drive.google.com/drive/folders/1RjQhaHIMNksbDKdtkSSdG3Oh7-be91IM?usp=drive_link" target="_blank" class="btn-secondary">
-                    <i class="fa-solid fa-film"></i>
-                    <span data-ar="شوف شغل المونتاج" data-en="Video Editing Folder">شوف شغل المونتاج</span>
-                </a>
-                <a href="https://www.tiktok.com/@abdalrahman.mkt?_r=1&_t=ZS-9BxOUyq5vbY" target="_blank" class="btn-secondary">
-                    <i class="fa-brands fa-tiktok"></i>
-                    <span data-ar="حسابي على تيك توك" data-en="My TikTok">حسابي على تيك توك</span>
-                </a>
-                                <a href="mailto:abdalrahmankhaled443@gmail.com" class="btn-secondary">
-                    <i class="fa-regular fa-envelope"></i>
-                    <span data-ar="ابعتلي على الايميل" data-en="Email Me">ابعتلي على الايميل</span>
-                </a>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Tilted Bold Marquee -->
-    <div class="marquee-wrapper destructible">
-        <div class="marquee-track">
-            <span class="marquee-item">REELS & TIKTOK <span class="marquee-dot">✦</span></span>
-            <span class="marquee-item">SCROLL-STOPPING HOOKS <span class="marquee-dot">✦</span></span>
-            <span class="marquee-item">VIDEO EDITING <span class="marquee-dot">✦</span></span>
-            <span class="marquee-item">EGYPTIAN & SAUDI COPY <span class="marquee-dot">✦</span></span>
-            <span class="marquee-item">NO BORING ADS <span class="marquee-dot">✦</span></span>
-            <span class="marquee-item">REELS & TIKTOK <span class="marquee-dot">✦</span></span>
-            <span class="marquee-item">SCROLL-STOPPING HOOKS <span class="marquee-dot">✦</span></span>
-            <span class="marquee-item">VIDEO EDITING <span class="marquee-dot">✦</span></span>
-            <span class="marquee-item">EGYPTIAN & SAUDI COPY <span class="marquee-dot">✦</span></span>
-            <span class="marquee-item">NO BORING ADS <span class="marquee-dot">✦</span></span>
-        </div>
-    </div>
-
-    <!-- 01 / About Bento Grid -->
-    <section class="container bento-section destructible">
-        <div class="section-divider reveal-item">
-            <span class="section-num">01</span>
-            <span data-ar="عني" data-en="ABOUT">عني</span>
-        </div>
-
-        <div class="bento-grid">
-            <div class="card card-story reveal-item">
-                <div>
-                    <span class="eyebrow" data-ar="في 15 ثانية" data-en="In 15 Seconds">في 15 ثانية</span>
-                    <h3 data-ar="إزاي بشتغل؟ اضغط Play وشوف" data-en="How I Work? Hit Play">إزاي بشتغل؟ اضغط Play وشوف</h3>
-                </div>
-
-                <div class="caption-bubble" id="reelsCaption">
-                    "دوس Play واختصر على نفسك الكلام الطويل..."
-                </div>
-
-                <div class="fluid-player">
-                    <button class="play-circle" onclick="playBioCaptions()" id="playBioBtn" aria-label="Play story">
-                        <i class="fa-solid fa-play"></i>
-                    </button>
-                    <div class="wave-bars" id="waveform">
-                        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
-                        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
-                        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
-                        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
-                    </div>
-                    <span style="font-size: 0.82rem; color: var(--text); font-weight: 700;">00:15</span>
-                </div>
-            </div>
-
-            <div class="card card-photo reveal-item">
-                <div class="portrait-wrapper" id="portraitSlider" onclick="nextPortrait()" title="اضغط لتغيير الصورة">
-                    <img src="profile.jpg" alt="عبدالرحمن خالد" class="portrait-slide active">
-                    <img src="profile2.jpg" alt="عبدالرحمن خالد" class="portrait-slide">
-                    <img src="profile3.jpg" alt="عبدالرحمن خالد" class="portrait-slide">
-                </div>
-                <div class="portrait-dots" id="portraitDots"></div>
-                <h2 style="font-size: 1.55rem;" data-ar="عبدالرحمن خالد" data-en="Abdelrahman Khaled">عبدالرحمن خالد</h2>
-                <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 2px;" data-ar="كتابة محتوى · مونتاج ريلز · تدريب" data-en="Copywriting · Reels Editing · Training">كتابة محتوى · مونتاج ريلز · تدريب</p>
-            </div>
-
-            <div class="card card-stat reveal-item">
-                <span class="eyebrow" data-ar="التسويق والمحتوى" data-en="Content & Copy">التسويق والمحتوى</span>
-                <div class="stat-value stat-counter" data-type="year" data-target="2023" data-ar="من نوفمبر 2023" data-en="Since Nov 2023">من نوفمبر 2023</div>
-                <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="كتابة بوستات وسكريبتات بلغة الناس الحقيقية عشان يقتنعوا ويطلبوا." data-en="Posts and scripts written the way real people talk, so they actually buy.">كتابة بوستات وسكريبتات بلغة الناس الحقيقية عشان يقتنعوا ويطلبوا.</p>
-            </div>
-
-            <div class="card card-stat reveal-item">
-                <span class="eyebrow" data-ar="المونتاج والريلز" data-en="Reels Editing">المونتاج والريلز</span>
-                <div class="stat-value stat-counter" data-type="number" data-target="8" data-ar="+8 شهور خبرة" data-en="8+ Months">+8 شهور خبرة</div>
-                <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="تقطيع سريع وصوت نضيف وألوان مظبوطة تليق بهوية البراند." data-en="Tight cuts, clean sound design, and color grading that fits the brand.">تقطيع سريع وصوت نضيف وألوان مظبوطة تليق بهوية البراند.</p>
-            </div>
-
-            <div class="card card-stat reveal-item">
-                <span class="eyebrow" data-ar="التدريب والورش" data-en="Workshops & Training">التدريب والورش</span>
-                <div class="stat-value stat-counter" data-type="number" data-target="30" data-ar="+30 ساعة تدريبية" data-en="30+ Hours">+30 ساعة تدريبية</div>
-                <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="أكتر من 30 ساعة تدريب عملي على الماركتينج والمهارات الحياتية." data-en="Over 30 hours leading practical marketing and soft-skills workshops.">أكتر من 30 ساعة تدريب عملي على الماركتينج والمهارات الحياتية.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- 02 / Clients & Agencies -->
-    <section class="container clients-section destructible">
-        <div class="section-divider reveal-item">
-            <span class="section-num">02</span>
-            <span data-ar="العملاء والوكالات" data-en="CLIENTS & AGENCIES">العملاء والوكالات</span>
-        </div>
-
-        <div class="section-title-area reveal-item">
-            <h2 data-ar="براندات وشركات اشتغلت معاها" data-en="Brands & Agencies I Worked With">براندات وشركات اشتغلت معاها</h2>
-        </div>
-
-        <div class="clients-grid">
-            <div class="agency-card reveal-item">
-                <div class="agency-header">
-                    <div class="agency-logo-box">
-                        <img src="shater-logo.png" loading="lazy" alt="الشاطر إيجنسي" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="agency-logo-fallback" style="display: none;"><i class="fa-solid fa-chess-knight"></i></div>
-                    </div>
-                    <div class="agency-title-wrap">
-                        <h3 data-ar="الشاطر إيجنسي" data-en="Al-Shater Agency">الشاطر إيجنسي</h3>
-                        <span class="agency-subtitle" data-ar="من خلال الوكالة" data-en="Via Agency">من خلال الوكالة</span>
-                    </div>
-                </div>
-                <div class="logos-wall">
-                    <div class="brand-logo-tile"><img src="shater-brand1.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
-                    <div class="brand-logo-tile"><img src="shater-brand2.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
-                    <div class="brand-logo-tile"><img src="shater-brand3.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
-                    <div class="brand-logo-tile"><img src="shater-brand4.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
-                </div>
-            </div>
-
-            <div class="agency-card reveal-item">
-                <div class="agency-header">
-                    <div class="agency-logo-box">
-                        <img src="helm-logo.png" loading="lazy" alt="الحلم فور ميديا" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="agency-logo-fallback" style="display: none;"><i class="fa-solid fa-clapperboard"></i></div>
-                    </div>
-                    <div class="agency-title-wrap">
-                        <h3 data-ar="الحلم فور ميديا" data-en="Al-Helm For Media">الحلم فور ميديا</h3>
-                        <span class="agency-subtitle" data-ar="من خلال الوكالة" data-en="Via Media Agency">من خلال الوكالة</span>
-                    </div>
-                </div>
-                <div class="logos-wall">
-                    <div class="brand-logo-tile"><img src="helm-brand1.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
-                    <div class="brand-logo-tile"><img src="helm-brand2.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
-                    <div class="brand-logo-tile"><img src="helm-brand3.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
-                    <div class="brand-logo-tile"><img src="helm-brand4.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
-                </div>
-            </div>
-
-            <div class="agency-card reveal-item">
-                <div class="agency-header">
-                    <div class="agency-logo-box">
-                        <div class="agency-logo-fallback"><i class="fa-solid fa-briefcase"></i></div>
-                    </div>
-                    <div class="agency-title-wrap">
-                        <h3 data-ar="فري لانسر" data-en="Freelance">فري لانسر</h3>
-                        <span class="agency-subtitle" data-ar="شغل مباشر" data-en="Direct Clients">شغل مباشر</span>
-                    </div>
-                </div>
-                <div class="logos-wall">
-                    <div class="brand-logo-tile"><img src="free-brand1.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
-                    <div class="brand-logo-tile"><img src="free-brand2.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
-                    <div class="brand-logo-tile"><img src="free-brand3.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
-                    <div class="brand-logo-tile"><img src="free-brand4.png" loading="lazy" alt="Brand Logo" onerror="this.parentElement.style.display='none';"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 03 / Full-Width Color Block: Hook Generator -->
-    <section class="generator-band destructible">
-        <div class="container">
-            <div class="section-divider light reveal-item">
-                <span class="section-num">03</span>
-                <span data-ar="مولّد الهوكات" data-en="HOOK GENERATOR">مولّد الهوكات</span>
-            </div>
-
-            <div class="generator-card reveal-item">
-                <span class="eyebrow" data-ar="جرب أسلوبي بنفسك" data-en="Try My Style Live">جرب أسلوبي بنفسك</span>
-                <h2 style="font-family: 'Lalezar', cursive; font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 2.4rem); margin-bottom: 4px;" data-ar="مولّد الهُوكات" data-en="Hook Generator">مولّد الهُوكات</h2>
-                <p style="color: var(--text-muted); font-size: 0.95rem;" data-ar="اختار اللهجة وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية." data-en="Pick the dialect and see real hooks I've written for brands in Egypt and Saudi Arabia.">
-                    اختار اللهجة وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية.
-                </p>
-
-                <div class="generator-controls">
-                    <div class="dialect-switch" role="group" aria-label="اختر اللهجة">
-                        <button type="button" class="dialect-btn active" id="btnDialectEg" onclick="setHookDialect('eg')">
-                            <span data-ar="مصري" data-en="Egyptian">مصري</span>
-                        </button>
-                        <button type="button" class="dialect-btn" id="btnDialectSa" onclick="setHookDialect('sa')">
-                            <span data-ar="سعودي" data-en="Saudi">سعودي</span>
-                        </button>
-                    </div>
-
-                    <button class="btn-primary" onclick="generateHook()">
-                        <i class="fa-solid fa-rotate-right"></i>
-                        <span data-ar="هات هوك تاني" data-en="Another Hook">هات هوك تاني</span>
-                    </button>
-                </div>
-
-                <div class="hook-output-box">
-                    <div class="generated-hook-text" id="hookOutput">
-                        "15 نوع دانش متغرقين عسل في أفينا"
-                    </div>
-                    <a href="#" id="sendHookWa" target="_blank" class="btn-primary">
-                        <i class="fa-brands fa-whatsapp"></i>
-                        <span data-ar="عجبني الستايل.. يلا نشتغل" data-en="Like This Vibe? Let's Work">عجبني الستايل.. يلا نشتغل</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 04 / Portfolio Carousel (10 Works) -->
-    <section class="portfolio-section destructible">
-        <div class="container">
-            <div class="section-divider reveal-item">
-                <span class="section-num">04</span>
-                <span data-ar="معرض الأعمال" data-en="SELECTED WORKS">معرض الأعمال</span>
-            </div>
-
-            <div class="section-title-area reveal-item">
-                <h2 data-ar="حاجات من شغلي" data-en="My Work">حاجات من شغلي</h2>
-                <p data-ar="قف بالماوس على أي تصميم عشان يثبت، واضغط عليه لو عايز تشوفه بحجم كبير." data-en="Hover to pause, tap any card to open full size.">قف بالماوس على أي تصميم عشان يثبت، واضغط عليه لو عايز تشوفه بحجم كبير.</p>
-            </div>
-        </div>
-
-        <div class="portfolio-carousel-outer">
-            <div class="portfolio-track" id="portfolioTrack">
-                <!-- Work #1 -->
-                <div class="smooth-clip" onclick="openLightbox('work1.jpg')">
-                    <div class="clip-visual"><img src="work1.jpg" loading="lazy" alt="حملة براند جذور - Gezor"></div>
-                    <div>
-                        <span class="clip-tag" data-ar="براند جذور · Gezor" data-en="Gezor Cosmetics">براند جذور · Gezor</span>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="بشرة أصفى من الموناليزا" data-en="Clearer Skin Than Mona Lisa">بشرة أصفى من الموناليزا</h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="فكرة وكوبي ربطنا فيهم لوحة الموناليزا بمنتجات العناية بالبشرة عشان البوست يوقف أي حد." data-en="Concept and copy tying the Mona Lisa to skincare so people stop scrolling.">فكرة وكوبي ربطنا فيهم لوحة الموناليزا بمنتجات العناية بالبشرة عشان البوست يوقف أي حد.</p>
-                    </div>
-                </div>
-
-                <!-- Work #2 -->
-                <div class="smooth-clip" onclick="openLightbox('work2.jpg')">
-                    <div class="clip-visual"><img src="work2.jpg" loading="lazy" alt="حملة مطعم بنت البلد"></div>
-                    <div>
-                        <span class="clip-tag" data-ar="مطعم بنت البلد · Bent El Balad" data-en="Bent El Balad Restaurant">مطعم بنت البلد · Bent El Balad</span>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="خطوط بنت البلد للطيران" data-en="Bent El Balad Airlines">خطوط بنت البلد للطيران</h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="إعلان دليفري بدم خفيف على شكل بيان شركة طيران، عشان الناس تضحك وتطلب في نفس الوقت." data-en="A lighthearted delivery ad written like an airline announcement so people laugh and order.">إعلان دليفري بدم خفيف على شكل بيان شركة طيران، عشان الناس تضحك وتطلب في نفس الوقت.</p>
-                    </div>
-                </div>
-
-                <!-- Work #3 -->
-                <div class="smooth-clip" onclick="openLightbox('work3.jpg')">
-                    <div class="clip-visual"><img src="work3.jpg" loading="lazy" alt="حملة كافيه رونق النعناع"></div>
-                    <div>
-                        <span class="clip-tag" data-ar="كافيه رونق النعناع · Rawnaq Alnanaa" data-en="Rawnaq Alnanaa Cafe">كافيه رونق النعناع · Rawnaq Alnanaa</span>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="مو مجرد ميلك شيك.. رحلة أوريو" data-en="Not Just a Milkshake.. An Oreo Journey">مو مجرد ميلك شيك.. رحلة أوريو</h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="كوبي باللهجة السعودية لميلك شيك الأوريو راكب على تصميم مشغل موسيقى يفتح النفس." data-en="Saudi-dialect copy for an Oreo milkshake paired with a clean music-player layout.">كوبي باللهجة السعودية لميلك شيك الأوريو راكب على تصميم مشغل موسيقى يفتح النفس.</p>
-                    </div>
-                </div>
-
-                <!-- Work #4 -->
-                <div class="smooth-clip" onclick="openLightbox('work4.jpg')">
-                    <div class="clip-visual"><img src="work4.jpg" loading="lazy" alt="حملة عطر راق"></div>
-                    <div>
-                        <span class="clip-tag" data-ar="راق للعطور · RAAQ" data-en="RAAQ Perfumes">راق للعطور · RAAQ</span>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="عطر Hero.. الثقة ما تحتاج تبرير" data-en="Hero Perfume.. Confidence Needs No Explaining">عطر Hero.. الثقة ما تحتاج تبرير</h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="كلام قصير وواثق بلهجة سعودية بيضاء بيعبر عن ثبات العطر وحضوره." data-en="Short, confident copy in white Saudi dialect capturing the scent's lasting presence.">كلام قصير وواثق بلهجة سعودية بيضاء بيعبر عن ثبات العطر وحضوره.</p>
-                    </div>
-                </div>
-
-                <!-- Work #5 -->
-                <div class="smooth-clip" onclick="openLightbox('work5.jpg')">
-                    <div class="clip-visual"><img src="work5.jpg" loading="lazy" alt="حملة براند جذور - روبانزل"></div>
-                    <div>
-                        <span class="clip-tag" data-ar="براند جذور · Gezor" data-en="Gezor Cosmetics">براند جذور · Gezor</span>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="سر شعر روبانزل مش الوردة السحرية" data-en="Rapunzel’s Hair Secret Isn't the Magic Flower">سر شعر روبانزل مش الوردة السحرية</h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="استعارة قريبة من البنات ربطنا بيها شخصية روبانزل بمجموعة العناية بالشعر من جذور." data-en="A relatable Rapunzel reference linking the fairytale directly to Gezor's hair care trio.">استعارة قريبة من البنات ربطنا بيها شخصية روبانزل بمجموعة العناية بالشعر من جذور.</p>
-                    </div>
-                </div>
-
-                <!-- Work #6 -->
-                <div class="smooth-clip" onclick="openLightbox('work6.jpg')">
-                    <div class="clip-visual"><img src="work6.jpg" loading="lazy" alt="نتائج ومشاهدات سوشيال ميديا"></div>
-                    <div>
-                        <span class="clip-tag" data-ar="نتائج وأرقام · Insights" data-en="Results & Insights">نتائج وأرقام · Insights</span>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="أكتر من 239 ألف مشاهدة" data-en="239K+ Views Delivered">أكتر من 239 ألف مشاهدة</h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="أرقام حقيقية لمحتوى اشتغلت عليه: 44 ألف مشاهدة 3 ثواني و1,784 مشاهدة دقيقة كاملة." data-en="Real results from my content: 44K+ 3-second views and 1,784 one-minute views.">أرقام حقيقية لمحتوى اشتغلت عليه: 44 ألف مشاهدة 3 ثواني و1,784 مشاهدة دقيقة كاملة.</p>
-                    </div>
-                </div>
-
-                <!-- Work #7 -->
-                <div class="smooth-clip" onclick="openLightbox('work7.jpg')">
-                    <div class="clip-visual"><img src="work7.jpg" loading="lazy" alt="حملة ميلفيه أفينا"></div>
-                    <div>
-                        <span class="clip-tag" data-ar="حلويات أفينا · Avina" data-en="Avina Bakery">حلويات أفينا · Avina</span>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="ميلفيه بالحجم ده بـ 50 جنيه بس؟" data-en="Mille-Feuille This Big for 50 EGP?">ميلفيه بالحجم ده بـ 50 جنيه بس؟</h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="هوك مباشر بيلعب على القيمة والسعر ويربط الفيديو بالطلب من الفروع أو الخط الساخن 16705." data-en="Direct value-driven hook linking the Reel straight to branches and hotline 16705.">هوك مباشر بيلعب على القيمة والسعر ويربط الفيديو بالطلب من الفروع أو الخط الساخن 16705.</p>
-                    </div>
-                </div>
-
-                <!-- Work #8 -->
-                <div class="smooth-clip" onclick="openLightbox('work8.jpg')">
-                    <div class="clip-visual"><img src="work8.jpg" loading="lazy" alt="حملة Uphero - Armor Scrubs"></div>
-                    <div>
-                        <span class="clip-tag" data-ar="أب هيرو · Uphero" data-en="Uphero Medical Wear">أب هيرو · Uphero</span>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="مش مجرد قماش.. ده درع يحميك" data-en="It's Not Just Fabric, It's Armor">مش مجرد قماش.. ده درع يحميك</h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="كوبي إنجليزي لملابس طبية بيوازن بين الفخامة والمتانة والراحة في الشفتات الطويلة." data-en="English ad copy for medical scrubs highlighting durability, softness, and presence.">كوبي إنجليزي لملابس طبية بيوازن بين الفخامة والمتانة والراحة في الشفتات الطويلة.</p>
-                    </div>
-                </div>
-
-                <!-- Work #9 -->
-                <div class="smooth-clip" onclick="openLightbox('work9.jpg')">
-                    <div class="clip-visual"><img src="work9.jpg" loading="lazy" alt="حملة Uphero - Contemporary Style"></div>
-                    <div>
-                        <span class="clip-tag" data-ar="أب هيرو · Uphero" data-en="Uphero Medical Wear">أب هيرو · Uphero</span>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="ستايل عصري وخامات راقية" data-en="Contemporary Style & Premium Fit">ستايل عصري وخامات راقية</h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="بوست سوشيال ميديا بالإنجليزي بيركز على القَصّات الأنيقة والراحة لكل مقاس." data-en="English social copy focusing on tailored cuts, comfort, and modern medical elegance.">بوست سوشيال ميديا بالإنجليزي بيركز على القَصّات الأنيقة والراحة لكل مقاس.</p>
-                    </div>
-                </div>
-
-                <!-- Work #10 -->
-                <div class="smooth-clip" onclick="openLightbox('work10.jpg')">
-                    <div class="clip-visual"><img src="work10.jpg" loading="lazy" alt="حملة كشري حكاية"></div>
-                    <div>
-                        <span class="clip-tag" data-ar="كشري حكاية · Koshary Hekaya" data-en="Koshary Hekaya">كشري حكاية · Koshary Hekaya</span>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;" data-ar="سابت الساحل وجاتلك" data-en="Left the Coast Just for You">سابت الساحل وجاتلك</h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;" data-ar="كوبي خفيف بيلعب على زحمة الصيف ومصاريف الساحل عشان يربط الجو بعلبة كشري سخنة." data-en="Playful summer copy trading North Coast traffic and prices for a hot bowl of koshary.">كوبي خفيف بيلعب على زحمة الصيف ومصاريف الساحل عشان يربط الجو بعلبة كشري سخنة.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 05 / Client Reviews (Chat + Form) -->
-    <section id="reviews-section" class="container reviews-section destructible">
-        <div class="section-divider reveal-item">
-            <span class="section-num">05</span>
-            <span data-ar="آراء العملاء" data-en="CLIENT FEEDBACK">آراء العملاء</span>
-        </div>
-
-        <div class="section-title-area reveal-item">
-            <h2 data-ar="الناس قالت إيه بعد الشغل؟" data-en="What Clients Said">الناس قالت إيه بعد الشغل؟</h2>
-            <p data-ar="رسايل حقيقية من عملاء اشتغلنا سوا." data-en="Real messages from people I worked with.">رسايل حقيقية من عملاء اشتغلنا سوا.</p>
-        </div>
-
-        <div class="reviews-split">
-            <div class="chat-window reveal-item">
-                <div class="chat-header">
-                    <div class="chat-header-info">
-                        <div class="chat-avatar-badge"><i class="fa-solid fa-comments"></i></div>
-                        <div>
-                            <strong style="display: block; font-size: 0.92rem; line-height: 1.2;" data-ar="رسايل العملاء" data-en="Client Messages">رسايل العملاء</strong>
-                            <span style="font-size: 0.75rem; color: #4ADE80; font-weight: 600;">
-                                <span class="chat-online-dot"></span>
-                                <span data-ar="تقييمات موثّقة" data-en="Verified feedback">تقييمات موثّقة</span>
-                            </span>
-                        </div>
-                    </div>
-                    <span style="font-size: 0.78rem; color: #F7F6F2; font-weight: 700;" id="reviewsCountBadge">Live</span>
-                </div>
-
-                <div class="chat-messages-area" id="chatMessagesArea">
-                    <div class="chat-bubble reply-me">
-                        <div class="chat-msg-text" data-ar="دي شوية من الرسايل اللي وصلتني بعد الشغل.. ولو اشتغلنا سوا سيبلي رأيك في الفورم اللي جنبي." data-en="Here are some messages from clients after we worked together. Drop yours in the box next to me.">
-                            دي شوية من الرسايل اللي وصلتني بعد الشغل.. ولو اشتغلنا سوا سيبلي رأيك في الفورم اللي جنبي.
-                        </div>
-                        <div class="chat-msg-footer">
-                            <span data-ar="عبدالرحمن خالد" data-en="Abdelrahman">عبدالرحمن خالد</span>
-                            <i class="fa-solid fa-check-double"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="review-form-card reveal-item">
-                <span class="eyebrow" data-ar="اشتغلنا سوا؟" data-en="Worked Together?">اشتغلنا سوا؟</span>
-                <h3 style="font-size: 1.35rem; margin-bottom: 4px;" data-ar="قول رأيك بصراحة" data-en="Drop Your Honest Review">قول رأيك بصراحة</h3>
-                <p style="color: var(--text-muted); font-size: 0.88rem;" data-ar="رسالتك بتوصلني وتظهر في الشات بعد المراجعة." data-en="Your message comes straight to me and shows up in the chat once approved.">رسالتك بتوصلني وتظهر في الشات بعد المراجعة.</p>
-
-                <form id="clientReviewForm" onsubmit="submitClientReview(event)">
-                    <!-- Honeypot against bots -->
-                    <input type="text" id="revWebsite" name="website" autocomplete="off" tabindex="-1" style="position:absolute; left:-9999px; opacity:0;" aria-hidden="true">
-
-                    <div class="star-picker" id="starPicker">
-                        <span class="active" data-val="1">★</span>
-                        <span class="active" data-val="2">★</span>
-                        <span class="active" data-val="3">★</span>
-                        <span class="active" data-val="4">★</span>
-                        <span class="active" data-val="5">★</span>
-                    </div>
-
-                    <div class="form-grid">
-                        <input type="text" id="revName" class="form-input" required minlength="2" maxlength="60" placeholder="اسمك / Your Name">
-                        <input type="text" id="revBrand" class="form-input" required minlength="2" maxlength="60" placeholder="اسم البراند أو المجال / Brand">
-                        <textarea id="revText" class="form-textarea" rows="4" required minlength="10" maxlength="500" placeholder="احكيلي تجربتك في الشغل معايا كانت عاملة إزاي..."></textarea>
-                    </div>
-
-                    <button type="submit" id="revSubmitBtn" class="btn-primary" style="margin-top: 14px; width: 100%;">
-                        <i class="fa-regular fa-paper-plane"></i>
-                        <span data-ar="ابعت رسالتك" data-en="Send Message">ابعت رسالتك</span>
-                    </button>
-
-                    <div class="form-status-msg" id="formStatusMsg"></div>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <footer class="destructible">
-        <div class="footer-inner">
-            <p data-ar="عبدالرحمن خالد عبدالحكيم © 2026" data-en="Abdelrahman Khaled Abdelhakim © 2026">عبدالرحمن خالد عبدالحكيم © 2026</p>
-            <div class="footer-links">
-                <a href="https://wa.me/201118184864" target="_blank">WhatsApp</a>
-                <a href="https://www.tiktok.com/@abdalrahman.mkt?_r=1&_t=ZS-9BxOUyq5vbY" target="_blank">TikTok</a>
-                <a href="https://drive.google.com/drive/folders/1RjQhaHIMNksbDKdtkSSdG3Oh7-be91IM?usp=drive_link" target="_blank">Video Drive</a>
-                                <a href="mailto:abdalrahmankhaled443@gmail.com">Email</a>
-
-            </div>
-        </div>
-    </footer>
-
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-        <img id="lightboxImg" src="" alt="Project Preview">
-    </div>
-
-    <!-- Panic Overlay -->
-    <div class="panic-overlay" id="panicOverlay">
-        <div class="panic-modal">
-            <div class="timeline-badge">TIMELINE BREAK · 00:03</div>
-            <h2 style="font-family: 'Lalezar', cursive; font-weight: 400; font-size: 2rem; margin-bottom: 8px;" data-ar="شوفت؟ الفضول كسب!" data-en="See? Curiosity Won!">شوفت؟ الفضول كسب!</h2>
-            <p style="color: var(--text-muted); font-size: 0.94rem;" data-ar="رغم إني قولتلك إياك تدوس، برضه دوست عشان تعرف فيه إيه. دي نفس اللعبة اللي بعملها مع جمهورك في أول 3 ثواني من أي فيديو." data-en="I told you not to click and you still did. That same curiosity is what keeps people watching your videos past the first 3 seconds.">
-                رغم إني قولتلك إياك تدوس، برضه دوست عشان تعرف فيه إيه. دي نفس اللعبة اللي بعملها مع جمهورك في أول 3 ثواني من أي فيديو.
-            </p>
-            <div class="panic-actions">
-                <button class="btn-primary" style="width: 100%;" onclick="rewindPage()">
-                    <i class="fa-solid fa-backward-fast"></i>
-                    <span data-ar="رجّع الموقع زي ما كان" data-en="Rewind Page">رجّع الموقع زي ما كان</span>
-                </button>
-                <a href="https://wa.me/201118184864?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D8%A7%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%D8%8C%20%D8%AF%D8%B3%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%B2%D8%B1%D8%A7%D8%B1%20%D8%A7%D9%84%D9%81%D8%B6%D9%88%D9%84%20%D9%81%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%B9%D8%AC%D8%A8%D8%AA%D9%86%D9%8A%20%D8%A7%D9%84%D9%81%D9%83%D8%B1%D8%A9%20%D8%AC%D8%AF%D8%A7%D9%8B!" target="_blank" class="panic-wa-link" data-ar="عايز أعمل نفس الفكرة دي لبراند بتاعي" data-en="Want this hook vibe for my brand">
-                    عايز أعمل نفس الفكرة دي لبراند بتاعي
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        /* Scroll Progress Bar */
-        const progressBar = document.getElementById('scrollProgressBar');
-        window.addEventListener('scroll', () => {
-            const scrollTop = window.scrollY || document.documentElement.scrollTop;
-            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            if (progressBar && docHeight > 0) {
-                progressBar.style.width = ((scrollTop / docHeight) * 100) + '%';
-            }
-        }, { passive: true });
-
-        /* 0. 3D PARTICLE PLAY INTRO (Once per session) */
-        const introOverlay = document.getElementById('particleIntroOverlay');
-        const introCanvas = document.getElementById('introParticleCanvas');
-        let introExploded = false;
-
-        function triggerIntroExplosion() {
-            if (introExploded || !introOverlay) return;
-            introExploded = true;
-            sessionStorage.setItem('introPlayed', '1');
-            introOverlay.classList.add('intro-done');
-            setTimeout(() => {
-                if (introOverlay && introOverlay.parentNode) introOverlay.parentNode.removeChild(introOverlay);
-            }, 700);
-        }
-
-        if (sessionStorage.getItem('introPlayed') === '1') {
-            if (introOverlay && introOverlay.parentNode) introOverlay.parentNode.removeChild(introOverlay);
-        } else if (introCanvas && introOverlay) {
-            const ictx = introCanvas.getContext('2d');
-            introCanvas.width = window.innerWidth;
-            introCanvas.height = window.innerHeight;
-            const cx = introCanvas.width / 2;
-            const cy = introCanvas.height / 2;
-            const iconRadius = Math.min(introCanvas.width, introCanvas.height) * 0.16;
-
-            const targets = [];
-            for (let i = 0; i < 85; i++) {
-                const angle = (i / 85) * Math.PI * 2;
-                targets.push({ x: cx + Math.cos(angle) * iconRadius, y: cy + Math.sin(angle) * iconRadius, color: i % 2 === 0 ? '#D9480F' : '#F7F6F2' });
-            }
-            const triR = iconRadius * 0.48;
-            const v1 = { x: cx - triR * 0.55, y: cy - triR * 0.85 };
-            const v2 = { x: cx - triR * 0.55, y: cy + triR * 0.85 };
-            const v3 = { x: cx + triR * 0.95, y: cy };
-            [[v1, v2], [v2, v3], [v3, v1]].forEach(([a, b]) => {
-                for (let s = 0; s <= 22; s++) {
-                    const t = s / 22;
-                    targets.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, color: s % 3 === 0 ? '#D9480F' : '#F7F6F2' });
-                }
-            });
-
-            const introParticles = targets.map(t => {
-                const randAngle = Math.random() * Math.PI * 2;
-                const randDist = Math.max(introCanvas.width, introCanvas.height) * (0.42 + Math.random() * 0.35);
-                return { x: cx + Math.cos(randAngle) * randDist, y: cy + Math.sin(randAngle) * randDist, tx: t.x, ty: t.y, vx: 0, vy: 0, color: t.color, size: Math.random() * 2.2 + 1.8 };
-            });
-
-            const startIntroTime = performance.now();
-            let shockwaveR = 0;
-
-            function renderIntro(now) {
-                if (!document.body.contains(introOverlay)) return;
-                const elapsed = now - startIntroTime;
-                ictx.fillStyle = 'rgba(17, 17, 17, 0.32)';
-                ictx.fillRect(0, 0, introCanvas.width, introCanvas.height);
-
-                const isBursting = elapsed > 1250 || introExploded;
-                if (isBursting && !introExploded) {
-                    introParticles.forEach(p => {
-                        const dx = p.x - cx, dy = p.y - cy, dist = Math.hypot(dx, dy) || 1;
-                        const blastSpeed = 14 + Math.random() * 18;
-                        p.vx = (dx / dist) * blastSpeed;
-                        p.vy = (dy / dist) * blastSpeed;
-                    });
-                    setTimeout(triggerIntroExplosion, 300);
-                }
-
-                introParticles.forEach(p => {
-                    if (!isBursting) { p.x += (p.tx - p.x) * 0.12; p.y += (p.ty - p.y) * 0.12; }
-                    else { p.x += p.vx; p.y += p.vy; }
-                    ictx.beginPath();
-                    ictx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                    ictx.fillStyle = p.color;
-                    ictx.fill();
-                });
-
-                if (isBursting) {
-                    shockwaveR += 28;
-                    ictx.beginPath();
-                    ictx.arc(cx, cy, shockwaveR, 0, Math.PI * 2);
-                    ictx.strokeStyle = 'rgba(217, 72, 15, 0.7)';
-                    ictx.lineWidth = 3;
-                    ictx.stroke();
-                }
-                requestAnimationFrame(renderIntro);
-            }
-            requestAnimationFrame(renderIntro);
-        }
-
-        let currentLang = 'ar';
-        let isHookMode = true;
-        let selectedRating = 5;
-        const GOOGLE_SHEET_API = "https://script.google.com/macros/s/AKfycbwy2ya2a2Ey7dqGpV-RVUQzeDjrNTLUuzNn4cfo3N91_5qem-Ihz9inkR-pHaDnaoo/exec";
-
-        /* Odometer Counters */
-        function formatStatText(el, val) {
-            const type = el.getAttribute('data-type'), target = parseInt(el.getAttribute('data-target'));
-            if (type === 'year') return currentLang === 'ar' ? `من نوفمبر ${val}` : `Since Nov ${val}`;
-            if (target === 8) return currentLang === 'ar' ? `+${val} شهور خبرة` : `${val}+ Months`;
-            if (target === 30) return currentLang === 'ar' ? `+${val} ساعة تدريبية` : `${val}+ Hours`;
-            return el.getAttribute('data-' + currentLang);
-        }
-        function animateStatCounter(el) {
-            const type = el.getAttribute('data-type'), target = parseInt(el.getAttribute('data-target'));
-            const start = type === 'year' ? 2015 : 0, duration = 1100, startTime = performance.now();
-            function step(now) {
-                const progress = Math.min((now - startTime) / duration, 1), eased = 1 - Math.pow(1 - progress, 3);
-                el.textContent = formatStatText(el, Math.floor(start + (target - start) * eased));
-                if (progress < 1) requestAnimationFrame(step);
-                else el.textContent = el.getAttribute('data-' + currentLang);
-            }
-            requestAnimationFrame(step);
-        }
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) { animateStatCounter(entry.target); counterObserver.unobserve(entry.target); } });
-        }, { threshold: 0.35 });
-        document.querySelectorAll('.stat-counter').forEach(el => counterObserver.observe(el));
-
-        /* Safe Portfolio Carousel Cloning */
-        const pTrack = document.getElementById('portfolioTrack');
-        if (pTrack) {
-            Array.from(pTrack.children).forEach(item => {
-                const clone = item.cloneNode(true);
-                clone.setAttribute('aria-hidden', 'true');
-                pTrack.appendChild(clone);
-            });
-        }
-
-        /* Animated Multi-Photo Portrait Slider */
-        const portraitSlidesInit = Array.from(document.querySelectorAll('#portraitSlider .portrait-slide'));
-        const portraitDotsWrap = document.getElementById('portraitDots');
-        let currentPortraitIdx = 0;
-        let portraitTimer;
-
-        portraitSlidesInit.forEach(img => {
-            img.addEventListener('error', () => {
-                img.remove();
-                buildPortraitDots();
-            });
-        });
-
-        function getValidSlides() {
-            return Array.from(document.querySelectorAll('#portraitSlider .portrait-slide'));
-        }
-
-        function buildPortraitDots() {
-            const slides = getValidSlides();
-            if (!portraitDotsWrap) return;
-            portraitDotsWrap.innerHTML = '';
-            if (slides.length <= 1) return;
-            slides.forEach((_, idx) => {
-                const dot = document.createElement('span');
-                dot.className = 'portrait-dot' + (idx === currentPortraitIdx ? ' active' : '');
-                dot.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    showPortrait(idx);
-                    restartPortraitTimer();
-                });
-                portraitDotsWrap.appendChild(dot);
-            });
-        }
-
-        function showPortrait(index) {
-            const slides = getValidSlides();
-            if (slides.length === 0) return;
-            currentPortraitIdx = (index + slides.length) % slides.length;
-            slides.forEach((slide, i) => slide.classList.toggle('active', i === currentPortraitIdx));
-            const dots = portraitDotsWrap ? portraitDotsWrap.querySelectorAll('.portrait-dot') : [];
-            dots.forEach((dot, i) => dot.classList.toggle('active', i === currentPortraitIdx));
-        }
-
-        function nextPortrait() {
-            showPortrait(currentPortraitIdx + 1);
-            restartPortraitTimer();
-        }
-
-        function restartPortraitTimer() {
-            clearInterval(portraitTimer);
-            if (getValidSlides().length > 1) {
-                portraitTimer = setInterval(() => showPortrait(currentPortraitIdx + 1), 3200);
-            }
-        }
-
-        buildPortraitDots();
-        restartPortraitTimer();
-
-        /* Panic Mode */
-        function playEditorSound(type) {
-            try {
-                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-                osc.connect(gain); gain.connect(audioCtx.destination);
-                if (type === 'crash') {
-                    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(32, audioCtx.currentTime + 0.5);
-                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
-                    osc.start(); osc.stop(audioCtx.currentTime + 0.5);
-                } else {
-                    osc.type = 'triangle'; osc.frequency.setValueAtTime(140, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(640, audioCtx.currentTime + 0.4);
-                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
-                    osc.start(); osc.stop(audioCtx.currentTime + 0.4);
-                }
-            } catch (e) {}
-        }
-
-        function triggerPanic() {
-            document.body.classList.add('destroyed');
-            playEditorSound('crash');
-            const elements = Array.from(document.querySelectorAll('.destructible'));
-            elements.forEach((el, index) => {
-                el.classList.remove('rewinding'); el.classList.add('collapsing');
-                el.style.transitionDelay = (index * 35) + 'ms';
-                const d = index % 2 === 0 ? 1 : -1;
-                el.style.transform = `translate3d(${d * (40 + Math.random() * 90)}px, ${window.innerHeight + 200}px, 0) rotate(${d * (8 + Math.random() * 18)}deg)`;
-                el.style.opacity = '0';
-            });
-            setTimeout(() => document.getElementById('panicOverlay').classList.add('visible'), 450);
-        }
-
-        function rewindPage() {
-            document.getElementById('panicOverlay').classList.remove('visible');
-            playEditorSound('rewind');
-            const elements = Array.from(document.querySelectorAll('.destructible')).reverse();
-            elements.forEach((el, index) => {
-                el.classList.remove('collapsing'); el.classList.add('rewinding');
-                el.style.transitionDelay = (index * 30) + 'ms';
-                el.style.transform = 'translate3d(0, 0, 0) rotate(0deg)'; el.style.opacity = '1';
-            });
-            setTimeout(() => {
-                document.body.classList.remove('destroyed');
-                elements.forEach(el => { el.classList.remove('rewinding'); el.style.transitionDelay = '0ms'; });
-            }, 950);
-        }
-
-        /* Star Picker & Reviews */
-        document.querySelectorAll('#starPicker span').forEach(star => {
-            star.addEventListener('click', () => {
-                selectedRating = parseInt(star.getAttribute('data-val'));
-                document.querySelectorAll('#starPicker span').forEach(s => s.classList.toggle('active', parseInt(s.getAttribute('data-val')) <= selectedRating));
-            });
-        });
-
-        function escapeHtml(text) { const div = document.createElement('div'); div.textContent = text || ''; return div.innerHTML; }
-
-        async function loadApprovedReviews() {
-            const chatArea = document.getElementById('chatMessagesArea');
-            const badge = document.getElementById('reviewsCountBadge');
-            if (!chatArea) return;
-            try {
-                const res = await fetch(GOOGLE_SHEET_API);
-                const approvedList = await res.json();
-                if (Array.isArray(approvedList) && approvedList.length > 0) {
-                    approvedList.forEach(item => {
-                        const starsStr = '★'.repeat(Math.min(5, Math.max(1, Number(item.rating) || 5)));
-                        const bubble = document.createElement('div');
-                        bubble.className = 'chat-bubble';
-                        bubble.innerHTML = `
-                            <div class="chat-sender-row">
-                                <span class="chat-sender-name">${escapeHtml(item.name)}</span>
-                                <span class="chat-sender-brand">${escapeHtml(item.brand)}</span>
-                            </div>
-                            <div class="chat-msg-text">${escapeHtml(item.review)}</div>
-                            <div class="chat-msg-footer">
-                                <span class="chat-stars">${starsStr}</span>
-                                <i class="fa-solid fa-check-double"></i>
-                            </div>
-                        `;
-                        chatArea.appendChild(bubble);
-                    });
-                    if (badge) badge.textContent = approvedList.length + (currentLang === 'ar' ? ' رسالة' : ' msgs');
-                    chatArea.scrollTop = chatArea.scrollHeight;
-                }
-            } catch (err) {}
-        }
-        loadApprovedReviews();
-
-        async function submitClientReview(e) {
-            e.preventDefault();
-            const btn = document.getElementById('revSubmitBtn');
-            const statusMsg = document.getElementById('formStatusMsg');
-
-            const honeypot = document.getElementById('revWebsite').value.trim();
-            if (honeypot !== '') return;
-
-            const lastSubmit = Number(localStorage.getItem('lastReviewSubmit') || 0);
-            if (Date.now() - lastSubmit < 60000) {
-                statusMsg.style.display = 'block';
-                statusMsg.style.color = '#B45309';
-                statusMsg.textContent = currentLang === 'ar'
-                    ? 'استنى دقيقة قبل ما تبعت تقييم تاني.'
-                    : 'Please wait a minute before sending another review.';
-                return;
-            }
-
-            const name = document.getElementById('revName').value.trim();
-            const brand = document.getElementById('revBrand').value.trim();
-            const review = document.getElementById('revText').value.trim();
-            const rating = Math.min(5, Math.max(1, Number(selectedRating) || 5));
-
-            if (name.length < 2 || brand.length < 2 || review.length < 10) {
-                statusMsg.style.display = 'block';
-                statusMsg.style.color = 'var(--danger)';
-                statusMsg.textContent = currentLang === 'ar'
-                    ? 'تأكد إنك كاتب الاسم والبراند ورأيك بشكل واضح (على الأقل 10 حروف).'
-                    : 'Please fill in your name, brand, and a review of at least 10 characters.';
-                return;
-            }
-
-            btn.disabled = true; btn.style.opacity = '0.6';
-            try {
-                await fetch(GOOGLE_SHEET_API, {
-                    method: 'POST', mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ name, brand, review, rating, hp: honeypot })
-                });
-                localStorage.setItem('lastReviewSubmit', String(Date.now()));
-                statusMsg.style.display = 'block';
-                statusMsg.style.color = '#15803D';
-                statusMsg.textContent = currentLang === 'ar'
-                    ? 'رسالتك اتبعتت وهتنزل في الشات بعد المراجعة.'
-                    : 'Your message was sent and will appear in the chat after review.';
-                document.getElementById('clientReviewForm').reset();
-            } catch (err) {
-                statusMsg.style.display = 'block'; statusMsg.style.color = 'var(--danger)';
-                statusMsg.textContent = currentLang === 'ar' ? 'حصلت مشكلة في الإرسال، جرب تاني.' : 'Something went wrong, please try again.';
-            } finally {
-                btn.disabled = false; btn.style.opacity = '1';
-            }
-        }
-
-        /* Scroll Reveal */
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry, i) => {
-                if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('in-view'), i * 60); revealObserver.unobserve(entry.target); }
-            });
-        }, { threshold: 0.08 });
-        document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
-
-        /* Safe Lightbox */
-        function openLightbox(src) {
-            const lb = document.getElementById('lightbox');
-            const img = document.getElementById('lightboxImg');
-            const probe = new Image();
-            probe.onload = () => { img.src = src; lb.classList.add('open'); };
-            probe.src = src;
-        }
-
-        /* Real Hooks DB - Split by Dialect */
-        const hooksDB = {
-            eg: {
-                ar: [
-                    "15 نوع دانش متغرقين عسل في أفينا",
-                    "مفيش زي دوناتس أفينا اللي حشوها غرق كل الفروع",
-                    "لو كوباية الشاي بلبن من غير نواعم جنبها يبقى أكيد في حاجة ناقصة",
-                    "كرنفال عمل الكحك التريند",
-                    "مش أي حلو بيتقال عليه حلو !",
-                    "السر مش في المكونات.. السر في الحكاية",
-                    "مش أي أكل يملى العين قبل البطن!",
-                    "الطاجن ده مش بيتاكل، بيتسكت قدامه شوية الأول",
-                    "ريحة السمنة البلدي دي بتلغي أي خطط تانية للعشا",
-                    "الفطير ده مش محتاج عسل، محتاج تفضّي نفسك له",
-                    "قرمشة الكرواسون ده بتسمّع آخر الشارع",
-                    "الدايت بيتأجل من أول قطعة ميلفيه تطلع من الفرن",
-                    "مين قال إن الفايش والشاي بلبن موضة قديمة؟",
-                    "الجوع مش محتاج تفكير كتير.. محتاج طلب واحد يوصلك سخن"
-                ],
-                en: [
-                    "15 kinds of honey-drenched Danish at Avina.",
-                    "Nothing beats Avina donuts — the filling took over every branch.",
-                    "Milk tea without fresh pastries on the side? Something's missing.",
-                    "Carnaval just dropped the trending kahk.",
-                    "Not every sweet deserves the name.",
-                    "The secret isn't the ingredients. It's the story.",
-                    "Not every plate wins you over from the first glance.",
-                    "You don't just eat this casserole. You pause and stare first.",
-                    "This feteer doesn't need honey. It needs your full attention.",
-                    "You can hear that croissant crunch down the block.",
-                    "The diet gets postponed the second fresh mille-feuille hits the tray.",
-                    "Hunger doesn't need overthinking. Just one hot delivery."
-                ]
-            },
-            sa: {
-                ar: [
-                    "الدفا عفا، وورق العنب هو اللي يضبط مزاجك في هالبرد",
-                    "ودّع الاستريس مع الأيس سبانش لاتيه",
-                    "انت على بُعد ضغطة واحدة من الروقان",
-                    "مو مجرد ميلك شيك.. رحلة أوريو وكريمة تعدي حر الصيف",
-                    "القهوة دي بتظبط المود قبل ما تخلص أول رشفة",
-                    "مو كل برد يحتاج دفا.. أحياناً آيس كوفي يعدّل اليوم",
-                    "لو يومك طويل، الكوباية دي هي الفاصل اللي تحتاجه",
-                    "الثقة ما تحتاج تبرير.. عطر واحد يكفي",
-                    "ليش تختار عطر واحد إذا يمديك تاخذهم كلهم؟",
-                    "تنوع يعكس ذوقك وثبات يليق بهيبتك",
-                    "لأنكم تستاهلون الأجود دائماً.. هديتكم علينا",
-                    "عطرك يتكلم عنك قبل ما تقول السلام عليكم",
-                    "الفرق بين أي عطر وعطرك، إن الثاني ما ينتسى",
-                    "رشة واحدة تكفي تخلي المكان يعرف إنك جيت",
-                    "وش أحلى من سهرة حلوة ونقنقة ألذ؟",
-                    "سهرة الخميس ما تكمل بدون نقنقة صح",
-                    "مو لازم تجوع عشان تطلب.. أحياناً المزاج هو اللي يطلب"
-                ],
-                en: [
-                    "Warmth is a cure, and stuffed grape leaves fix this cold mood.",
-                    "Say goodbye to stress with an iced Spanish latte.",
-                    "You're one tap away from pure chill.",
-                    "More than a milkshake — Oreo layers built for summer heat.",
-                    "This coffee fixes your mood before the first sip is gone.",
-                    "Not every mood needs warmth. Sometimes an iced coffee resets the day.",
-                    "Long day? This cup is the reset button.",
-                    "Confidence needs no explaining. One perfume is enough.",
-                    "Why pick one scent when you can have them all?",
-                    "Variety that matches your taste, longevity that fits your presence.",
-                    "Your scent speaks before you even say hello.",
-                    "One spray is enough for the room to know you arrived.",
-                    "What's better than a good hangout with even better snacks?",
-                    "Thursday night doesn't count without the right snacks."
-                ]
-            }
-        };
-
-        let currentDialect = 'eg';
-        let hookIndex = 0;
-
-        function setHookDialect(dialect) {
-            currentDialect = dialect;
-            hookIndex = -1;
-            document.getElementById('btnDialectEg').classList.toggle('active', dialect === 'eg');
-            document.getElementById('btnDialectSa').classList.toggle('active', dialect === 'sa');
-            generateHook();
-        }
-
-        function generateHook() {
-            const list = hooksDB[currentDialect][currentLang];
-            hookIndex = (hookIndex + 1) % list.length;
-            const chosenHook = list[hookIndex];
-            const outputEl = document.getElementById('hookOutput');
-            outputEl.style.opacity = '0';
-            setTimeout(() => {
-                outputEl.textContent = `"${chosenHook}"`;
-                outputEl.style.opacity = '1';
-                updateWhatsappLink(chosenHook);
-            }, 150);
-        }
-
-        function updateWhatsappLink(hookText) {
-            const msg = currentLang === 'ar'
-                ? `أهلاً يا عبدالرحمن، جربت مولّد الهوكات في موقعك وعجبني الهوك ده: "${hookText}" — يلا نشتغل سوا!`
-                : `Hi Abdelrahman, I tried the hook generator on your site and liked: "${hookText}" — let's work together!`;
-            document.getElementById('sendHookWa').href = `https://wa.me/201118184864?text=${encodeURIComponent(msg)}`;
-        }
-        updateWhatsappLink("15 نوع دانش متغرقين عسل في أفينا");
-
-        function toggleHookMode() {
-            isHookMode = !isHookMode;
-            document.getElementById('hookToggle').classList.toggle('active');
-            const headline = document.getElementById('heroHeadline'), subtext = document.getElementById('heroSubtext');
-            headline.style.opacity = '0';
-            setTimeout(() => {
-                if (isHookMode) {
-                    headline.innerHTML = currentLang === 'ar'
-                        ? 'السر مش في المكونات.. <span class="accent-word">السر في الحكاية</span> اللي بتوقف الناس من أول 3 ثواني!'
-                        : 'The secret isn’t the ingredients.. <span class="accent-word">it’s the story</span> that stops people in 3 seconds!';
-                    subtext.textContent = currentLang === 'ar'
-                        ? 'أنا عبدالرحمن خالد. بكتب كوبي وسكريبتات ريلز بالعامية المصرية والسعودية وبمنتج فيديوهات قصيرة بتشد عين المشاهد وتخليه يكمل للآخر ويطلب.'
-                        : 'I’m Abdelrahman Khaled. I write Egyptian and Saudi ad copy and Reels scripts, and edit short-form videos people actually finish watching.';
-                } else {
-                    headline.innerHTML = currentLang === 'ar' ? 'عبدالرحمن خالد. كتابة محتوى ومونتاج ريلز.' : 'Abdelrahman Khaled. Copywriting & Reels Editing.';
-                    subtext.textContent = currentLang === 'ar'
-                        ? 'شغل محتوى سوشيال ميديا وإعلانات ومونتاج فيديوهات للبراندات في مصر والسعودية.'
-                        : 'Social media copywriting, ad scripts, and short-form video editing for brands in Egypt and Saudi Arabia.';
-                }
-                headline.style.opacity = '1';
-            }, 150);
-        }
-
-        let captionInterval;
-        function playBioCaptions() {
-            const wave = document.getElementById('waveform'), display = document.getElementById('reelsCaption'), btn = document.getElementById('playBioBtn');
-            if (wave.classList.contains('playing')) { clearInterval(captionInterval); wave.classList.remove('playing'); btn.innerHTML = '<i class="fa-solid fa-play"></i>'; return; }
-            const linesAr = [
-                'من نوفمبر 2023 وأنا بكتب للبراندات كلام يوقف السكرول ويبيع.',
-                'السر مش في الكلام الكتير. السر في أول جملة تخلي اللي قدامك يقف.',
-                'مع +8 شهور في المونتاج، التقطيعة والصوت واللون كلهم في خدمة الفكرة.',
-                'و+30 ساعة تدريب علمتني إزاي أشرح أي فكرة ببساطة من غير فزلكة.',
-                'جاهز نخلي كلام براندك مختلف؟ كلمني واتساب.'
-            ];
-            const linesEn = [
-                'Since Nov 2023, writing social copy for brands that stops the scroll and sells.',
-                'It’s never about saying more. It’s about landing the first line.',
-                'With 8+ months editing Reels, every cut, sound, and grade serves the idea.',
-                '30+ training hours taught me how to explain anything clearly without fluff.',
-                'Ready to give your brand a voice people actually notice? Hit me up on WhatsApp.'
-            ];
-            const lines = currentLang === 'ar' ? linesAr : linesEn;
-            let idx = 0;
-            wave.classList.add('playing'); btn.innerHTML = '<i class="fa-solid fa-pause"></i>'; display.textContent = lines[0];
-            captionInterval = setInterval(() => {
-                idx++;
-                if (idx < lines.length) {
-                    display.style.opacity = '0';
-                    setTimeout(() => { display.textContent = lines[idx]; display.style.opacity = '1'; }, 140);
-                } else { clearInterval(captionInterval); wave.classList.remove('playing'); btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i>'; }
-            }, 2400);
-        }
-
-        function toggleLanguage() {
-            currentLang = currentLang === 'ar' ? 'en' : 'ar';
-            document.documentElement.setAttribute('lang', currentLang);
-            document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
-            document.body.classList.toggle('en', currentLang === 'en');
-            const label = currentLang === 'ar' ? 'EN' : 'عربي';
-            document.getElementById('langBtn').textContent = label;
-            document.getElementById('langBtnMobile').textContent = label;
-            document.querySelectorAll('[data-ar]').forEach(el => { el.textContent = el.getAttribute('data-' + currentLang); });
-            isHookMode = !isHookMode;
-            toggleHookMode();
-            generateHook();
-        }
-    </script>
+<div class="scroll-progress-track" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+<div id="particleIntroOverlay" onclick="triggerIntroExplosion()"><canvas id="introParticleCanvas"></canvas></div>
+
+<div class="nav-wrapper destructible">
+<nav class="floating-nav">
+<div class="nav-top-row">
+<a href="#" class="brand-pill"><span class="brand-dot"></span><span data-ar="عبدالرحمن خالد" data-en="Abdelrahman Khaled">عبدالرحمن خالد</span></a>
+<div class="nav-utility-mobile">
+<button class="panic-pill" onclick="triggerPanic()" data-ar="إياك تدوس" data-en="Don't Click">إياك تدوس</button>
+<button class="lang-pill" onclick="toggleLanguage()" id="langBtnMobile">EN</button>
+</div>
+</div>
+<div class="nav-actions">
+<a href="#portfolio-section" class="nav-link" data-ar="أعمالي" data-en="Work">أعمالي</a>
+<a href="https://drive.google.com/drive/folders/1RjQhaHIMNksbDKdtkSSdG3Oh7-be91IM?usp=drive_link" target="_blank" class="nav-link" data-ar="أعمال المونتاج" data-en="Video Work">أعمال المونتاج</a>
+<a href="#reviews-section" class="nav-link" data-ar="آراء العملاء" data-en="Reviews">آراء العملاء</a>
+<button class="panic-pill nav-utility-desktop" onclick="triggerPanic()" data-ar="إياك تدوس هنا" data-en="Don't Click">إياك تدوس هنا</button>
+<button class="lang-pill nav-utility-desktop" onclick="toggleLanguage()" id="langBtn">EN</button>
+</div>
+</nav>
+</div>
+
+<section class="container hero">
+<div class="hero-card destructible">
+<div class="hero-sticker sticker-status" data-ar="متاح لمشاريع جديدة" data-en="Available for Work">متاح لمشاريع جديدة</div>
+<div class="hero-sticker sticker-star" aria-hidden="true">✦</div>
+<div class="hero-top-bar">
+<div class="hook-capsule">
+<span class="switch-text" data-ar="بوست عادي" data-en="Plain Ad">بوست عادي</span>
+<div class="fluid-toggle active" id="hookToggle" onclick="toggleHookMode()"><div class="fluid-knob"></div></div>
+<span class="switch-text highlight" data-ar="كلام يوقف السكرول" data-en="Stops the Scroll">كلام يوقف السكرول</span>
+</div>
+<div class="social-platforms-strip">
+<span class="platform-chip"><i class="fa-brands fa-tiktok"></i> TikTok</span>
+<span class="platform-chip"><i class="fa-brands fa-instagram"></i> Reels</span>
+<span class="platform-chip"><i class="fa-brands fa-youtube"></i> Shorts</span>
+<span class="platform-chip"><i class="fa-solid fa-pen-nib"></i> Copywriting</span>
+</div>
+</div>
+<h1 class="hero-title" id="heroHeadline">السر مش في المكونات.. <span class="accent-word">السر في الحكاية</span> اللي بتوقف الناس من أول 3 ثواني!</h1>
+<p class="hero-desc" id="heroSubtext">أنا عبدالرحمن خالد. بكتب كوبي وسكريبتات ريلز بالعامية المصرية والسعودية وبمنتج فيديوهات قصيرة بتشد عين المشاهد وتخليه يكمل للآخر ويطلب.</p>
+<div class="hero-buttons">
+<a href="https://wa.me/201118184864" target="_blank" class="btn-primary"><i class="fa-brands fa-whatsapp"></i><span data-ar="كلمني نبدأ شغل" data-en="Start a Project">كلمني نبدأ شغل</span></a>
+<a href="#portfolio-section" class="btn-secondary"><i class="fa-solid fa-layer-group"></i><span data-ar="شوف أعمالي" data-en="See My Work">شوف أعمالي</span></a>
+</div>
+</div>
+</section>
+
+<div class="marquee-wrapper destructible">
+<div class="marquee-track">
+<span class="marquee-item">REELS & TIKTOK <span class="marquee-dot">✦</span></span>
+<span class="marquee-item">SCROLL-STOPPING HOOKS <span class="marquee-dot">✦</span></span>
+<span class="marquee-item">VIDEO EDITING <span class="marquee-dot">✦</span></span>
+<span class="marquee-item">EGYPTIAN & SAUDI COPY <span class="marquee-dot">✦</span></span>
+<span class="marquee-item">NO BORING ADS <span class="marquee-dot">✦</span></span>
+<span class="marquee-item">REELS & TIKTOK <span class="marquee-dot">✦</span></span>
+<span class="marquee-item">SCROLL-STOPPING HOOKS <span class="marquee-dot">✦</span></span>
+<span class="marquee-item">VIDEO EDITING <span class="marquee-dot">✦</span></span>
+<span class="marquee-item">EGYPTIAN & SAUDI COPY <span class="marquee-dot">✦</span></span>
+<span class="marquee-item">NO BORING ADS <span class="marquee-dot">✦</span></span>
+</div>
+</div>
+
+<section class="container bento-section destructible">
+<div class="section-divider reveal-item"><span class="section-num">01</span><span data-ar="عني" data-en="ABOUT">عني</span></div>
+<div class="bento-grid">
+<div class="card card-story reveal-item">
+<div><span class="eyebrow" data-ar="في 15 ثانية" data-en="In 15 Seconds">في 15 ثانية</span><h3 data-ar="إزاي بشتغل؟ اضغط Play وشوف" data-en="How I Work? Hit Play">إزاي بشتغل؟ اضغط Play وشوف</h3></div>
+<div class="caption-bubble" id="reelsCaption">"دوس Play واختصر على نفسك الكلام الطويل..."</div>
+<div class="fluid-player">
+<button class="play-circle" onclick="playBioCaptions()" id="playBioBtn" aria-label="Play story"><i class="fa-solid fa-play"></i></button>
+<div class="wave-bars" id="waveform"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+<span style="font-size:.82rem;color:var(--text);font-weight:700">00:15</span>
+</div>
+</div>
+<div class="card card-photo reveal-item">
+<div class="portrait-wrapper" id="portraitSlider" onclick="nextPortrait()" title="اضغط لتغيير الصورة">
+<img src="profile.jpg" alt="عبدالرحمن خالد" class="portrait-slide active">
+<img src="profile2.jpg" alt="عبدالرحمن خالد" class="portrait-slide">
+<img src="profile3.jpg" alt="عبدالرحمن خالد" class="portrait-slide">
+</div>
+<div class="portrait-dots" id="portraitDots"></div>
+<h2 style="font-size:1.55rem" data-ar="عبدالرحمن خالد" data-en="Abdelrahman Khaled">عبدالرحمن خالد</h2>
+<p style="color:var(--text-muted);font-size:.88rem;margin-top:2px" data-ar="كتابة محتوى · مونتاج ريلز · تدريب" data-en="Copywriting · Reels Editing · Training">كتابة محتوى · مونتاج ريلز · تدريب</p>
+</div>
+<div class="card card-stat reveal-item">
+<span class="eyebrow" data-ar="التسويق والمحتوى" data-en="Content & Copy">التسويق والمحتوى</span>
+<div class="stat-value stat-counter" data-type="year" data-target="2023" data-ar="من نوفمبر 2023" data-en="Since Nov 2023">من نوفمبر 2023</div>
+<p style="color:var(--text-muted);font-size:.9rem" data-ar="كتابة بوستات وسكريبتات بلغة الناس الحقيقية عشان يقتنعوا ويطلبوا." data-en="Posts and scripts written the way real people talk, so they actually buy.">كتابة بوستات وسكريبتات بلغة الناس الحقيقية عشان يقتنعوا ويطلبوا.</p>
+</div>
+<div class="card card-stat reveal-item">
+<span class="eyebrow" data-ar="المونتاج والريلز" data-en="Reels Editing">المونتاج والريلز</span>
+<div class="stat-value stat-counter" data-type="number" data-target="8" data-ar="+8 شهور خبرة" data-en="8+ Months">+8 شهور خبرة</div>
+<p style="color:var(--text-muted);font-size:.9rem" data-ar="تقطيع سريع وصوت نضيف وألوان مظبوطة تليق بهوية البراند." data-en="Tight cuts, clean sound design, and color grading that fits the brand.">تقطيع سريع وصوت نضيف وألوان مظبوطة تليق بهوية البراند.</p>
+</div>
+<div class="card card-stat reveal-item">
+<span class="eyebrow" data-ar="التدريب والورش" data-en="Workshops & Training">التدريب والورش</span>
+<div class="stat-value stat-counter" data-type="number" data-target="30" data-ar="+30 ساعة تدريبية" data-en="30+ Hours">+30 ساعة تدريبية</div>
+<p style="color:var(--text-muted);font-size:.9rem" data-ar="أكتر من 30 ساعة تدريب عملي على الماركتينج والمهارات الحياتية." data-en="Over 30 hours leading practical marketing and soft-skills workshops.">أكتر من 30 ساعة تدريب عملي على الماركتينج والمهارات الحياتية.</p>
+</div>
+</div>
+</section>
+
+<section class="container clients-section destructible">
+<div class="section-divider reveal-item"><span class="section-num">02</span><span data-ar="العملاء والوكالات" data-en="CLIENTS & AGENCIES">العملاء والوكالات</span></div>
+<div class="section-title-area reveal-item"><h2 data-ar="براندات وشركات اشتغلت معاها" data-en="Brands & Agencies I Worked With">براندات وشركات اشتغلت معاها</h2></div>
+<div class="clients-grid">
+<div class="agency-card reveal-item">
+<div class="agency-header">
+<div class="agency-logo-box"><img src="shater-logo.png" loading="lazy" alt="الشاطر إيجنسي" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="agency-logo-fallback" style="display:none"><i class="fa-solid fa-chess-knight"></i></div></div>
+<div class="agency-title-wrap"><h3 data-ar="الشاطر إيجنسي" data-en="Al-Shater Agency">الشاطر إيجنسي</h3><span class="agency-subtitle" data-ar="من خلال الوكالة" data-en="Via Agency">من خلال الوكالة</span></div>
+</div>
+<div class="logos-wall">
+<div class="brand-logo-tile"><img src="shater-brand1.png" loading="lazy" alt="Brand" onerror="this.parentElement.style.display='none'"></div>
+<div class="brand-logo-tile"><img src="shater-brand2.png" loading="lazy" alt="Brand" onerror="this.parentElement.style.display='none'"></div>
+<div class="brand-logo-tile"><img src="shater-brand3.png" loading="lazy" alt="Brand" onerror="this.parentElement.style.display='none'"></div>
+<div class="brand-logo-tile"><img src="shater-brand4.png" loading="lazy" alt="Brand" onerror="this.parentElement.style.display='none'"></div>
+</div>
+</div>
+<div class="agency-card reveal-item">
+<div class="agency-header">
+<div class="agency-logo-box"><img src="helm-logo.png" loading="lazy" alt="الحلم فور ميديا" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="agency-logo-fallback" style="display:none"><i class="fa-solid fa-clapperboard"></i></div></div>
+<div class="agency-title-wrap"><h3 data-ar="الحلم فور ميديا" data-en="Al-Helm For Media">الحلم فور ميديا</h3><span class="agency-subtitle" data-ar="من خلال الوكالة" data-en="Via Media Agency">من خلال الوكالة</span></div>
+</div>
+<div class="logos-wall">
+<div class="brand-logo-tile"><img src="helm-brand1.png" loading="lazy" alt="Brand" onerror="this.parentElement.style.display='none'"></div>
+<div class="brand-logo-tile"><img src="helm-brand2.png" loading="lazy" alt="Brand" onerror="this.parentElement.style.display='none'"></div>
+<div class="brand-logo-tile"><img src="helm-brand3.png" loading="lazy" alt="Brand" onerror="this.parentElement.style.display='none'"></div>
+<div class="brand-logo-tile"><img src="helm-brand4.png" loading="lazy" alt="Brand" onerror="this.parentElement.style.display='none'"></div>
+</div>
+</div>
+<div class="agency-card reveal-item">
+<div class="agency-header">
+<div class="agency-logo-box"><div class="agency-logo-fallback"><i class="fa-solid fa-briefcase"></i></div></div>
+<div class="agency-title-wrap"><h3 data-ar="فري لانسر" data-en="Freelance">فري لانسر</h3><span class="agency-subtitle" data-ar="شغل مباشر" data-en="Direct Clients">شغل مباشر</span></div>
+</div>
+<div class="logos-wall">
+<div class="brand-logo-tile"><img src="free-brand1.png" loading="lazy" alt="Brand" onerror="this.parentElement.style.display='none'"></div>
+<div class="brand-logo-tile"><img src="free-brand2.png" loading="lazy" alt="Brand" onerror="this.parentElement.style.display='none'"></div>
+<div class="brand-logo-tile"><img src="free-brand3.png" loading="lazy" alt="Brand" onerror="this.parentElement.style.display='none'"></div>
+<div class="brand-logo-tile"><img src="free-brand4.png" loading="lazy" alt="Brand" onerror="this.parentElement.style.display='none'"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="generator-band destructible">
+<div class="container">
+<div class="section-divider light reveal-item"><span class="section-num">03</span><span data-ar="مولّد الهوكات" data-en="HOOK GENERATOR">مولّد الهوكات</span></div>
+<div class="generator-card reveal-item">
+<span class="eyebrow" data-ar="جرب أسلوبي بنفسك" data-en="Try My Style Live">جرب أسلوبي بنفسك</span>
+<h2 style="font-family:'Lalezar',cursive;font-weight:400;font-size:clamp(1.9rem,3.6vw,2.4rem);margin-bottom:4px" data-ar="مولّد الهُوكات" data-en="Hook Generator">مولّد الهُوكات</h2>
+<p style="color:var(--text-muted);font-size:.95rem" data-ar="اختار اللهجة وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية." data-en="Pick the dialect and see real hooks I've written for brands in Egypt and Saudi Arabia.">اختار اللهجة وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية.</p>
+<div class="generator-controls">
+<div class="dialect-switch" role="group" aria-label="اختر اللهجة">
+<button type="button" class="dialect-btn active" id="btnDialectEg" onclick="setHookDialect('eg')"><span data-ar="مصري" data-en="Egyptian">مصري</span></button>
+<button type="button" class="dialect-btn" id="btnDialectSa" onclick="setHookDialect('sa')"><span data-ar="سعودي" data-en="Saudi">سعودي</span></button>
+</div>
+<button class="btn-primary" onclick="generateHook()"><i class="fa-solid fa-rotate-right"></i><span data-ar="هات هوك تاني" data-en="Another Hook">هات هوك تاني</span></button>
+</div>
+<div class="hook-output-box">
+<div class="generated-hook-text" id="hookOutput">"15 نوع دانش متغرقين عسل في أفينا"</div>
+<a href="#" id="sendHookWa" target="_blank" class="btn-primary"><i class="fa-brands fa-whatsapp"></i><span data-ar="عجبني الستايل.. يلا نشتغل" data-en="Like This Vibe? Let's Work">عجبني الستايل.. يلا نشتغل</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="portfolio-section" class="portfolio-section destructible">
+<div class="container">
+<div class="section-divider reveal-item"><span class="section-num">04</span><span data-ar="معرض الأعمال" data-en="SELECTED WORKS">معرض الأعمال</span></div>
+<div class="section-title-area reveal-item">
+<h2 data-ar="حاجات من شغلي" data-en="My Work">حاجات من شغلي</h2>
+<p data-ar="اسحب بالجنب للتصفح بهدوء، واضغط على أي تصميم عشان تشوفه بحجم كبير." data-en="Scroll horizontally at your own pace, tap any card for full size.">اسحب بالجنب للتصفح بهدوء، واضغط على أي تصميم عشان تشوفه بحجم كبير.</p>
+</div>
+</div>
+<div class="portfolio-carousel-outer">
+<div class="portfolio-track" id="portfolioTrack">
+<div class="smooth-clip" onclick="openLightbox('work1.jpg')"><div class="clip-visual"><img src="work1.jpg" loading="lazy" alt="براند جذور"></div><div><span class="clip-tag" data-ar="براند جذور · Gezor" data-en="Gezor Cosmetics">براند جذور · Gezor</span><h3 style="font-size:1.05rem;margin-bottom:4px" data-ar="بشرة أصفى من الموناليزا" data-en="Clearer Skin Than Mona Lisa">بشرة أصفى من الموناليزا</h3><p style="color:var(--text-muted);font-size:.85rem" data-ar="فكرة وكوبي ربطنا فيهم لوحة الموناليزا بمنتجات العناية بالبشرة عشان البوست يوقف أي حد." data-en="Concept and copy tying the Mona Lisa to skincare.">فكرة وكوبي ربطنا فيهم لوحة الموناليزا بمنتجات العناية بالبشرة عشان البوست يوقف أي حد.</p></div></div>
+<div class="smooth-clip" onclick="openLightbox('work2.jpg')"><div class="clip-visual"><img src="work2.jpg" loading="lazy" alt="مطعم بنت البلد"></div><div><span class="clip-tag" data-ar="مطعم بنت البلد · Bent El Balad" data-en="Bent El Balad">مطعم بنت البلد · Bent El Balad</span><h3 style="font-size:1.05rem;margin-bottom:4px" data-ar="خطوط بنت البلد للطيران" data-en="Bent El Balad Airlines">خطوط بنت البلد للطيران</h3><p style="color:var(--text-muted);font-size:.85rem" data-ar="إعلان دليفري بدم خفيف على شكل بيان شركة طيران." data-en="A lighthearted delivery ad written like an airline announcement.">إعلان دليفري بدم خفيف على شكل بيان شركة طيران.</p></div></div>
+<div class="smooth-clip" onclick="openLightbox('work3.jpg')"><div class="clip-visual"><img src="work3.jpg" loading="lazy" alt="رونق النعناع"></div><div><span class="clip-tag" data-ar="رونق النعناع · Rawnaq" data-en="Rawnaq Alnanaa">رونق النعناع · Rawnaq</span><h3 style="font-size:1.05rem;margin-bottom:4px" data-ar="مو مجرد ميلك شيك.. رحلة أوريو" data-en="Not Just a Milkshake">مو مجرد ميلك شيك.. رحلة أوريو</h3><p style="color:var(--text-muted);font-size:.85rem" data-ar="كوبي باللهجة السعودية لميلك شيك الأوريو راكب على تصميم مشغل موسيقى." data-en="Saudi-dialect copy for an Oreo milkshake.">كوبي باللهجة السعودية لميلك شيك الأوريو راكب على تصميم مشغل موسيقى.</p></div></div>
+<div class="smooth-clip" onclick="openLightbox('work4.jpg')"><div class="clip-visual"><img src="work4.jpg" loading="lazy" alt="راق للعطور"></div><div><span class="clip-tag" data-ar="راق للعطور · RAAQ" data-en="RAAQ Perfumes">راق للعطور · RAAQ</span><h3 style="font-size:1.05rem;margin-bottom:4px" data-ar="عطر Hero.. الثقة ما تحتاج تبرير" data-en="Hero Perfume">عطر Hero.. الثقة ما تحتاج تبرير</h3><p style="color:var(--text-muted);font-size:.85rem" data-ar="كلام قصير وواثق بلهجة سعودية بيضاء بيعبر عن ثبات العطر وحضوره." data-en="Short, confident Saudi copy capturing the scent.">كلام قصير وواثق بلهجة سعودية بيضاء بيعبر عن ثبات العطر وحضوره.</p></div></div>
+<div class="smooth-clip" onclick="openLightbox('work5.jpg')"><div class="clip-visual"><img src="work5.jpg" loading="lazy" alt="جذور روبانزل"></div><div><span class="clip-tag" data-ar="براند جذور · Gezor" data-en="Gezor Cosmetics">براند جذور · Gezor</span><h3 style="font-size:1.05rem;margin-bottom:4px" data-ar="سر شعر روبانزل مش الوردة السحرية" data-en="Rapunzel's Hair Secret">سر شعر روبانزل مش الوردة السحرية</h3><p style="color:var(--text-muted);font-size:.85rem" data-ar="استعارة قريبة من البنات ربطنا بيها روبانزل بمجموعة العناية بالشعر." data-en="A relatable Rapunzel reference for hair care.">استعارة قريبة من البنات ربطنا بيها روبانزل بمجموعة العناية بالشعر.</p></div></div>
+<div class="smooth-clip" onclick="openLightbox('work6.jpg')"><div class="clip-visual"><img src="work6.jpg" loading="lazy" alt="نتائج وأرقام"></div><div><span class="clip-tag" data-ar="نتائج وأرقام · Insights" data-en="Results & Insights">نتائج وأرقام · Insights</span><h3 style="font-size:1.05rem;margin-bottom:4px" data-ar="أكتر من 239 ألف مشاهدة" data-en="239K+ Views Delivered">أكتر من 239 ألف مشاهدة</h3><p style="color:var(--text-muted);font-size:.85rem" data-ar="44 ألف مشاهدة 3 ثواني و1,784 مشاهدة دقيقة كاملة." data-en="44K+ 3-second views and 1,784 one-minute views.">44 ألف مشاهدة 3 ثواني و1,784 مشاهدة دقيقة كاملة.</p></div></div>
+<div class="smooth-clip" onclick="openLightbox('work7.jpg')"><div class="clip-visual"><img src="work7.jpg" loading="lazy" alt="حلويات أفينا"></div><div><span class="clip-tag" data-ar="حلويات أفينا · Avina" data-en="Avina Bakery">حلويات أفينا · Avina</span><h3 style="font-size:1.05rem;margin-bottom:4px" data-ar="ميلفيه بالحجم ده بـ 50 جنيه بس؟" data-en="Mille-Feuille for 50 EGP?">ميلفيه بالحجم ده بـ 50 جنيه بس؟</h3><p style="color:var(--text-muted);font-size:.85rem" data-ar="هوك مباشر بيلعب على القيمة والسعر ويربط الفيديو بالخط الساخن 16705." data-en="Direct value hook linking straight to hotline 16705.">هوك مباشر بيلعب على القيمة والسعر ويربط الفيديو بالخط الساخن 16705.</p></div></div>
+<div class="smooth-clip" onclick="openLightbox('work8.jpg')"><div class="clip-visual"><img src="work8.jpg" loading="lazy" alt="Uphero Scrubs"></div><div><span class="clip-tag" data-ar="أب هيرو · Uphero" data-en="Uphero Medical Wear">أب هيرو · Uphero</span><h3 style="font-size:1.05rem;margin-bottom:4px" data-ar="مش مجرد قماش.. ده درع يحميك" data-en="Not Just Fabric, It's Armor">مش مجرد قماش.. ده درع يحميك</h3><p style="color:var(--text-muted);font-size:.85rem" data-ar="كوبي إنجليزي لملابس طبية بيوازن بين المتانة والراحة." data-en="English copy for medical scrubs.">كوبي إنجليزي لملابس طبية بيوازن بين المتانة والراحة.</p></div></div>
+<div class="smooth-clip" onclick="openLightbox('work9.jpg')"><div class="clip-visual"><img src="work9.jpg" loading="lazy" alt="Uphero Style"></div><div><span class="clip-tag" data-ar="أب هيرو · Uphero" data-en="Uphero Medical Wear">أب هيرو · Uphero</span><h3 style="font-size:1.05rem;margin-bottom:4px" data-ar="ستايل عصري وخامات راقية" data-en="Contemporary Style & Fit">ستايل عصري وخامات راقية</h3><p style="color:var(--text-muted);font-size:.85rem" data-ar="بوست بالإنجليزي بيركز على القَصّات الأنيقة والراحة لكل مقاس." data-en="English social copy focusing on tailored cuts.">بوست بالإنجليزي بيركز على القَصّات الأنيقة والراحة لكل مقاس.</p></div></div>
+<div class="smooth-clip" onclick="openLightbox('work10.jpg')"><div class="clip-visual"><img src="work10.jpg" loading="lazy" alt="كشري حكاية"></div><div><span class="clip-tag" data-ar="كشري حكاية · Koshary Hekaya" data-en="Koshary Hekaya">كشري حكاية · Koshary Hekaya</span><h3 style="font-size:1.05rem;margin-bottom:4px" data-ar="سابت الساحل وجاتلك" data-en="Left the Coast for You">سابت الساحل وجاتلك</h3><p style="color:var(--text-muted);font-size:.85rem" data-ar="كوبي خفيف بيلعب على زحمة الصيف ومصاريف الساحل." data-en="Playful summer copy trading coast traffic for koshary.">كوبي خفيف بيلعب على زحمة الصيف ومصاريف الساحل.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="container services-section destructible">
+<div class="section-divider reveal-item"><span class="section-num">05</span><span data-ar="الخدمات وطريقة الشغل" data-en="SERVICES & PROCESS">الخدمات وطريقة الشغل</span></div>
+<div class="services-grid">
+<div class="service-card reveal-item">
+<div><span class="service-num">01 / COPYWRITING</span><h3 data-ar="كتابة محتوى سوشيال ميديا" data-en="Social Media Copy">كتابة محتوى سوشيال ميديا</h3><p data-ar="بوستات بيعية، كابشنز، وأفكار حملات بالعامية المصرية والسعودية بتشبه جمهورك وتخلّيه يقف ويطلب." data-en="Conversion-focused posts and campaign ideas in Egyptian and Saudi dialects.">بوستات بيعية، كابشنز، وأفكار حملات بالعامية المصرية والسعودية بتشبه جمهورك وتخلّيه يقف ويطلب.</p></div>
+<a href="https://wa.me/201118184864?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D8%A7%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%83%D8%AA%D8%A7%D8%A8%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89." target="_blank" class="service-cta"><span data-ar="اسأل عن التفاصيل" data-en="Ask Details">اسأل عن التفاصيل</span> ←</a>
+</div>
+<div class="service-card reveal-item">
+<div><span class="service-num">02 / REELS & EDITING</span><h3 data-ar="سكريبتات ومونتاج ريلز" data-en="Reels Scripts & Editing">سكريبتات ومونتاج ريلز</h3><p data-ar="كتابة هوك وسكريبت يمسك المشاهد من أول 3 ثواني، مع تقطيع سريع وصوت وألوان تخدم الفكرة." data-en="Hooks and scripts built for retention, paired with tight cuts and clean sound.">كتابة هوك وسكريبت يمسك المشاهد من أول 3 ثواني، مع تقطيع سريع وصوت وألوان تخدم الفكرة.</p></div>
+<a href="https://wa.me/201118184864?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D8%A7%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B3%D9%83%D8%B1%D9%8A%D8%A8%D8%AA%D8%A7%D8%AA%20%D9%88%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B1%D9%8A%D9%84%D8%B2." target="_blank" class="service-cta"><span data-ar="اسأل عن التفاصيل" data-en="Ask Details">اسأل عن التفاصيل</span> ←</a>
+</div>
+<div class="service-card reveal-item">
+<div><span class="service-num">03 / WORKSHOPS</span><h3 data-ar="تدريب وورش عمل" data-en="Training & Workshops">تدريب وورش عمل</h3><p data-ar="جلسات عملية مبسطة في أساسيات الماركتينج وكتابة المحتوى للفرق الشبابية والمبتدئين." data-en="Practical, jargon-free sessions covering marketing fundamentals.">جلسات عملية مبسطة في أساسيات الماركتينج وكتابة المحتوى للفرق الشبابية والمبتدئين.</p></div>
+<a href="https://wa.me/201118184864?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D8%A7%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%88%D8%B1%D8%B4%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%20%D9%88%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8." target="_blank" class="service-cta"><span data-ar="اسأل عن التفاصيل" data-en="Ask Details">اسأل عن التفاصيل</span> ←</a>
+</div>
+</div>
+<div class="process-strip reveal-item">
+<div class="process-step"><span class="process-badge">STEP 01</span><strong data-ar="بريف سريع على واتساب" data-en="Quick Brief">بريف سريع على واتساب</strong><span data-ar="بفهم براندك، جمهورك، وهدفك من الحملة أو الفيديو." data-en="We align on your brand, audience, and goal.">بفهم براندك، جمهورك، وهدفك من الحملة أو الفيديو.</span></div>
+<div class="process-step"><span class="process-badge">STEP 02</span><strong data-ar="المسودة الأولى" data-en="First Draft">المسودة الأولى</strong><span data-ar="بكتب الأفكار والهوكات أو أخلص أول نسخة مونتاج." data-en="I deliver hooks, copy, or the first video cut.">بكتب الأفكار والهوكات أو أخلص أول نسخة مونتاج.</span></div>
+<div class="process-step"><span class="process-badge">STEP 03</span><strong data-ar="التعديل والتسليم" data-en="Refine & Deliver">التعديل والتسليم</strong><span data-ar="بنراجع سوا ونظبط التفاصيل عشان تستلم شغل جاهز للنشر." data-en="Final tweaks and delivery ready to publish.">بنراجع سوا ونظبط التفاصيل عشان تستلم شغل جاهز للنشر.</span></div>
+</div>
+</section>
+
+<section id="reviews-section" class="container reviews-section destructible">
+<div class="section-divider reveal-item"><span class="section-num">06</span><span data-ar="آراء العملاء" data-en="CLIENT FEEDBACK">آراء العملاء</span></div>
+<div class="section-title-area reveal-item"><h2 data-ar="الناس قالت إيه بعد الشغل؟" data-en="What Clients Said">الناس قالت إيه بعد الشغل؟</h2><p data-ar="رسايل حقيقية من عملاء اشتغلنا سوا." data-en="Real messages from people I worked with.">رسايل حقيقية من عملاء اشتغلنا سوا.</p></div>
+<div class="reviews-split">
+<div class="chat-window reveal-item">
+<div class="chat-header">
+<div class="chat-header-info"><div class="chat-avatar-badge"><i class="fa-solid fa-comments"></i></div><div><strong style="display:block;font-size:.92rem;line-height:1.2" data-ar="رسايل العملاء" data-en="Client Messages">رسايل العملاء</strong><span style="font-size:.75rem;color:#4ADE80;font-weight:600"><span class="chat-online-dot"></span><span data-ar="تقييمات موثّقة" data-en="Verified feedback">تقييمات موثّقة</span></span></div></div>
+<span style="font-size:.78rem;color:#F7F6F2;font-weight:700" id="reviewsCountBadge">Live</span>
+</div>
+<div class="chat-messages-area" id="chatMessagesArea">
+<div class="chat-bubble reply-me"><div class="chat-msg-text" data-ar="دي شوية من الرسايل اللي وصلتني بعد الشغل.. ولو اشتغلنا سوا سيبلي رأيك في الفورم اللي جنبي." data-en="Here are some messages from clients. Drop yours in the box next to me.">دي شوية من الرسايل اللي وصلتني بعد الشغل.. ولو اشتغلنا سوا سيبلي رأيك في الفورم اللي جنبي.</div><div class="chat-msg-footer"><span data-ar="عبدالرحمن خالد" data-en="Abdelrahman">عبدالرحمن خالد</span><i class="fa-solid fa-check-double"></i></div></div>
+</div>
+</div>
+<div class="review-form-card reveal-item">
+<span class="eyebrow" data-ar="اشتغلنا سوا؟" data-en="Worked Together?">اشتغلنا سوا؟</span>
+<h3 style="font-size:1.35rem;margin-bottom:4px" data-ar="قول رأيك بصراحة" data-en="Drop Your Honest Review">قول رأيك بصراحة</h3>
+<p style="color:var(--text-muted);font-size:.88rem" data-ar="رسالتك بتوصلني وتظهر في الشات بعد المراجعة." data-en="Shows up in chat once approved.">رسالتك بتوصلني وتظهر في الشات بعد المراجعة.</p>
+<form id="clientReviewForm" onsubmit="submitClientReview(event)">
+<input type="text" id="revWebsite" name="website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+<div class="star-picker" id="starPicker"><span class="active" data-val="1">★</span><span class="active" data-val="2">★</span><span class="active" data-val="3">★</span><span class="active" data-val="4">★</span><span class="active" data-val="5">★</span></div>
+<div class="form-grid">
+<input type="text" id="revName" class="form-input" required minlength="2" maxlength="60" placeholder="اسمك / Your Name">
+<input type="text" id="revBrand" class="form-input" required minlength="2" maxlength="60" placeholder="اسم البراند أو المجال / Brand">
+<textarea id="revText" class="form-textarea" rows="4" required minlength="10" maxlength="500" placeholder="احكيلي تجربتك في الشغل معايا كانت عاملة إزاي..."></textarea>
+</div>
+<button type="submit" id="revSubmitBtn" class="btn-primary" style="margin-top:14px;width:100%"><i class="fa-regular fa-paper-plane"></i><span data-ar="ابعت رسالتك" data-en="Send Message">ابعت رسالتك</span></button>
+<div class="form-status-msg" id="formStatusMsg"></div>
+</form>
+</div>
+</div>
+</section>
+
+<footer class="destructible">
+<div class="footer-inner">
+<p data-ar="عبدالرحمن خالد عبدالحكيم © 2026" data-en="Abdelrahman Khaled Abdelhakim © 2026">عبدالرحمن خالد عبدالحكيم © 2026</p>
+<div class="footer-links">
+<a href="https://wa.me/201118184864" target="_blank">WhatsApp</a>
+<a href="mailto:abdalrahmankhaled443@gmail.com">Email</a>
+<a href="https://www.tiktok.com/@abdalrahman.mkt?_r=1&_t=ZS-9BxOUyq5vbY" target="_blank">TikTok</a>
+<a href="https://drive.google.com/drive/folders/1RjQhaHIMNksbDKdtkSSdG3Oh7-be91IM?usp=drive_link" target="_blank">Video Drive</a>
+</div>
+</div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lightboxImg" src="" alt="Preview"></div>
+<div class="panic-overlay" id="panicOverlay">
+<div class="panic-modal">
+<div class="timeline-badge">TIMELINE BREAK · 00:03</div>
+<h2 style="font-family:'Lalezar',cursive;font-weight:400;font-size:2rem;margin-bottom:8px" data-ar="شوفت؟ الفضول كسب!" data-en="See? Curiosity Won!">شوفت؟ الفضول كسب!</h2>
+<p style="color:var(--text-muted);font-size:.94rem" data-ar="رغم إني قولتلك إياك تدوس، برضه دوست عشان تعرف فيه إيه. دي نفس اللعبة اللي بعملها مع جمهورك في أول 3 ثواني من أي فيديو." data-en="I told you not to click and you still did. Same hook game for your videos.">رغم إني قولتلك إياك تدوس، برضه دوست عشان تعرف فيه إيه. دي نفس اللعبة اللي بعملها مع جمهورك في أول 3 ثواني من أي فيديو.</p>
+<div class="panic-actions">
+<button class="btn-primary" style="width:100%" onclick="rewindPage()"><i class="fa-solid fa-backward-fast"></i><span data-ar="رجّع الموقع زي ما كان" data-en="Rewind Page">رجّع الموقع زي ما كان</span></button>
+<a href="https://wa.me/201118184864?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D8%A7%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%D8%8C%20%D8%AF%D8%B3%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%B2%D8%B1%D8%A7%D8%B1%20%D8%A7%D9%84%D9%81%D8%B6%D9%88%D9%84!" target="_blank" class="panic-wa-link" data-ar="عايز أعمل نفس الفكرة دي لبراند بتاعي" data-en="Want this hook vibe for my brand">عايز أعمل نفس الفكرة دي لبراند بتاعي</a>
+</div>
+</div>
+</div>
+
+<script>
+const progressBar=document.getElementById('scrollProgressBar');
+window.addEventListener('scroll',()=>{const s=window.scrollY||document.documentElement.scrollTop,d=document.documentElement.scrollHeight-document.documentElement.clientHeight;if(progressBar&&d>0)progressBar.style.width=(s/d*100)+'%'},{passive:true});
+
+const introOverlay=document.getElementById('particleIntroOverlay'),introCanvas=document.getElementById('introParticleCanvas');
+let introExploded=false;
+function triggerIntroExplosion(){if(introExploded||!introOverlay)return;introExploded=true;sessionStorage.setItem('introPlayed','1');introOverlay.classList.add('intro-done');setTimeout(()=>{if(introOverlay&&introOverlay.parentNode)introOverlay.parentNode.removeChild(introOverlay)},700)}
+if(sessionStorage.getItem('introPlayed')==='1'){if(introOverlay&&introOverlay.parentNode)introOverlay.parentNode.removeChild(introOverlay)}else if(introCanvas&&introOverlay){
+const ictx=introCanvas.getContext('2d');introCanvas.width=window.innerWidth;introCanvas.height=window.innerHeight;
+const cx=introCanvas.width/2,cy=introCanvas.height/2,iconR=Math.min(introCanvas.width,introCanvas.height)*.16,targets=[];
+for(let i=0;i<85;i++){const a=i/85*Math.PI*2;targets.push({x:cx+Math.cos(a)*iconR,y:cy+Math.sin(a)*iconR,color:i%2===0?'#D9480F':'#F7F6F2'})}
+const tr=iconR*.48,v1={x:cx-tr*.55,y:cy-tr*.85},v2={x:cx-tr*.55,y:cy+tr*.85},v3={x:cx+tr*.95,y:cy};
+[[v1,v2],[v2,v3],[v3,v1]].forEach(([a,b])=>{for(let s=0;s<=22;s++){const t=s/22;targets.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,color:s%3===0?'#D9480F':'#F7F6F2'})}});
+const pts=targets.map(t=>{const ra=Math.random()*Math.PI*2,rd=Math.max(introCanvas.width,introCanvas.height)*(.42+Math.random()*.35);return{x:cx+Math.cos(ra)*rd,y:cy+Math.sin(ra)*rd,tx:t.x,ty:t.y,vx:0,vy:0,color:t.color,size:Math.random()*2.2+1.8}});
+const st=performance.now();let sw=0;
+function renderIntro(now){if(!document.body.contains(introOverlay))return;const el=now-st;ictx.fillStyle='rgba(17,17,17,.32)';ictx.fillRect(0,0,introCanvas.width,introCanvas.height);const burst=el>1250||introExploded;if(burst&&!introExploded){pts.forEach(p=>{const dx=p.x-cx,dy=p.y-cy,dist=Math.hypot(dx,dy)||1,sp=14+Math.random()*18;p.vx=dx/dist*sp;p.vy=dy/dist*sp});setTimeout(triggerIntroExplosion,300)}pts.forEach(p=>{if(!burst){p.x+=(p.tx-p.x)*.12;p.y+=(p.ty-p.y)*.12}else{p.x+=p.vx;p.y+=p.vy}ictx.beginPath();ictx.arc(p.x,p.y,p.size,0,Math.PI*2);ictx.fillStyle=p.color;ictx.fill()});if(burst){sw+=28;ictx.beginPath();ictx.arc(cx,cy,sw,0,Math.PI*2);ictx.strokeStyle='rgba(217,72,15,.7)';ictx.lineWidth=3;ictx.stroke()}requestAnimationFrame(renderIntro)}requestAnimationFrame(renderIntro)
+}
+
+let currentLang='ar',isHookMode=true,selectedRating=5;
+const GOOGLE_SHEET_API="https://script.google.com/macros/s/AKfycbwy2ya2a2Ey7dqGpV-RVUQzeDjrNTLUuzNn4cfo3N91_5qem-Ihz9inkR-pHaDnaoo/exec";
+
+function formatStatText(el,val){const t=el.getAttribute('data-type'),tg=parseInt(el.getAttribute('data-target'));if(t==='year')return currentLang==='ar'?`من نوفمبر ${val}`:`Since Nov ${val}`;if(tg===8)return currentLang==='ar'?`+${val} شهور خبرة`:`${val}+ Months`;if(tg===30)return currentLang==='ar'?`+${val} ساعة تدريبية`:`${val}+ Hours`;return el.getAttribute('data-'+currentLang)}
+function animateStatCounter(el){const t=el.getAttribute('data-type'),tg=parseInt(el.getAttribute('data-target')),st=t==='year'?2015:0,dur=1100,t0=performance.now();function step(now){const pr=Math.min((now-t0)/dur,1),e=1-Math.pow(1-pr,3);el.textContent=formatStatText(el,Math.floor(st+(tg-st)*e));if(pr<1)requestAnimationFrame(step);else el.textContent=el.getAttribute('data-'+currentLang)}requestAnimationFrame(step)}
+const counterObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){animateStatCounter(e.target);counterObs.unobserve(e.target)}})},{threshold:.35});
+document.querySelectorAll('.stat-counter').forEach(el=>counterObs.observe(el));
+
+const portraitSlidesInit=Array.from(document.querySelectorAll('#portraitSlider .portrait-slide')),portraitDotsWrap=document.getElementById('portraitDots');
+let currentPortraitIdx=0,portraitTimer;
+portraitSlidesInit.forEach(img=>img.addEventListener('error',()=>{img.remove();buildPortraitDots()}));
+function getValidSlides(){return Array.from(document.querySelectorAll('#portraitSlider .portrait-slide'))}
+function buildPortraitDots(){const s=getValidSlides();if(!portraitDotsWrap)return;portraitDotsWrap.innerHTML='';if(s.length<=1)return;s.forEach((_,i)=>{const d=document.createElement('span');d.className='portrait-dot'+(i===currentPortraitIdx?' active':'');d.addEventListener('click',e=>{e.stopPropagation();showPortrait(i);restartPortraitTimer()});portraitDotsWrap.appendChild(d)})}
+function showPortrait(idx){const s=getValidSlides();if(!s.length)return;currentPortraitIdx=(idx+s.length)%s.length;s.forEach((sl,i)=>sl.classList.toggle('active',i===currentPortraitIdx));if(portraitDotsWrap)portraitDotsWrap.querySelectorAll('.portrait-dot').forEach((d,i)=>d.classList.toggle('active',i===currentPortraitIdx))}
+function nextPortrait(){showPortrait(currentPortraitIdx+1);restartPortraitTimer()}
+function restartPortraitTimer(){clearInterval(portraitTimer);if(getValidSlides().length>1)portraitTimer=setInterval(()=>showPortrait(currentPortraitIdx+1),3200)}
+buildPortraitDots();restartPortraitTimer();
+
+function playEditorSound(type){try{const ac=new(window.AudioContext||window.webkitAudioContext)(),o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);if(type==='crash'){o.type='sawtooth';o.frequency.setValueAtTime(220,ac.currentTime);o.frequency.exponentialRampToValueAtTime(32,ac.currentTime+.5);g.gain.setValueAtTime(.1,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.5);o.start();o.stop(ac.currentTime+.5)}else{o.type='triangle';o.frequency.setValueAtTime(140,ac.currentTime);o.frequency.exponentialRampToValueAtTime(640,ac.currentTime+.4);g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.4);o.start();o.stop(ac.currentTime+.4)}}catch(e){}}
+function triggerPanic(){document.body.classList.add('destroyed');playEditorSound('crash');Array.from(document.querySelectorAll('.destructible')).forEach((el,i)=>{el.classList.remove('rewinding');el.classList.add('collapsing');el.style.transitionDelay=(i*35)+'ms';const d=i%2===0?1:-1;el.style.transform=`translate3d(${d*(40+Math.random()*90)}px,${window.innerHeight+200}px,0) rotate(${d*(8+Math.random()*18)}deg)`;el.style.opacity='0'});setTimeout(()=>document.getElementById('panicOverlay').classList.add('visible'),450)}
+function rewindPage(){document.getElementById('panicOverlay').classList.remove('visible');playEditorSound('rewind');const els=Array.from(document.querySelectorAll('.destructible')).reverse();els.forEach((el,i)=>{el.classList.remove('collapsing');el.classList.add('rewinding');el.style.transitionDelay=(i*30)+'ms';el.style.transform='translate3d(0,0,0) rotate(0deg)';el.style.opacity='1'});setTimeout(()=>{document.body.classList.remove('destroyed');els.forEach(el=>{el.classList.remove('rewinding');el.style.transitionDelay='0ms'})},950)}
+
+document.querySelectorAll('#starPicker span').forEach(st=>st.addEventListener('click',()=>{selectedRating=parseInt(st.getAttribute('data-val'));document.querySelectorAll('#starPicker span').forEach(s=>s.classList.toggle('active',parseInt(s.getAttribute('data-val'))<=selectedRating))}));
+function escapeHtml(t){const d=document.createElement('div');d.textContent=t||'';return d.innerHTML}
+async function loadApprovedReviews(){const ca=document.getElementById('chatMessagesArea'),b=document.getElementById('reviewsCountBadge');if(!ca)return;try{const res=await fetch(GOOGLE_SHEET_API),list=await res.json();if(Array.isArray(list)&&list.length>0){list.forEach(it=>{const s='★'.repeat(Math.min(5,Math.max(1,Number(it.rating)||5))),bl=document.createElement('div');bl.className='chat-bubble';bl.innerHTML=`<div class="chat-sender-row"><span class="chat-sender-name">${escapeHtml(it.name)}</span><span class="chat-sender-brand">${escapeHtml(it.brand)}</span></div><div class="chat-msg-text">${escapeHtml(it.review)}</div><div class="chat-msg-footer"><span class="chat-stars">${s}</span><i class="fa-solid fa-check-double"></i></div>`;ca.appendChild(bl)});if(b)b.textContent=list.length+(currentLang==='ar'?' رسالة':' msgs');ca.scrollTop=ca.scrollHeight}}catch(e){}}
+loadApprovedReviews();
+async function submitClientReview(e){e.preventDefault();const btn=document.getElementById('revSubmitBtn'),sm=document.getElementById('formStatusMsg'),hp=document.getElementById('revWebsite').value.trim();if(hp!=='')return;const ls=Number(localStorage.getItem('lastReviewSubmit')||0);if(Date.now()-ls<60000){sm.style.display='block';sm.style.color='#B45309';sm.textContent=currentLang==='ar'?'استنى دقيقة قبل ما تبعت تقييم تاني.':'Please wait a minute before sending another review.';return}const name=document.getElementById('revName').value.trim(),brand=document.getElementById('revBrand').value.trim(),review=document.getElementById('revText').value.trim(),rating=Math.min(5,Math.max(1,Number(selectedRating)||5));if(name.length<2||brand.length<2||review.length<10){sm.style.display='block';sm.style.color='var(--danger)';sm.textContent=currentLang==='ar'?'تأكد إنك كاتب الاسم والبراند ورأيك (على الأقل 10 حروف).':'Please fill in all fields (min 10 chars).';return}btn.disabled=true;btn.style.opacity='.6';try{await fetch(GOOGLE_SHEET_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name,brand,review,rating,hp})});localStorage.setItem('lastReviewSubmit',String(Date.now()));sm.style.display='block';sm.style.color='#15803D';sm.textContent=currentLang==='ar'?'رسالتك اتبعتت وهتنزل في الشات بعد المراجعة.':'Sent! Appears after review.';document.getElementById('clientReviewForm').reset()}catch(err){sm.style.display='block';sm.style.color='var(--danger)';sm.textContent=currentLang==='ar'?'حصلت مشكلة في الإرسال، جرب تاني.':'Something went wrong.'}finally{btn.disabled=false;btn.style.opacity='1'}}
+
+const revObs=new IntersectionObserver(es=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in-view'),i*50);revObs.unobserve(e.target)}})},{threshold:.08});
+document.querySelectorAll('.reveal-item').forEach(el=>revObs.observe(el));
+function openLightbox(src){const lb=document.getElementById('lightbox'),img=document.getElementById('lightboxImg'),p=new Image();p.onload=()=>{img.src=src;lb.classList.add('open')};p.src=src}
+
+const hooksDB={eg:{ar:["15 نوع دانش متغرقين عسل في أفينا","مفيش زي دوناتس أفينا اللي حشوها غرق كل الفروع","لو كوباية الشاي بلبن من غير نواعم جنبها يبقى أكيد في حاجة ناقصة","كرنفال عمل الكحك التريند","مش أي حلو بيتقال عليه حلو !","السر مش في المكونات.. السر في الحكاية","مش أي أكل يملى العين قبل البطن!","الطاجن ده مش بيتاكل، بيتسكت قدامه شوية الأول","ريحة السمنة البلدي دي بتلغي أي خطط تانية للعشا","الفطير ده مش محتاج عسل، محتاج تفضّي نفسك له","قرمشة الكرواسون ده بتسمّع آخر الشارع","الدايت بيتأجل من أول قطعة ميلفيه تطلع من الفرن","مين قال إن الفايش والشاي بلبن موضة قديمة؟","الجوع مش محتاج تفكير كتير.. محتاج طلب واحد يوصلك سخن"],en:["15 kinds of honey-drenched Danish at Avina.","Nothing beats Avina donuts.","Milk tea without fresh pastries? Something's missing.","Carnaval just dropped the trending kahk.","Not every sweet deserves the name.","The secret isn't the ingredients. It's the story.","You don't just eat this casserole. You stare first.","You can hear that croissant crunch down the block.","Hunger just needs one hot delivery."]},sa:{ar:["الدفا عفا، وورق العنب هو اللي يضبط مزاجك في هالبرد","ودّع الاستريس مع الأيس سبانش لاتيه","انت على بُعد ضغطة واحدة من الروقان","مو مجرد ميلك شيك.. رحلة أوريو وكريمة تعدي حر الصيف","القهوة دي بتظبط المود قبل ما تخلص أول رشفة","مو كل برد يحتاج دفا.. أحياناً آيس كوفي يعدّل اليوم","لو يومك طويل، الكوباية دي هي الفاصل اللي تحتاجه","الثقة ما تحتاج تبرير.. عطر واحد يكفي","ليش تختار عطر واحد إذا يمديك تاخذهم كلهم؟","تنوع يعكس ذوقك وثبات يليق بهيبتك","لأنكم تستاهلون الأجود دائماً.. هديتكم علينا","عطرك يتكلم عنك قبل ما تقول السلام عليكم","الفرق بين أي عطر وعطرك، إن الثاني ما ينتسى","رشة واحدة تكفي تخلي المكان يعرف إنك جيت","وش أحلى من سهرة حلوة ونقنقة ألذ؟","سهرة الخميس ما تكمل بدون نقنقة صح","مو لازم تجوع عشان تطلب.. أحياناً المزاج هو اللي يطلب"],en:["Warmth is a cure, and stuffed grape leaves fix this mood.","Say goodbye to stress with an iced Spanish latte.","You're one tap away from pure chill.","Confidence needs no explaining. One perfume is enough.","Why pick one scent when you can have them all?","Your scent speaks before you say hello.","Thursday night doesn't count without the right snacks."]}};
+let currentDialect='eg',hookIndex=0;
+function setHookDialect(d){currentDialect=d;hookIndex=-1;document.getElementById('btnDialectEg').classList.toggle('active',d==='eg');document.getElementById('btnDialectSa').classList.toggle('active',d==='sa');generateHook()}
+function generateHook(){const l=hooksDB[currentDialect][currentLang];hookIndex=(hookIndex+1)%l.length;const h=l[hookIndex],o=document.getElementById('hookOutput');o.style.opacity='0';setTimeout(()=>{o.textContent=`"${h}"`;o.style.opacity='1';updateWhatsappLink(h)},150)}
+function updateWhatsappLink(ht){const m=currentLang==='ar'?`أهلاً يا عبدالرحمن، جربت مولّد الهوكات وعجبني: "${ht}" — يلا نشتغل سوا!`:`Hi Abdelrahman, I liked this hook: "${ht}" — let's work!`;document.getElementById('sendHookWa').href=`https://wa.me/201118184864?text=${encodeURIComponent(m)}`}
+updateWhatsappLink("15 نوع دانش متغرقين عسل في أفينا");
+
+function toggleHookMode(){isHookMode=!isHookMode;document.getElementById('hookToggle').classList.toggle('active');const hl=document.getElementById('heroHeadline'),st=document.getElementById('heroSubtext');hl.style.opacity='0';setTimeout(()=>{if(isHookMode){hl.innerHTML=currentLang==='ar'?'السر مش في المكونات.. <span class="accent-word">السر في الحكاية</span> اللي بتوقف الناس من أول 3 ثواني!':'The secret isn’t the ingredients.. <span class="accent-word">it’s the story</span> that stops people in 3 seconds!';st.textContent=currentLang==='ar'?'أنا عبدالرحمن خالد. بكتب كوبي وسكريبتات ريلز بالعامية المصرية والسعودية وبمنتج فيديوهات قصيرة بتشد عين المشاهد وتخليه يكمل للآخر ويطلب.':'I write Egyptian and Saudi ad copy and edit short-form videos people actually finish.'}else{hl.innerHTML=currentLang==='ar'?'عبدالرحمن خالد. كتابة محتوى ومونتاج ريلز.':'Abdelrahman Khaled. Copywriting & Reels Editing.';st.textContent=currentLang==='ar'?'شغل محتوى سوشيال ميديا وإعلانات ومونتاج فيديوهات للبراندات في مصر والسعودية.':'Social media copywriting and Reels editing for brands in Egypt and Saudi Arabia.'}hl.style.opacity='1'},150)}
+let captionInterval;
+function playBioCaptions(){const w=document.getElementById('waveform'),d=document.getElementById('reelsCaption'),b=document.getElementById('playBioBtn');if(w.classList.contains('playing')){clearInterval(captionInterval);w.classList.remove('playing');b.innerHTML='<i class="fa-solid fa-play"></i>';return}const l=currentLang==='ar'?['من نوفمبر 2023 وأنا بكتب للبراندات كلام يوقف السكرول ويبيع.','السر مش في الكلام الكتير. السر في أول جملة تخلي اللي قدامك يقف.','مع +8 شهور في المونتاج، التقطيعة والصوت واللون كلهم في خدمة الفكرة.','و+30 ساعة تدريب علمتني إزاي أشرح أي فكرة ببساطة.','جاهز نخلي كلام براندك مختلف؟ كلمني واتساب.']:['Since Nov 2023, writing social copy that stops the scroll.','It’s never about saying more. It’s about landing the first line.','8+ months editing Reels — cuts, sound, and color serve the idea.','30+ training hours explaining marketing without fluff.','Ready to stand out? Hit me up on WhatsApp.'];let i=0;w.classList.add('playing');b.innerHTML='<i class="fa-solid fa-pause"></i>';d.textContent=l[0];captionInterval=setInterval(()=>{i++;if(i<l.length){d.style.opacity='0';setTimeout(()=>{d.textContent=l[i];d.style.opacity='1'},140)}else{clearInterval(captionInterval);w.classList.remove('playing');b.innerHTML='<i class="fa-solid fa-rotate-right"></i>'}},2400)}
+function toggleLanguage(){currentLang=currentLang==='ar'?'en':'ar';document.documentElement.setAttribute('lang',currentLang);document.documentElement.setAttribute('dir',currentLang==='ar'?'rtl':'ltr');document.body.classList.toggle('en',currentLang==='en');const lbl=currentLang==='ar'?'EN':'عربي';document.getElementById('langBtn').textContent=lbl;document.getElementById('langBtnMobile').textContent=lbl;document.querySelectorAll('[data-ar]').forEach(el=>{el.textContent=el.getAttribute('data-'+currentLang)});isHookMode=!isHookMode;toggleHookMode();generateHook()}
+</script>
 </body>
 </html>
