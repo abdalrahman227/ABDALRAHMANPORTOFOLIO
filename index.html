@@ -66,6 +66,25 @@
             width: 100%;
             line-height: 1.7;
             -webkit-font-smoothing: antialiased;
+            position: relative;
+        }
+
+        /* Subtle Animated Dot-Grid Background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image: radial-gradient(rgba(17, 17, 17, 0.11) 1.25px, transparent 1.25px);
+            background-size: 28px 28px;
+            animation: bgDotDrift 22s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes bgDotDrift {
+            from { background-position: 0 0; }
+            to { background-position: 56px 56px; }
         }
 
         body.en { font-family: 'Space Grotesk', sans-serif; }
@@ -87,7 +106,7 @@
 
         .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-        /* 3D Particle Intro Overlay (Matching Clean Palette) */
+        /* 3D Particle Intro Overlay */
         #particleIntroOverlay {
             position: fixed;
             inset: 0;
@@ -135,7 +154,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(247, 246, 242, 0.95);
+            background: rgba(247, 246, 242, 0.94);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             border-bottom: 2px solid var(--border);
@@ -171,6 +190,7 @@
             background: var(--accent);
             border: 1.5px solid var(--border);
             flex-shrink: 0;
+            animation: statusPulse 2.2s infinite;
         }
 
         .nav-actions { display: flex; align-items: center; gap: 10px; }
@@ -225,18 +245,18 @@
         }
         .lang-pill:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--border); }
 
-        /* Hero Section + Dot Grid + Stickers */
-        .hero { padding: 54px 0 38px; }
+        /* Hero Section + Decorations */
+        .hero { padding: 56px 0 38px; }
 
         .hero-card {
             position: relative;
             background-color: var(--surface);
-            background-image: radial-gradient(#D9D6CC 1.2px, transparent 1.2px);
-            background-size: 22px 22px;
+            background-image: radial-gradient(#E3E0D6 1px, transparent 1px);
+            background-size: 20px 20px;
             border: 2px solid var(--border);
             box-shadow: 6px 6px 0 var(--border);
             border-radius: var(--radius-lg);
-            padding: 48px 42px;
+            padding: 50px 42px;
             overflow: visible;
         }
 
@@ -246,9 +266,9 @@
             color: #F7F6F2;
             border: 2px solid #111111;
             box-shadow: 3px 3px 0 var(--accent);
-            font-size: 0.72rem;
+            font-size: 0.74rem;
             font-weight: 700;
-            padding: 5px 12px;
+            padding: 5px 13px;
             border-radius: 6px;
             z-index: 4;
             pointer-events: none;
@@ -270,8 +290,16 @@
             height: 8px;
             border-radius: 50%;
             background: #4ADE80;
-            box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
             animation: statusPulse 1.8s infinite;
+        }
+
+        .sticker-tag {
+            bottom: -15px;
+            inset-inline-end: 34px;
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: 3px 3px 0 #111111;
+            animation: stickerFloatAlt 4.2s ease-in-out infinite;
         }
 
         .sticker-star {
@@ -288,6 +316,11 @@
         @keyframes stickerFloat {
             0%, 100% { transform: translateY(0) rotate(-1.5deg); }
             50% { transform: translateY(-6px) rotate(1.5deg); }
+        }
+
+        @keyframes stickerFloatAlt {
+            0%, 100% { transform: translateY(0) rotate(1.5deg); }
+            50% { transform: translateY(5px) rotate(-1deg); }
         }
 
         @keyframes statusPulse {
@@ -444,7 +477,7 @@
 
         /* Tilted Bold Marquee */
         .marquee-wrapper {
-            margin: 16px 0 40px;
+            margin: 18px 0 40px;
             padding: 14px 0;
             background: #111111;
             border-top: 2px solid #111111;
@@ -874,7 +907,7 @@
         .lightbox.open { display: flex; }
         .lightbox img { max-width: 94%; max-height: 88vh; border-radius: var(--radius-sm); border: 2px solid #FFFFFF; background: #FFFFFF; }
 
-        /* Panic Overlay (Fixed Mobile + Neo-Brutalist) */
+        /* Panic Overlay */
         .panic-overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -957,9 +990,10 @@
             .nav-actions { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
             .nav-actions::-webkit-scrollbar { display: none; }
 
-            .hero { padding: 34px 0 26px; }
+            .hero { padding: 36px 0 28px; }
             .hero-card { padding: 32px 20px; box-shadow: 5px 5px 0 var(--border); }
             .sticker-status { inset-inline-end: 14px; font-size: 0.66rem; }
+            .sticker-tag { display: none; }
             .sticker-star { inset-inline-start: 14px; bottom: -14px; }
             .hero-buttons { flex-direction: column; width: 100%; }
             .hero-buttons a { width: 100%; }
@@ -1019,6 +1053,7 @@
     <section class="container hero">
         <div class="hero-card destructible">
             <div class="hero-sticker sticker-status" data-ar="متاح لمشاريع جديدة" data-en="Available for Work">متاح لمشاريع جديدة</div>
+            <div class="hero-sticker sticker-tag" data-ar="مصري • سعودي" data-en="EG • SA Copy">مصري • سعودي</div>
             <div class="hero-sticker sticker-star" aria-hidden="true">✦</div>
 
             <div class="hero-top-bar">
@@ -1458,7 +1493,7 @@
     </div>
 
     <script>
-        /* 0. 3D PARTICLE PLAY INTRO (Once per session, matching #111111 / #D9480F / #F7F6F2) */
+        /* 0. 3D PARTICLE PLAY INTRO (Once per session) */
         const introOverlay = document.getElementById('particleIntroOverlay');
         const introCanvas = document.getElementById('introParticleCanvas');
         let introExploded = false;
@@ -1746,7 +1781,7 @@
             probe.src = src;
         }
 
-        /* Real Hooks DB - Split by Dialect (Egyptian vs Saudi) */
+        /* Real Hooks DB - Split by Dialect */
         const hooksDB = {
             eg: {
                 ar: [
