@@ -225,15 +225,96 @@
         }
         .lang-pill:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--border); }
 
-        /* Hero Section */
-        .hero { padding: 48px 0 36px; }
+        /* Hero Section + Dot Grid + Stickers */
+        .hero { padding: 54px 0 38px; }
 
         .hero-card {
-            background: var(--surface);
+            position: relative;
+            background-color: var(--surface);
+            background-image: radial-gradient(#D9D6CC 1.2px, transparent 1.2px);
+            background-size: 22px 22px;
             border: 2px solid var(--border);
             box-shadow: 6px 6px 0 var(--border);
             border-radius: var(--radius-lg);
             padding: 48px 42px;
+            overflow: visible;
+        }
+
+        .hero-sticker {
+            position: absolute;
+            background: #111111;
+            color: #F7F6F2;
+            border: 2px solid #111111;
+            box-shadow: 3px 3px 0 var(--accent);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 6px;
+            z-index: 4;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .sticker-status {
+            top: -16px;
+            inset-inline-end: 28px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            animation: stickerFloat 3.6s ease-in-out infinite;
+        }
+
+        .sticker-status::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4ADE80;
+            box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+            animation: statusPulse 1.8s infinite;
+        }
+
+        .sticker-star {
+            bottom: -18px;
+            inset-inline-start: 28px;
+            background: var(--accent);
+            color: #FFFFFF;
+            box-shadow: 3px 3px 0 #111111;
+            font-size: 1.05rem;
+            padding: 4px 10px;
+            animation: starSpinSlow 9s linear infinite;
+        }
+
+        @keyframes stickerFloat {
+            0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+            50% { transform: translateY(-6px) rotate(1.5deg); }
+        }
+
+        @keyframes statusPulse {
+            0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+            70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+        }
+
+        @keyframes starSpinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Hero staggered entrance */
+        .hero-card .hero-top-bar,
+        .hero-card .hero-title,
+        .hero-card .hero-desc,
+        .hero-card .hero-buttons {
+            animation: heroSlideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .hero-card .hero-title { animation-delay: 0.08s; }
+        .hero-card .hero-desc { animation-delay: 0.16s; }
+        .hero-card .hero-buttons { animation-delay: 0.24s; }
+
+        @keyframes heroSlideIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .hero-top-bar {
@@ -551,7 +632,7 @@
         .brand-logo-tile:hover { transform: scale(1.04); }
         .brand-logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 
-        /* Hook Generator */
+        /* Hook Generator + Dialect Switcher */
         .generator-section { padding: 12px 0 52px; }
         .generator-card {
             background: var(--surface);
@@ -561,20 +642,35 @@
             padding: 36px 32px;
         }
 
-        .generator-controls { display: flex; gap: 12px; margin: 22px 0; flex-wrap: wrap; }
+        .generator-controls { display: flex; align-items: center; gap: 12px; margin: 22px 0; flex-wrap: wrap; }
 
-        .niche-select {
+        .dialect-switch {
+            display: inline-flex;
             background: var(--bg);
             border: 2px solid var(--border);
-            color: var(--text);
-            padding: 12px 16px;
             border-radius: var(--radius-sm);
+            padding: 4px;
+            gap: 4px;
+            box-shadow: 3px 3px 0 var(--border);
+        }
+
+        .dialect-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
             font-family: inherit;
-            font-size: 0.94rem;
             font-weight: 700;
-            min-width: 240px;
-            outline: none;
+            font-size: 0.9rem;
+            padding: 8px 20px;
+            border-radius: 5px;
             cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+            white-space: nowrap;
+        }
+
+        .dialect-btn.active {
+            background: var(--text);
+            color: #FFFFFF;
         }
 
         .hook-output-box {
@@ -861,16 +957,20 @@
             .nav-actions { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
             .nav-actions::-webkit-scrollbar { display: none; }
 
-            .hero { padding: 28px 0 24px; }
-            .hero-card { padding: 28px 20px; box-shadow: 5px 5px 0 var(--border); }
+            .hero { padding: 34px 0 26px; }
+            .hero-card { padding: 32px 20px; box-shadow: 5px 5px 0 var(--border); }
+            .sticker-status { inset-inline-end: 14px; font-size: 0.66rem; }
+            .sticker-star { inset-inline-start: 14px; bottom: -14px; }
             .hero-buttons { flex-direction: column; width: 100%; }
             .hero-buttons a { width: 100%; }
 
             .card-story, .card-photo, .card-stat { grid-column: span 12; }
             .clients-grid { grid-template-columns: 1fr; }
             .generator-card { padding: 26px 20px; }
-            .generator-controls { flex-direction: column; }
-            .niche-select, .generator-controls .btn-primary { width: 100%; min-width: unset; }
+            .generator-controls { flex-direction: column; align-items: stretch; }
+            .dialect-switch { width: 100%; }
+            .dialect-btn { flex: 1; text-align: center; }
+            .generator-controls .btn-primary { width: 100%; }
             .hook-output-box { flex-direction: column; align-items: stretch; }
 
             .smooth-clip { width: 275px; }
@@ -918,6 +1018,9 @@
     <!-- Hero -->
     <section class="container hero">
         <div class="hero-card destructible">
+            <div class="hero-sticker sticker-status" data-ar="متاح لمشاريع جديدة" data-en="Available for Work">متاح لمشاريع جديدة</div>
+            <div class="hero-sticker sticker-star" aria-hidden="true">✦</div>
+
             <div class="hero-top-bar">
                 <div class="hook-capsule">
                     <span class="switch-text" data-ar="بوست عادي" data-en="Plain Ad">بوست عادي</span>
@@ -1095,23 +1198,24 @@
         </div>
     </section>
 
-    <!-- Hook Generator -->
+    <!-- Hook Generator (Egyptian vs Saudi Toggle, No Categories) -->
     <section class="container generator-section">
         <div class="generator-card reveal-item destructible">
             <span class="eyebrow" data-ar="جرب أسلوبي بنفسك" data-en="Try My Style Live">جرب أسلوبي بنفسك</span>
             <h2 style="font-family: 'Lalezar', cursive; font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 2.4rem); margin-bottom: 4px;" data-ar="مولّد الهُوكات" data-en="Hook Generator">مولّد الهُوكات</h2>
-            <p style="color: var(--text-muted); font-size: 0.95rem;" data-ar="اختار مجالك وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية." data-en="Pick your niche and see real hooks I've written for brands in Egypt and Saudi Arabia.">
-                اختار مجالك وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية.
+            <p style="color: var(--text-muted); font-size: 0.95rem;" data-ar="اختار اللهجة وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية." data-en="Pick the dialect and see real hooks I've written for brands in Egypt and Saudi Arabia.">
+                اختار اللهجة وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية.
             </p>
 
             <div class="generator-controls">
-                <select id="nicheSelect" class="niche-select">
-                    <option value="bakery" data-ar="مخبوزات وحلويات (مصري)" data-en="Bakery & Sweets">مخبوزات وحلويات (مصري)</option>
-                    <option value="food" data-ar="أكل ومطاعم وورق عنب" data-en="Restaurants & Comfort Food">أكل ومطاعم وورق عنب</option>
-                    <option value="cafes" data-ar="كافيهات ومشروبات باردة" data-en="Cafes & Cold Drinks">كافيهات ومشروبات باردة</option>
-                    <option value="perfumes" data-ar="عطور وبرفيوم (سعودي)" data-en="Perfumes (Saudi Tone)">عطور وبرفيوم (سعودي)</option>
-                    <option value="snacks" data-ar="نقنقة وسناكس وسهرات" data-en="Snacks & Late-Night Hangouts">نقنقة وسناكس وسهرات</option>
-                </select>
+                <div class="dialect-switch" role="group" aria-label="اختر اللهجة">
+                    <button type="button" class="dialect-btn active" id="btnDialectEg" onclick="setHookDialect('eg')">
+                        <span data-ar="مصري" data-en="Egyptian">مصري</span>
+                    </button>
+                    <button type="button" class="dialect-btn" id="btnDialectSa" onclick="setHookDialect('sa')">
+                        <span data-ar="سعودي" data-en="Saudi">سعودي</span>
+                    </button>
+                </div>
 
                 <button class="btn-primary" onclick="generateHook()">
                     <i class="fa-solid fa-rotate-right"></i>
@@ -1642,19 +1746,24 @@
             probe.src = src;
         }
 
-        /* Real Hooks DB */
+        /* Real Hooks DB - Split by Dialect (Egyptian vs Saudi) */
         const hooksDB = {
-            bakery: {
+            eg: {
                 ar: [
                     "15 نوع دانش متغرقين عسل في أفينا",
                     "مفيش زي دوناتس أفينا اللي حشوها غرق كل الفروع",
                     "لو كوباية الشاي بلبن من غير نواعم جنبها يبقى أكيد في حاجة ناقصة",
                     "كرنفال عمل الكحك التريند",
                     "مش أي حلو بيتقال عليه حلو !",
+                    "السر مش في المكونات.. السر في الحكاية",
+                    "مش أي أكل يملى العين قبل البطن!",
+                    "الطاجن ده مش بيتاكل، بيتسكت قدامه شوية الأول",
+                    "ريحة السمنة البلدي دي بتلغي أي خطط تانية للعشا",
                     "الفطير ده مش محتاج عسل، محتاج تفضّي نفسك له",
                     "قرمشة الكرواسون ده بتسمّع آخر الشارع",
                     "الدايت بيتأجل من أول قطعة ميلفيه تطلع من الفرن",
-                    "مين قال إن الفايش والشاي بلبن موضة قديمة؟"
+                    "مين قال إن الفايش والشاي بلبن موضة قديمة؟",
+                    "الجوع مش محتاج تفكير كتير.. محتاج طلب واحد يوصلك سخن"
                 ],
                 en: [
                     "15 kinds of honey-drenched Danish at Avina.",
@@ -1662,92 +1771,67 @@
                     "Milk tea without fresh pastries on the side? Something's missing.",
                     "Carnaval just dropped the trending kahk.",
                     "Not every sweet deserves the name.",
-                    "This feteer doesn't need honey. It needs your full attention.",
-                    "You can hear that croissant crunch down the block.",
-                    "The diet gets postponed the second fresh mille-feuille hits the tray.",
-                    "Who said classic toasted fayesh with milk tea ever went out of style?"
-                ]
-            },
-            food: {
-                ar: [
-                    "الدفا عفا، وورق العنب هو اللي يضبط مزاجك في هالبرد",
-                    "السر مش في المكونات.. السر في الحكاية",
-                    "مش أي أكل يملى العين قبل البطن!",
-                    "الطاجن ده مش بيتاكل، بيتسكت قدامه شوية الأول",
-                    "ريحة السمنة البلدي دي بتلغي أي خطط تانية للعشا",
-                    "الجوع مش محتاج تفكير كتير.. محتاج طلب واحد يوصلك سخن"
-                ],
-                en: [
-                    "Warmth is a cure, and stuffed grape leaves fix this cold mood.",
                     "The secret isn't the ingredients. It's the story.",
                     "Not every plate wins you over from the first glance.",
                     "You don't just eat this casserole. You pause and stare first.",
-                    "One whiff of that ghee cancels every other dinner plan.",
+                    "This feteer doesn't need honey. It needs your full attention.",
+                    "You can hear that croissant crunch down the block.",
+                    "The diet gets postponed the second fresh mille-feuille hits the tray.",
                     "Hunger doesn't need overthinking. Just one hot delivery."
                 ]
             },
-            cafes: {
+            sa: {
                 ar: [
+                    "الدفا عفا، وورق العنب هو اللي يضبط مزاجك في هالبرد",
                     "ودّع الاستريس مع الأيس سبانش لاتيه",
                     "انت على بُعد ضغطة واحدة من الروقان",
                     "مو مجرد ميلك شيك.. رحلة أوريو وكريمة تعدي حر الصيف",
                     "القهوة دي بتظبط المود قبل ما تخلص أول رشفة",
                     "مو كل برد يحتاج دفا.. أحياناً آيس كوفي يعدّل اليوم",
-                    "لو يومك طويل، الكوباية دي هي الفاصل اللي تحتاجه"
-                ],
-                en: [
-                    "Say goodbye to stress with an iced Spanish latte.",
-                    "You're one tap away from pure chill.",
-                    "More than a milkshake — Oreo layers built for summer heat.",
-                    "This coffee fixes your mood before the first sip is gone.",
-                    "Not every mood needs warmth. Sometimes an iced coffee resets the day.",
-                    "Long day? This cup is the reset button."
-                ]
-            },
-            perfumes: {
-                ar: [
+                    "لو يومك طويل، الكوباية دي هي الفاصل اللي تحتاجه",
                     "الثقة ما تحتاج تبرير.. عطر واحد يكفي",
                     "ليش تختار عطر واحد إذا يمديك تاخذهم كلهم؟",
                     "تنوع يعكس ذوقك وثبات يليق بهيبتك",
                     "لأنكم تستاهلون الأجود دائماً.. هديتكم علينا",
                     "عطرك يتكلم عنك قبل ما تقول السلام عليكم",
                     "الفرق بين أي عطر وعطرك، إن الثاني ما ينتسى",
-                    "رشة واحدة تكفي تخلي المكان يعرف إنك جيت"
-                ],
-                en: [
-                    "Confidence needs no explaining. One perfume is enough.",
-                    "Why pick one scent when you can have them all?",
-                    "Variety that matches your taste, longevity that fits your presence.",
-                    "Because you deserve the best, your gift is on us.",
-                    "Your scent speaks before you even say hello.",
-                    "The difference between any perfume and yours is the one people remember.",
-                    "One spray is enough for the room to know you arrived."
-                ]
-            },
-            snacks: {
-                ar: [
+                    "رشة واحدة تكفي تخلي المكان يعرف إنك جيت",
                     "وش أحلى من سهرة حلوة ونقنقة ألذ؟",
-                    "الدفا عفا، وورق العنب هو اللي يضبط مزاجك في هالبرد",
-                    "لو كوباية الشاي بلبن من غير نواعم جنبها يبقى أكيد في حاجة ناقصة",
-                    "الكيس ده لو انفتح في القعدة، ما يطوّل خمس دقايق",
                     "سهرة الخميس ما تكمل بدون نقنقة صح",
                     "مو لازم تجوع عشان تطلب.. أحياناً المزاج هو اللي يطلب"
                 ],
                 en: [
-                    "What's better than a good hangout with even better snacks?",
                     "Warmth is a cure, and stuffed grape leaves fix this cold mood.",
-                    "Tea without something crunchy next to it just feels incomplete.",
-                    "Open that bag in a hangout and it's gone in five minutes.",
-                    "Thursday night doesn't count without the right snacks.",
-                    "You don't need to be starving to order. Sometimes it's just a mood."
+                    "Say goodbye to stress with an iced Spanish latte.",
+                    "You're one tap away from pure chill.",
+                    "More than a milkshake — Oreo layers built for summer heat.",
+                    "This coffee fixes your mood before the first sip is gone.",
+                    "Not every mood needs warmth. Sometimes an iced coffee resets the day.",
+                    "Long day? This cup is the reset button.",
+                    "Confidence needs no explaining. One perfume is enough.",
+                    "Why pick one scent when you can have them all?",
+                    "Variety that matches your taste, longevity that fits your presence.",
+                    "Your scent speaks before you even say hello.",
+                    "One spray is enough for the room to know you arrived.",
+                    "What's better than a good hangout with even better snacks?",
+                    "Thursday night doesn't count without the right snacks."
                 ]
             }
         };
 
+        let currentDialect = 'eg';
         let hookIndex = 0;
+
+        function setHookDialect(dialect) {
+            currentDialect = dialect;
+            hookIndex = -1;
+            document.getElementById('btnDialectEg').classList.toggle('active', dialect === 'eg');
+            document.getElementById('btnDialectSa').classList.toggle('active', dialect === 'sa');
+            generateHook();
+        }
+
         function generateHook() {
-            const niche = document.getElementById('nicheSelect').value;
-            const list = hooksDB[niche][currentLang];
+            const list = hooksDB[currentDialect][currentLang];
             hookIndex = (hookIndex + 1) % list.length;
             const chosenHook = list[hookIndex];
             const outputEl = document.getElementById('hookOutput');
