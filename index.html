@@ -106,6 +106,56 @@
 
         .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
+        /* Scroll Progress Bar */
+        .scroll-progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: transparent;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .scroll-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            transition: width 0.08s linear;
+        }
+
+        /* Editorial Section Numbering Divider */
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: var(--text);
+        }
+
+        .section-divider::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: var(--border);
+        }
+
+        .section-num {
+            background: var(--text);
+            color: #FFFFFF;
+            padding: 2px 9px;
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .section-divider.light { color: #FFFFFF; }
+        .section-divider.light::after { background: rgba(255, 255, 255, 0.55); }
+        .section-divider.light .section-num { background: #111111; color: #FFFFFF; }
+
         /* 3D Particle Intro Overlay */
         #particleIntroOverlay {
             position: fixed;
@@ -477,7 +527,7 @@
 
         /* Tilted Bold Marquee */
         .marquee-wrapper {
-            margin: 18px 0 40px;
+            margin: 18px 0 44px;
             padding: 14px 0;
             background: #111111;
             border-top: 2px solid #111111;
@@ -496,7 +546,7 @@
         @keyframes marqueeScrollLtr { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
         /* Bento Grid */
-        .bento-section { padding: 12px 0 48px; }
+        .bento-section { padding: 16px 0 54px; }
         .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
 
         .card {
@@ -575,20 +625,63 @@
         .bar:nth-child(3n) { animation-delay: 0.3s; height: 20px; }
         @keyframes smoothWave { 0% { height: 5px; } 100% { height: 22px; } }
 
-        /* Portrait Card */
+        /* Animated Multi-Photo Portrait Stack */
         .card-photo { grid-column: span 5; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 
         .portrait-wrapper {
-            width: 158px;
-            height: 158px;
+            position: relative;
+            width: 168px;
+            height: 168px;
             border-radius: 50%;
             overflow: hidden;
             border: 3px solid var(--border);
             box-shadow: 5px 5px 0 var(--accent);
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             background: var(--surface-soft);
+            cursor: pointer;
         }
-        .portrait-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
+        .portrait-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            opacity: 0;
+            transform: scale(1.08);
+            transition: opacity 0.65s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .portrait-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .portrait-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .portrait-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #D5D2C8;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: width 0.25s ease, background 0.25s ease;
+        }
+
+        .portrait-dot.active {
+            width: 20px;
+            border-radius: 10px;
+            background: var(--accent);
+        }
 
         /* Stats Cards */
         .card-stat { grid-column: span 4; text-align: start; }
@@ -606,7 +699,7 @@
         .section-title-area p { color: var(--text-muted); font-size: 0.96rem; max-width: 600px; }
 
         /* Clients & Agencies */
-        .clients-section { padding: 24px 0 52px; }
+        .clients-section { padding: 24px 0 58px; }
         .clients-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 
         .agency-card {
@@ -665,12 +758,19 @@
         .brand-logo-tile:hover { transform: scale(1.04); }
         .brand-logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 
-        /* Hook Generator + Dialect Switcher */
-        .generator-section { padding: 12px 0 52px; }
+        /* Full-Width Color Block: Hook Generator */
+        .generator-band {
+            background: var(--accent);
+            border-top: 2px solid var(--border);
+            border-bottom: 2px solid var(--border);
+            padding: 58px 0;
+            margin: 12px 0 42px;
+        }
+
         .generator-card {
             background: var(--surface);
             border: 2px solid var(--border);
-            box-shadow: 6px 6px 0 var(--border);
+            box-shadow: 8px 8px 0 #111111;
             border-radius: var(--radius-lg);
             padding: 36px 32px;
         }
@@ -709,7 +809,7 @@
         .hook-output-box {
             background: var(--accent-soft);
             border: 2px solid var(--border);
-            box-shadow: 4px 4px 0 var(--accent);
+            box-shadow: 4px 4px 0 #111111;
             border-radius: var(--radius-md);
             padding: 24px;
             display: flex;
@@ -729,7 +829,7 @@
         }
 
         /* Portfolio Carousel */
-        .portfolio-section { padding: 24px 0 52px; overflow: hidden; }
+        .portfolio-section { padding: 24px 0 54px; overflow: hidden; }
 
         .portfolio-carousel-outer {
             position: relative;
@@ -1000,6 +1100,7 @@
 
             .card-story, .card-photo, .card-stat { grid-column: span 12; }
             .clients-grid { grid-template-columns: 1fr; }
+            .generator-band { padding: 40px 0; }
             .generator-card { padding: 26px 20px; }
             .generator-controls { flex-direction: column; align-items: stretch; }
             .dialect-switch { width: 100%; }
@@ -1017,6 +1118,11 @@
     </style>
 </head>
 <body>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-track" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
 
     <!-- 3D Particle PLAY Intro (Plays once per session) -->
     <div id="particleIntroOverlay" onclick="triggerIntroExplosion()">
@@ -1112,10 +1218,15 @@
         </div>
     </div>
 
-    <!-- Bento Grid -->
-    <section class="container bento-section">
+    <!-- 01 / About Bento Grid -->
+    <section class="container bento-section destructible">
+        <div class="section-divider reveal-item">
+            <span class="section-num">01</span>
+            <span data-ar="عني" data-en="ABOUT">عني</span>
+        </div>
+
         <div class="bento-grid">
-            <div class="card card-story reveal-item destructible">
+            <div class="card card-story reveal-item">
                 <div>
                     <span class="eyebrow" data-ar="في 15 ثانية" data-en="In 15 Seconds">في 15 ثانية</span>
                     <h3 data-ar="إزاي بشتغل؟ اضغط Play وشوف" data-en="How I Work? Hit Play">إزاي بشتغل؟ اضغط Play وشوف</h3>
@@ -1139,27 +1250,30 @@
                 </div>
             </div>
 
-            <div class="card card-photo reveal-item destructible">
-                <div class="portrait-wrapper">
-                    <img src="profile.jpg" alt="عبدالرحمن خالد" class="portrait-img" id="profileImg">
+            <div class="card card-photo reveal-item">
+                <div class="portrait-wrapper" id="portraitSlider" onclick="nextPortrait()" title="اضغط لتغيير الصورة">
+                    <img src="profile.jpg" alt="عبدالرحمن خالد" class="portrait-slide active">
+                    <img src="profile2.jpg" alt="عبدالرحمن خالد" class="portrait-slide">
+                    <img src="profile3.jpg" alt="عبدالرحمن خالد" class="portrait-slide">
                 </div>
+                <div class="portrait-dots" id="portraitDots"></div>
                 <h2 style="font-size: 1.55rem;" data-ar="عبدالرحمن خالد" data-en="Abdelrahman Khaled">عبدالرحمن خالد</h2>
                 <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 2px;" data-ar="كتابة محتوى · مونتاج ريلز · تدريب" data-en="Copywriting · Reels Editing · Training">كتابة محتوى · مونتاج ريلز · تدريب</p>
             </div>
 
-            <div class="card card-stat reveal-item destructible">
+            <div class="card card-stat reveal-item">
                 <span class="eyebrow" data-ar="التسويق والمحتوى" data-en="Content & Copy">التسويق والمحتوى</span>
                 <div class="stat-value stat-counter" data-type="year" data-target="2023" data-ar="من نوفمبر 2023" data-en="Since Nov 2023">من نوفمبر 2023</div>
                 <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="كتابة بوستات وسكريبتات بلغة الناس الحقيقية عشان يقتنعوا ويطلبوا." data-en="Posts and scripts written the way real people talk, so they actually buy.">كتابة بوستات وسكريبتات بلغة الناس الحقيقية عشان يقتنعوا ويطلبوا.</p>
             </div>
 
-            <div class="card card-stat reveal-item destructible">
+            <div class="card card-stat reveal-item">
                 <span class="eyebrow" data-ar="المونتاج والريلز" data-en="Reels Editing">المونتاج والريلز</span>
                 <div class="stat-value stat-counter" data-type="number" data-target="8" data-ar="+8 شهور خبرة" data-en="8+ Months">+8 شهور خبرة</div>
                 <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="تقطيع سريع وصوت نضيف وألوان مظبوطة تليق بهوية البراند." data-en="Tight cuts, clean sound design, and color grading that fits the brand.">تقطيع سريع وصوت نضيف وألوان مظبوطة تليق بهوية البراند.</p>
             </div>
 
-            <div class="card card-stat reveal-item destructible">
+            <div class="card card-stat reveal-item">
                 <span class="eyebrow" data-ar="التدريب والورش" data-en="Workshops & Training">التدريب والورش</span>
                 <div class="stat-value stat-counter" data-type="number" data-target="30" data-ar="+30 ساعة تدريبية" data-en="30+ Hours">+30 ساعة تدريبية</div>
                 <p style="color: var(--text-muted); font-size: 0.9rem;" data-ar="أكتر من 30 ساعة تدريب عملي على الماركتينج والمهارات الحياتية." data-en="Over 30 hours leading practical marketing and soft-skills workshops.">أكتر من 30 ساعة تدريب عملي على الماركتينج والمهارات الحياتية.</p>
@@ -1167,10 +1281,14 @@
         </div>
     </section>
 
-    <!-- Clients & Agencies -->
+    <!-- 02 / Clients & Agencies -->
     <section class="container clients-section destructible">
+        <div class="section-divider reveal-item">
+            <span class="section-num">02</span>
+            <span data-ar="العملاء والوكالات" data-en="CLIENTS & AGENCIES">العملاء والوكالات</span>
+        </div>
+
         <div class="section-title-area reveal-item">
-            <span class="eyebrow" data-ar="العملاء والوكالات" data-en="Clients & Agencies">العملاء والوكالات</span>
             <h2 data-ar="براندات وشركات اشتغلت معاها" data-en="Brands & Agencies I Worked With">براندات وشركات اشتغلت معاها</h2>
         </div>
 
@@ -1233,48 +1351,59 @@
         </div>
     </section>
 
-    <!-- Hook Generator (Egyptian vs Saudi Toggle, No Categories) -->
-    <section class="container generator-section">
-        <div class="generator-card reveal-item destructible">
-            <span class="eyebrow" data-ar="جرب أسلوبي بنفسك" data-en="Try My Style Live">جرب أسلوبي بنفسك</span>
-            <h2 style="font-family: 'Lalezar', cursive; font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 2.4rem); margin-bottom: 4px;" data-ar="مولّد الهُوكات" data-en="Hook Generator">مولّد الهُوكات</h2>
-            <p style="color: var(--text-muted); font-size: 0.95rem;" data-ar="اختار اللهجة وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية." data-en="Pick the dialect and see real hooks I've written for brands in Egypt and Saudi Arabia.">
-                اختار اللهجة وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية.
-            </p>
-
-            <div class="generator-controls">
-                <div class="dialect-switch" role="group" aria-label="اختر اللهجة">
-                    <button type="button" class="dialect-btn active" id="btnDialectEg" onclick="setHookDialect('eg')">
-                        <span data-ar="مصري" data-en="Egyptian">مصري</span>
-                    </button>
-                    <button type="button" class="dialect-btn" id="btnDialectSa" onclick="setHookDialect('sa')">
-                        <span data-ar="سعودي" data-en="Saudi">سعودي</span>
-                    </button>
-                </div>
-
-                <button class="btn-primary" onclick="generateHook()">
-                    <i class="fa-solid fa-rotate-right"></i>
-                    <span data-ar="هات هوك تاني" data-en="Another Hook">هات هوك تاني</span>
-                </button>
+    <!-- 03 / Full-Width Color Block: Hook Generator -->
+    <section class="generator-band destructible">
+        <div class="container">
+            <div class="section-divider light reveal-item">
+                <span class="section-num">03</span>
+                <span data-ar="مولّد الهوكات" data-en="HOOK GENERATOR">مولّد الهوكات</span>
             </div>
 
-            <div class="hook-output-box">
-                <div class="generated-hook-text" id="hookOutput">
-                    "15 نوع دانش متغرقين عسل في أفينا"
+            <div class="generator-card reveal-item">
+                <span class="eyebrow" data-ar="جرب أسلوبي بنفسك" data-en="Try My Style Live">جرب أسلوبي بنفسك</span>
+                <h2 style="font-family: 'Lalezar', cursive; font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 2.4rem); margin-bottom: 4px;" data-ar="مولّد الهُوكات" data-en="Hook Generator">مولّد الهُوكات</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem;" data-ar="اختار اللهجة وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية." data-en="Pick the dialect and see real hooks I've written for brands in Egypt and Saudi Arabia.">
+                    اختار اللهجة وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية.
+                </p>
+
+                <div class="generator-controls">
+                    <div class="dialect-switch" role="group" aria-label="اختر اللهجة">
+                        <button type="button" class="dialect-btn active" id="btnDialectEg" onclick="setHookDialect('eg')">
+                            <span data-ar="مصري" data-en="Egyptian">مصري</span>
+                        </button>
+                        <button type="button" class="dialect-btn" id="btnDialectSa" onclick="setHookDialect('sa')">
+                            <span data-ar="سعودي" data-en="Saudi">سعودي</span>
+                        </button>
+                    </div>
+
+                    <button class="btn-primary" onclick="generateHook()">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span data-ar="هات هوك تاني" data-en="Another Hook">هات هوك تاني</span>
+                    </button>
                 </div>
-                <a href="#" id="sendHookWa" target="_blank" class="btn-primary">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span data-ar="عجبني الستايل.. يلا نشتغل" data-en="Like This Vibe? Let's Work">عجبني الستايل.. يلا نشتغل</span>
-                </a>
+
+                <div class="hook-output-box">
+                    <div class="generated-hook-text" id="hookOutput">
+                        "15 نوع دانش متغرقين عسل في أفينا"
+                    </div>
+                    <a href="#" id="sendHookWa" target="_blank" class="btn-primary">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span data-ar="عجبني الستايل.. يلا نشتغل" data-en="Like This Vibe? Let's Work">عجبني الستايل.. يلا نشتغل</span>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Portfolio Carousel (10 Works) -->
+    <!-- 04 / Portfolio Carousel (10 Works) -->
     <section class="portfolio-section destructible">
         <div class="container">
+            <div class="section-divider reveal-item">
+                <span class="section-num">04</span>
+                <span data-ar="معرض الأعمال" data-en="SELECTED WORKS">معرض الأعمال</span>
+            </div>
+
             <div class="section-title-area reveal-item">
-                <span class="eyebrow" data-ar="معرض الأعمال" data-en="Selected Works">معرض الأعمال</span>
                 <h2 data-ar="حاجات من شغلي" data-en="My Work">حاجات من شغلي</h2>
                 <p data-ar="قف بالماوس على أي تصميم عشان يثبت، واضغط عليه لو عايز تشوفه بحجم كبير." data-en="Hover to pause, tap any card to open full size.">قف بالماوس على أي تصميم عشان يثبت، واضغط عليه لو عايز تشوفه بحجم كبير.</p>
             </div>
@@ -1385,10 +1514,14 @@
         </div>
     </section>
 
-    <!-- Client Reviews (Chat + Form) -->
+    <!-- 05 / Client Reviews (Chat + Form) -->
     <section id="reviews-section" class="container reviews-section destructible">
+        <div class="section-divider reveal-item">
+            <span class="section-num">05</span>
+            <span data-ar="آراء العملاء" data-en="CLIENT FEEDBACK">آراء العملاء</span>
+        </div>
+
         <div class="section-title-area reveal-item">
-            <span class="eyebrow" data-ar="آراء العملاء" data-en="Client Feedback">آراء العملاء</span>
             <h2 data-ar="الناس قالت إيه بعد الشغل؟" data-en="What Clients Said">الناس قالت إيه بعد الشغل؟</h2>
             <p data-ar="رسايل حقيقية من عملاء اشتغلنا سوا." data-en="Real messages from people I worked with.">رسايل حقيقية من عملاء اشتغلنا سوا.</p>
         </div>
@@ -1493,6 +1626,16 @@
     </div>
 
     <script>
+        /* Scroll Progress Bar */
+        const progressBar = document.getElementById('scrollProgressBar');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            if (progressBar && docHeight > 0) {
+                progressBar.style.width = ((scrollTop / docHeight) * 100) + '%';
+            }
+        }, { passive: true });
+
         /* 0. 3D PARTICLE PLAY INTRO (Once per session) */
         const introOverlay = document.getElementById('particleIntroOverlay');
         const introCanvas = document.getElementById('introParticleCanvas');
@@ -1620,6 +1763,64 @@
                 pTrack.appendChild(clone);
             });
         }
+
+        /* Animated Multi-Photo Portrait Slider */
+        const portraitSlidesInit = Array.from(document.querySelectorAll('#portraitSlider .portrait-slide'));
+        const portraitDotsWrap = document.getElementById('portraitDots');
+        let currentPortraitIdx = 0;
+        let portraitTimer;
+
+        portraitSlidesInit.forEach(img => {
+            img.addEventListener('error', () => {
+                img.remove();
+                buildPortraitDots();
+            });
+        });
+
+        function getValidSlides() {
+            return Array.from(document.querySelectorAll('#portraitSlider .portrait-slide'));
+        }
+
+        function buildPortraitDots() {
+            const slides = getValidSlides();
+            if (!portraitDotsWrap) return;
+            portraitDotsWrap.innerHTML = '';
+            if (slides.length <= 1) return;
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('span');
+                dot.className = 'portrait-dot' + (idx === currentPortraitIdx ? ' active' : '');
+                dot.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    showPortrait(idx);
+                    restartPortraitTimer();
+                });
+                portraitDotsWrap.appendChild(dot);
+            });
+        }
+
+        function showPortrait(index) {
+            const slides = getValidSlides();
+            if (slides.length === 0) return;
+            currentPortraitIdx = (index + slides.length) % slides.length;
+            slides.forEach((slide, i) => slide.classList.toggle('active', i === currentPortraitIdx));
+            const dots = portraitDotsWrap ? portraitDotsWrap.querySelectorAll('.portrait-dot') : [];
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === currentPortraitIdx));
+        }
+
+        function nextPortrait() {
+            showPortrait(currentPortraitIdx + 1);
+            restartPortraitTimer();
+        }
+
+        function restartPortraitTimer() {
+            clearInterval(portraitTimer);
+            if (getValidSlides().length > 1) {
+                portraitTimer = setInterval(() => showPortrait(currentPortraitIdx + 1), 3200);
+            }
+        }
+
+        buildPortraitDots();
+        restartPortraitTimer();
 
         /* Panic Mode */
         function playEditorSound(type) {
