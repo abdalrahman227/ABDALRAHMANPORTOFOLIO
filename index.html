@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://abdalrahmanportofolio.vercel.app/profile.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lalezar&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 :root{--bg:#F7F6F2;--surface:#FFFFFF;--surface-soft:#EFECE6;--text:#111111;--text-muted:#55544E;--accent:#D9480F;--accent-soft:#FFF4EE;--border:#111111;--border-subtle:#DFDDD4;--danger:#B91C1C;--radius-sm:8px;--radius-md:12px;--radius-lg:16px}
@@ -23,7 +23,12 @@ body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',s
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(17,17,17,.11) 1.25px,transparent 1.25px);background-size:28px 28px;animation:bgDotDrift 22s linear infinite;opacity:.7}
 @keyframes bgDotDrift{from{background-position:0 0}to{background-position:56px 56px}}
 body.en{font-family:'Space Grotesk',sans-serif}
-h1,.section-title-area h2,.stat-value{font-family:'Lalezar',cursive;font-weight:400;letter-spacing:.3px;color:var(--text)}
+        h1, .section-title-area h2, .stat-value {
+            font-family: 'Alexandria', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
 body.en h1,body.en .section-title-area h2,body.en .stat-value{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.03em}
 h3{font-weight:700;color:var(--text)}
 .container{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -378,8 +383,7 @@ footer{background:#111;color:#F7F6F2;padding:26px 20px;font-size:.88rem}
 <div class="section-divider light reveal-item"><span class="section-num">03</span><span data-ar="مولّد الهوكات" data-en="HOOK GENERATOR">مولّد الهوكات</span></div>
 <div class="generator-card reveal-item">
 <span class="eyebrow" data-ar="جرب أسلوبي بنفسك" data-en="Try My Style Live">جرب أسلوبي بنفسك</span>
-<h2 style="font-family:'Lalezar',cursive;font-weight:400;font-size:clamp(1.9rem,3.6vw,2.4rem);margin-bottom:4px" data-ar="مولّد الهُوكات" data-en="Hook Generator">مولّد الهُوكات</h2>
-<p style="color:var(--text-muted);font-size:.95rem" data-ar="اختار اللهجة وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية." data-en="Pick the dialect and see real hooks I've written for brands in Egypt and Saudi Arabia.">اختار اللهجة وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية.</p>
+style="font-family: 'Alexandria', sans-serif; font-weight: 800; font-size: 2rem; margin-bottom: 8px;"<p style="color:var(--text-muted);font-size:.95rem" data-ar="اختار اللهجة وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية." data-en="Pick the dialect and see real hooks I've written for brands in Egypt and Saudi Arabia.">اختار اللهجة وشوف نماذج حقيقية من الهوكات اللي بكتبها لبراندات في مصر والسعودية.</p>
 <div class="generator-controls">
 <div class="dialect-switch" role="group" aria-label="اختر اللهجة">
 <button type="button" class="dialect-btn active" id="btnDialectEg" onclick="setHookDialect('eg')"><span data-ar="مصري" data-en="Egyptian">مصري</span></button>
@@ -490,7 +494,7 @@ footer{background:#111;color:#F7F6F2;padding:26px 20px;font-size:.88rem}
 <div class="panic-overlay" id="panicOverlay">
 <div class="panic-modal">
 <div class="timeline-badge">TIMELINE BREAK · 00:03</div>
-<h2 style="font-family:'Lalezar',cursive;font-weight:400;font-size:2rem;margin-bottom:8px" data-ar="شوفت؟ الفضول كسب!" data-en="See? Curiosity Won!">شوفت؟ الفضول كسب!</h2>
+style="font-family: 'Alexandria', sans-serif; font-weight: 800; font-size: 2rem; margin-bottom: 8px;"
 <p style="color:var(--text-muted);font-size:.94rem" data-ar="رغم إني قولتلك إياك تدوس، برضه دوست عشان تعرف فيه إيه. دي نفس اللعبة اللي بعملها مع جمهورك في أول 3 ثواني من أي فيديو." data-en="I told you not to click and you still did. Same hook game for your videos.">رغم إني قولتلك إياك تدوس، برضه دوست عشان تعرف فيه إيه. دي نفس اللعبة اللي بعملها مع جمهورك في أول 3 ثواني من أي فيديو.</p>
 <div class="panic-actions">
 <button class="btn-primary" style="width:100%" onclick="rewindPage()"><i class="fa-solid fa-backward-fast"></i><span data-ar="رجّع الموقع زي ما كان" data-en="Rewind Page">رجّع الموقع زي ما كان</span></button>
